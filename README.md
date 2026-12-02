@@ -1,131 +1,58 @@
-# Projeto Criado com o Skip
+# ATLAS — Atlas de Custos de Investimento Global
 
-Este projeto foi criado de ponta a ponta com o [Skip](https://goskip.dev).
+## O que é
 
-## 🚀 Stack Tecnológica
+O ATLAS é uma camada de dados sobre o custo total de possuir um investimento internacional. Ele não diz onde investir: diz quanto custa possuir. A mesma base hierárquica, com país, cidade, instituição e veículo, alimenta três visões: o MAPA, o RÓTULO e o Sr. Investidor.
 
-- **React 19** - Biblioteca JavaScript para construção de interfaces
-- **Vite** - Build tool extremamente rápida
-- **TypeScript** - Superset tipado do JavaScript
-- **Shadcn UI** - Componentes reutilizáveis e acessíveis
-- **Tailwind CSS** - Framework CSS utility-first
-- **React Router** - Roteamento para aplicações React
-- **React Hook Form** - Gerenciamento de formulários performático
-- **Zod** - Validação de schemas TypeScript-first
-- **Recharts** - Biblioteca de gráficos para React
+## Desafio principal
 
-## 📋 Pré-requisitos
+Desafio 07 — Compliance que fala português. A solução entrega resposta em português simples, com citação de documento, versão e item, e com abstenção declarada quando não há evidência.
 
-- Node.js 18+
-- npm
+## Cobertura de desafios secundários
 
-## 🔧 Instalação
+- Desafio 02 — o motor de custo converte cada parcela em percentual do capital, incluindo o efeito de entrada.
+- Desafio 03 — a memória de cálculo separa efeito de custo, efeito de retenção e efeito de complexidade.
+- Desafio 05 — o RÓTULO explica em duas camadas o que é a cota ou a ação que a pessoa possui.
+- Desafio 06 — o campo de sucessão descreve o caminho documental do inventário e do reconhecimento no exterior.
 
-```bash
-npm install
-```
+## Como testar
 
-## 💻 Scripts Disponíveis
+Abra a demo pública sem criar conta. No MAPA, busque um país, abra uma instituição e depois um veículo. No RÓTULO, alterne entre o nível 1 e o nível 2 e confira a memória de cálculo. No Sr. Investidor, faça a pergunta de controle de abstenção (feriados em Tóquio) e observe a mensagem de insuficiência de evidência. No Acesso restrito, use o botão de entrada de demonstração.
 
-### Desenvolvimento
+## Modelo de dados
 
-```bash
-# Iniciar servidor de desenvolvimento
-npm start
-# ou
-npm run dev
-```
+Quatro níveis: país, cidade, instituição e veículo. Cada veículo guarda classe, iof, spread de entrada, administração anual, custódia anual, penalidade de saída, retenção na fonte e número de obrigações acessórias, sempre com fonte, versão e data. Campo sem fonte datada recebe índice nulo e é exibido como sem dado.
 
-Abre a aplicação em modo de desenvolvimento em [http://localhost:5173](http://localhost:5173).
+## Índice de Fricção
 
-### Build
+Some o iof, o spread de entrada, cinco vezes a soma da administração e da custódia anuais, a penalidade de saída e cinco vezes a retenção multiplicada pela premissa de rendimento de quatro por cento ao ano. Multiplique esse total por quatro e limite a sessenta pontos para obter a penalidade de custo. Multiplique o número de obrigações acessórias por três e limite a vinte e cinco pontos para obter a penalidade de complexidade. O índice é cem menos as duas penalidades, entre zero e cem.
 
-```bash
-# Build para produção
-npm run build
+Dois casos de conferência manual:
 
-# Build para desenvolvimento
-npm run build:dev
-```
+- Northbridge Custody: custo total 11,40, penalidade de custo 45,60, complexidade 9, índice **45,4**, desfavorável.
+- Liffey Asset Services: custo total 7,40, penalidade de custo 29,60, complexidade 6, índice **64,4**, atenção.
+- Prairie Clearing House: retenção nula, índice nulo, campo ausente listado.
 
-Gera os arquivos otimizados para produção na pasta `dist/`.
+## Camada de modelo de linguagem
 
-### Preview
+Opcional e desligada por padrão. A demo pública opera no modo determinístico; a flag fica em Configurações, no painel restrito. Nenhum item da interface depende do modelo estar disponível.
 
-```bash
-# Visualizar build de produção localmente
-npm run preview
-```
+## Limitações declaradas
 
-Permite visualizar a build de produção localmente antes do deploy.
+O dataset é pequeno e fictício. O índice é uma heurística declarada, não um cálculo contábil. Não há integração com corretoras, não há execução de ordens e não há orientação fiscal individualizada.
 
-### Linting e Formatação
+## Dados fictícios
 
-```bash
-# Executar linter
-npm run lint
+Todas as instituições, cidades e valores são fictícios e existem apenas para demonstrar o método.
 
-# Executar linter e corrigir problemas automaticamente
-npm run lint:fix
+## Uso de inteligência artificial
 
-# Formatar código com Oxfmt
-npm run format
-```
+Ferramentas de geração de código e de texto foram usadas para escrever a aplicação, revisar textos e montar a documentação. Nenhum dado real de pessoa foi enviado a esses serviços.
 
-## 📁 Estrutura do Projeto
+## Licenças
 
-```
-.
-├── src/              # Código fonte da aplicação
-├── public/           # Arquivos estáticos
-├── dist/             # Build de produção (gerado)
-├── node_modules/     # Dependências (gerado)
-└── package.json      # Configurações e dependências do projeto
-```
+Código sob licença aberta indicada no arquivo de licença. Componentes de terceiros e suas licenças estão listados na página de documentação.
 
-## 🎨 Componentes UI
+## Autoria
 
-Este template inclui uma biblioteca completa de componentes Shadcn UI baseados em Radix UI:
-
-- Accordion
-- Alert Dialog
-- Avatar
-- Button
-- Checkbox
-- Dialog
-- Dropdown Menu
-- Form
-- Input
-- Label
-- Select
-- Switch
-- Tabs
-- Toast
-- Tooltip
-- E muito mais...
-
-## 📝 Ferramentas de Qualidade de Código
-
-- **TypeScript**: Tipagem estática
-- **Oxlint**: Linter extremamente rápido
-- **Oxfmt**: Formatação automática de código
-
-## 🔄 Workflow de Desenvolvimento
-
-1. Instale as dependências: `npm install`
-2. Inicie o servidor de desenvolvimento: `npm start`
-3. Faça suas alterações
-4. Verifique o código: `npm run lint`
-5. Formate o código: `npm run format`
-6. Crie a build: `npm run build`
-7. Visualize a build: `npm run preview`
-
-## 📦 Build e Deploy
-
-Para criar uma build otimizada para produção:
-
-```bash
-npm run build
-```
-
-Os arquivos otimizados serão gerados na pasta `dist/` e estarão prontos para deploy.
+Hacklab Glina 2026 · Desafio 07.
