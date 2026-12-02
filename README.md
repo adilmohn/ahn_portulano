@@ -1,36 +1,34 @@
-# ATLAS — Atlas de Custos de Investimento Global
+# PORTULANO — Custo de posse de investimento global
 
 ## O que é
 
-O ATLAS é uma camada de dados sobre o custo total de possuir um investimento internacional. Ele não diz onde investir: diz quanto custa possuir. A mesma base hierárquica, com país, cidade, instituição e veículo, alimenta três visões: o MAPA, o RÓTULO e o Sr. Investidor.
+O PORTULANO é uma camada de dados sobre o custo total de possuir um investimento internacional. Ele não diz onde investir: diz quanto custa possuir. A mesma base hierárquica, com país, cidade, instituição e veículo, alimenta três módulos: a CARTA, o RÓTULO e o Sr. Investidor.
 
-## Desafio principal
+Claim oficial: "O Portulano não diz onde investir. Diz quanto custa possuir."
 
-Desafio 07 — Compliance que fala português. A solução entrega resposta em português simples, com citação de documento, versão e item, e com abstenção declarada quando não há evidência.
+## Método
 
-## Cobertura de desafios secundários
-
-- Desafio 02 — o motor de custo converte cada parcela em percentual do capital, incluindo o efeito de entrada.
-- Desafio 03 — a memória de cálculo separa efeito de custo, efeito de retenção e efeito de complexidade.
-- Desafio 05 — o RÓTULO explica em duas camadas o que é a cota ou a ação que a pessoa possui.
-- Desafio 06 — o campo de sucessão descreve o caminho documental do inventário e do reconhecimento no exterior.
+- Escopo: mede o custo de POSSUIR, não o retorno esperado.
+- Índice comparável de 0 a 100, exibido sempre com uma casa decimal, e delta sempre contra uma jurisdição de referência declarada (Irlanda).
+- Rastreabilidade: toda afirmação fiscal é informativa e vem com documento, versão e item — ou com abstenção declarada.
+- Os cinco componentes do custo: custódia, administração, spread, retenção na fonte e complexidade.
 
 ## Como testar
 
-Abra a demo pública sem criar conta. No MAPA, busque um país, abra uma instituição e depois um veículo. No RÓTULO, alterne entre o nível 1 e o nível 2 e confira a memória de cálculo. No Sr. Investidor, faça a pergunta de controle de abstenção (feriados em Tóquio) e observe a mensagem de insuficiência de evidência. No Acesso restrito, use o botão de entrada de demonstração.
+Abra a demo pública sem criar conta. Na CARTA, busque um país, abra uma instituição e depois um veículo. No RÓTULO, alterne entre o nível 1 e o nível 2 e confira a memória de cálculo. No Sr. Investidor, faça a pergunta de controle de abstenção (feriados em Tóquio) e observe a mensagem de insuficiência de evidência. No Acesso restrito, use o botão de entrada de demonstração.
 
 ## Modelo de dados
 
 Quatro níveis: país, cidade, instituição e veículo. Cada veículo guarda classe, iof, spread de entrada, administração anual, custódia anual, penalidade de saída, retenção na fonte e número de obrigações acessórias, sempre com fonte, versão e data. Campo sem fonte datada recebe índice nulo e é exibido como sem dado.
 
-## Índice de Fricção
+## Índice
 
 Some o iof, o spread de entrada, cinco vezes a soma da administração e da custódia anuais, a penalidade de saída e cinco vezes a retenção multiplicada pela premissa de rendimento de quatro por cento ao ano. Multiplique esse total por quatro e limite a sessenta pontos para obter a penalidade de custo. Multiplique o número de obrigações acessórias por três e limite a vinte e cinco pontos para obter a penalidade de complexidade. O índice é cem menos as duas penalidades, entre zero e cem.
 
 Dois casos de conferência manual:
 
-- Northbridge Custody: custo total 11,40, penalidade de custo 45,60, complexidade 9, índice **45,4**, desfavorável.
-- Liffey Asset Services: custo total 7,40, penalidade de custo 29,60, complexidade 6, índice **64,4**, atenção.
+- Northbridge Custody: custo total 11,40, penalidade de custo 45,60, complexidade 9, índice **45,4**, atrito alto.
+- Liffey Asset Services: custo total 7,40, penalidade de custo 29,60, complexidade 6, índice **64,4**, baixo atrito.
 - Prairie Clearing House: retenção nula, índice nulo, campo ausente listado.
 
 ## Camada de modelo de linguagem

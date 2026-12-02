@@ -1,6 +1,6 @@
-/* Global styles - ATLAS design tokens, fonts, utilities */
+/* PORTULANO — design tokens, fonts, utilities */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@300;400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -8,21 +8,21 @@
 
 @layer base {
   :root {
-    /* ATLAS — tokens da Instrução de Correção de Rumo v1.0.
-       papel #F7F5F0 · tinta #16171A · fio #D8D3C8 · silhueta #EDE9E0 · bronze #8A6A3B
-       Medido: tinta 16,4/14,8 · tinta-soft 6,1/5,5 · bronze-texto #826435 5,0/4,5
+    /* PORTULANO — tokens do Documento de Identidade de Marca v1.0, seção 6.3.
+       azul-tinta #0E2238 (primária) · pergaminho #EFE8DA (fundos/tabelas) · ocre #A8763E (destaque/delta, <10%)
+       tinta-soft 34,5/30,5 sobre pergaminho · ocre-texto #7A5426 5,0/4,5 sobre pergaminho
        fio fica em 1,4:1 de propósito (linha de 1px, não texto). */
-    --ink: 225 8% 9%;
-    --ink-soft: 45 7% 35%;
-    --paper: 43 30% 95%;
-    --paper-deep: 42 27% 90%;
-    --brass: 36 42% 36%;
-    --brass-soft: 40 30% 74%;
+    --ink: 210 58% 14%;
+    --ink-soft: 210 30% 35%;
+    --paper: 43 41% 89%;
+    --paper-deep: 42 33% 84%;
+    --brass: 31 45% 45%;
+    --brass-soft: 32 35% 74%;
     --teal: 166 56% 28%;
     --amber: 38 72% 30%;
     --rust: 8 51% 37%;
     --slate: 0 0% 34%;
-    --line: 41 17% 82%;
+    --line: 40 20% 74%;
     /* aliases used by the shadcn primitives */
     --background: var(--paper);
     --foreground: var(--ink);
@@ -65,10 +65,10 @@
   .dark {
     --ink: 43 22% 93%;
     --ink-soft: 43 10% 68%;
-    --paper: 40 8% 8%;
-    --paper-deep: 40 8% 12%;
-    --brass: 38 45% 62%;
-    --brass-soft: 38 25% 32%;
+    --paper: 210 45% 8%;
+    --paper-deep: 210 40% 12%;
+    --brass: 31 48% 62%;
+    --brass-soft: 31 25% 32%;
     --teal: 165 38% 50%;
     --amber: 40 65% 57%;
     --rust: 10 50% 58%;
@@ -127,14 +127,7 @@
     letter-spacing: 0.01em;
   }
 
-  /* Phase 5/7 finish: paper-like surfaces, hairline borders, no heavy shadow. */
-  h1,
-  h2,
-  h3 {
-    letter-spacing: -0.01em;
-  }
-
-  /* Focus is never removed: every interactive element shows the brass ring,
+  /* Focus is never removed: every interactive element shows the ocre ring,
      including links, buttons, tabs, segmented controls and table rows. */
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid hsl(var(--brass));
@@ -150,9 +143,9 @@
 }
 
 @layer utilities {
-  /* Extremely subtle topographic contours: drawn with the line token, at low
+  /* Extremely subtle rhumb-line contours: drawn with the line token, at low
      opacity, never competing with the content. */
-  .atlas-contours {
+  .portulano-contours {
     background-image:
       radial-gradient(
         ellipse 120% 60% at 12% 18%,
@@ -180,7 +173,7 @@
   }
 
   /* Diagonal hatch for the missing-data marker: gray, never red. */
-  .atlas-hatch {
+  .portulano-hatch {
     background-image: repeating-linear-gradient(
       45deg,
       hsl(var(--slate)) 0 1.5px,
@@ -188,15 +181,15 @@
     );
   }
 
-  .atlas-motion {
+  .portulano-motion {
     transition:
       opacity 200ms ease,
       transform 200ms ease;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .atlas-motion,
-    .atlas-motion * {
+    .portulano-motion,
+    .portulano-motion * {
       transition-duration: 0ms !important;
       animation-duration: 0ms !important;
     }

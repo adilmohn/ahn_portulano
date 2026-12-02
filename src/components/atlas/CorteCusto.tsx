@@ -103,7 +103,7 @@ export default function CorteCusto({
                     aria-hidden
                     className={cn(
                       'block w-10 border border-ink/25',
-                      stratum.undecomposed || value === null ? 'atlas-hatch' : 'bg-brass-soft',
+                      stratum.undecomposed || value === null ? 'portulano-hatch' : 'bg-brass-soft',
                     )}
                     style={{ height: `${weight}px` }}
                   />

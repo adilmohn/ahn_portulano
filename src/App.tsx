@@ -1,13 +1,13 @@
-/* ATLAS — lazy routes with Suspense and an ErrorBoundary. Phase 0 placeholders only. */
+/* PORTULANO — router: lazy routes with Suspense and an ErrorBoundary. */
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import AppShell from './components/atlas/AppShell'
-import ErrorBoundary from './components/atlas/ErrorBoundary'
+import AppShell from './components/portulano/AppShell'
+import ErrorBoundary from './components/portulano/ErrorBoundary'
 import NotFound from './pages/NotFound'
-import { TEXTS } from '@/lib/atlas/constants'
+import { TEXTS, ROUTES } from '@/lib/atlas/constants'
 
 const Home = lazy(() => import('./pages/Home'))
 const MapPage = lazy(() => import('./pages/MapPage'))
@@ -32,13 +32,13 @@ const App = () => (
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route element={<AppShell />}>
-              <Route path="/" element={<Home />} />
-              <Route path="/mapa" element={<MapPage />} />
+              <Route path={ROUTES.home} element={<Home />} />
+              <Route path={ROUTES.map} element={<MapPage />} />
               <Route path="/rotulo" element={<LabelIndexPage />} />
               <Route path="/rotulo/:vehicleId" element={<LabelPage />} />
-              <Route path="/sr-investidor" element={<AdvisorPage />} />
-              <Route path="/documentacao" element={<DocumentationPage />} />
-              <Route path="/acesso-restrito" element={<RestrictedAccess />} />
+              <Route path={ROUTES.advisor} element={<AdvisorPage />} />
+              <Route path={ROUTES.documentation} element={<DocumentationPage />} />
+              <Route path={ROUTES.access} element={<RestrictedAccess />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>

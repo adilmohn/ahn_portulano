@@ -1,0 +1,9 @@
+/* PORTULANO — brand colors from the Documento de Identidade de Marca v1.0, §6.3.
+   ink #0E2238 (primária) · paper #EFE8DA (fundos/tabelas) · ocre #A8763E (destaque/delta, <10%). */
+
+:root {
+  --portulano-ink: #0e2238;
+  --portulano-paper: #efe8da;
+  --portulano-ocre: #a8763e;
+  --portulano-ocre-text: #7a5426;
+}

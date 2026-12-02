@@ -1,8 +1,8 @@
-/* ATLAS shell — top bar, content area and footer. Rendered as the router layout. */
+/* PORTULANO shell — top bar, content area and footer. Rendered as the router layout. */
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Menu, Moon, Sun } from 'lucide-react'
-import AtlasMark from '@/components/atlas/AtlasMark'
+import PortulanoMark from '@/components/portulano/PortulanoMark'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -35,7 +35,7 @@ export default function AppShell() {
     to === ROUTES.home ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`)
 
   return (
-    <div className="atlas-contours flex min-h-screen flex-col bg-paper text-ink">
+    <div className="portulano-contours flex min-h-dvh flex-col bg-paper text-ink">
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper-deep focus:px-4 focus:py-2"
@@ -48,11 +48,16 @@ export default function AppShell() {
           <Link
             to={ROUTES.home}
             className="flex min-h-[44px] items-center gap-2.5"
-            aria-label={TEXTS.shell.home}
+            aria-label={`${TEXTS.productName} — ${TEXTS.productTagline}`}
           >
-            <AtlasMark size={30} variant={theme === 'dark' ? 'dark' : 'light'} />
-            <span className="font-serif text-lg font-semibold uppercase tracking-[0.32em] text-ink">
-              {TEXTS.productName}
+            <PortulanoMark size={30} variant={theme === 'dark' ? 'dark' : 'light'} />
+            <span className="flex flex-col">
+              <span className="font-serif text-lg font-semibold uppercase tracking-[0.32em] text-ink">
+                {TEXTS.productName}
+              </span>
+              <span className="hidden text-[10px] uppercase tracking-[0.14em] text-ink-soft md:block">
+                {TEXTS.productTagline}
+              </span>
             </span>
           </Link>
 
@@ -155,12 +160,17 @@ export default function AppShell() {
       <footer className="border-t border-line bg-paper-deep/60">
         <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-2 px-4 py-6 text-xs leading-relaxed text-ink-soft md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
-            <AtlasMark size={22} variant={theme === 'dark' ? 'dark' : 'light'} decorative={false} />
+            <PortulanoMark
+              size={22}
+              variant={theme === 'dark' ? 'dark' : 'light'}
+              decorative={false}
+            />
             <p className="max-w-xl">{TEXTS.footer.fictional}</p>
           </div>
-          <p className="max-w-md md:text-right">
-            {TEXTS.footer.informative} {TEXTS.footer.fiscal}
-          </p>
+          <div className="max-w-md md:text-right">
+            <p>{TEXTS.footer.informative}</p>
+            <p>{TEXTS.footer.fiscal}</p>
+          </div>
         </div>
       </footer>
     </div>

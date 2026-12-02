@@ -88,7 +88,9 @@ export default function EscalaAtrito({
               aria-hidden
             />
           ))}
-          {clamped === null ? <span className="atlas-hatch absolute inset-0" aria-hidden /> : null}
+          {clamped === null ? (
+            <span className="portulano-hatch absolute inset-0" aria-hidden />
+          ) : null}
         </div>
 
         {/* band limits, published on the component */}

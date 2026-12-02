@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:09:08.362Z",
+  "generatedAt": "2026-12-02T22:19:52.593Z",
   "collections": [
     {
       "name": "users",
@@ -42,6 +42,251 @@
       "indexes": [
         "CREATE UNIQUE INDEX `idx_tokenKey__pb_users_auth_` ON `users` (`tokenKey`)",
         "CREATE UNIQUE INDEX `idx_email__pb_users_auth_` ON `users` (`email`) WHERE `email` != ''"
+      ]
+    },
+    {
+      "name": "atlas_telemetry",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "",
+        "update": "@request.auth.id != ''",
+        "delete": "@request.auth.id != ''"
+      },
+      "fields": [
+        {
+          "name": "question",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "result",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "had_citation",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "abstained",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": ["CREATE INDEX idx_atlas_telemetry_created ON atlas_telemetry (created DESC)"]
+    },
+    {
+      "name": "atlas_settings",
+      "type": "base",
+      "apiRules": {
+        "list": "",
+        "view": "",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != ''",
+        "delete": "@request.auth.id != ''"
+      },
+      "fields": [
+        {
+          "name": "key",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "llm_enabled",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "similarity_threshold",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": ["CREATE UNIQUE INDEX idx_atlas_settings_key ON atlas_settings (key)"]
+    },
+    {
+      "name": "atlas_points",
+      "type": "base",
+      "apiRules": {
+        "list": "",
+        "view": "",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != ''",
+        "delete": "@request.auth.id != ''"
+      },
+      "fields": [
+        {
+          "name": "point_id",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "institution",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "institution_type",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["custodian", "distributor", "administrator"]
+        },
+        {
+          "name": "vehicle_class",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["direct share", "ETF", "fund unit", "REIT"]
+        },
+        {
+          "name": "iof",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "entry_spread",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "annual_administration",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "annual_custody",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "exit_penalty",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "withholding",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "obligations",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "version",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "date",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "withholding_absent",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "undecomposed",
+          "type": "bool",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_atlas_points_point_id ON atlas_points (point_id)",
+        "CREATE INDEX idx_atlas_points_country ON atlas_points (country)"
       ]
     }
   ]

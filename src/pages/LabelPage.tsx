@@ -1,24 +1,23 @@
-/* ATLAS — RÓTULO. Six fixed fields, two reading levels, the calculation memory
+/* PORTULANO — RÓTULO. Six fixed fields, two reading levels, the calculation memory
    open and a permanent notice. One vehicle per page, read by identifier. */
 
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import BlocoEfeitoFiscal from '@/components/atlas/BlocoEfeitoFiscal'
-import CorteCusto from '@/components/atlas/CorteCusto'
-import EscalaAtrito from '@/components/atlas/EscalaAtrito'
-import { ROUTES, TEXTS, advisorPath } from '@/lib/atlas/constants'
-import { breakdownOf, frictionIndex, missingCostFields } from '@/lib/atlas/friction'
+import BlocoEfeitoFiscal from '@/components/portulano/BlocoEfeitoFiscal'
+import CorteCusto from '@/components/portulano/CorteCusto'
+import EscalaAtrito from '@/components/portulano/EscalaAtrito'
+import { ROUTES, TEXTS, advisorPath } from '@/lib/portulano/constants'
+import { breakdownOf, frictionIndex, missingCostFields } from '@/lib/portulano/friction'
 import {
   INSTITUTION_TYPE_LABEL,
   VEHICLE_CLASS_LABEL,
   formatIndex,
   formatDate,
   formatPercent,
-  formatPoints,
-} from '@/lib/atlas/format'
-import { useAtlasData } from '@/lib/atlas/useAtlasData'
-import type { IndexReading } from '@/lib/atlas/types'
+} from '@/lib/portulano/format'
+import { useAtlasData } from '@/lib/portulano/useAtlasData'
+import type { IndexReading } from '@/lib/portulano/types'
 import { cn } from '@/lib/utils'
 
 const REFERENCE_JURISDICTION = 'Irlanda'

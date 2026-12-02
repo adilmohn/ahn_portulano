@@ -15,19 +15,19 @@ export interface DeclaredGap {
 
 export default function PranchaLacunas({ gaps }: { gaps: DeclaredGap[] }): JSX.Element {
   return (
-    <section className="border border-line bg-paper" aria-label={TEXTS.map.gapsTitle}>
+    <section className="border border-line bg-paper" aria-label={TEXTS.carta.gapsTitle}>
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line px-4 py-3">
         <div>
-          <h2 className="font-serif text-base text-ink">{TEXTS.map.gapsTitle}</h2>
+          <h2 className="font-serif text-base text-ink">{TEXTS.carta.gapsTitle}</h2>
           <p className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-ink-soft">
-            {TEXTS.map.gapsHint}
+            {TEXTS.carta.gapsHint}
           </p>
         </div>
-        <span className="tabular text-sm text-ink">{TEXTS.map.gapsCount(gaps.length)}</span>
+        <span className="tabular text-sm text-ink">{TEXTS.carta.gapsCount(gaps.length)}</span>
       </header>
 
       {gaps.length === 0 ? (
-        <p className="px-4 py-6 text-sm text-ink-soft">{TEXTS.map.gapsEmpty}</p>
+        <p className="px-4 py-6 text-sm text-ink-soft">{TEXTS.carta.gapsEmpty}</p>
       ) : (
         <ol className="divide-y divide-line">
           {gaps.map((gap) => (
@@ -38,7 +38,7 @@ export default function PranchaLacunas({ gaps }: { gaps: DeclaredGap[] }): JSX.E
               {/* MarcaLacuna: contorno tracejado, objeto de primeira classe */}
               <span
                 aria-hidden
-                className="atlas-hatch inline-block h-5 w-5 shrink-0 border border-dashed border-slate"
+                className="portulano-hatch inline-block h-5 w-5 shrink-0 border border-dashed border-slate"
               />
               <div className="min-w-0">
                 <p className="truncate text-sm text-ink">
@@ -59,7 +59,7 @@ export default function PranchaLacunas({ gaps }: { gaps: DeclaredGap[] }): JSX.E
       )}
 
       <footer className="border-t border-line px-4 py-3 text-[10px] leading-relaxed text-ink-soft">
-        {TEXTS.map.gapsNote}
+        {TEXTS.carta.gapsNote}
       </footer>
     </section>
   )

@@ -28,7 +28,7 @@ export default function MarcaLacuna({
       <span
         aria-hidden
         className={cn(
-          'atlas-hatch inline-block shrink-0 border border-dashed border-slate',
+          'portulano-hatch inline-block shrink-0 border border-dashed border-slate',
           size === 'sm' ? 'h-3 w-3' : 'h-4 w-4',
         )}
       />

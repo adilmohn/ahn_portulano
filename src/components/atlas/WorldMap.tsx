@@ -1,4 +1,4 @@
-/* ATLAS — world map. Countries drawn from the Natural Earth 110m public-domain
+/* PORTULANO — world map. Countries drawn from the Natural Earth 110m public-domain
    geometry, projected to a simple equirectangular view with pan and zoom.
    Clicking a country or a marker selects it; the page reacts to the selection. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -138,7 +138,7 @@ interface WorldMapProps {
   }
 }
 
-/* Seção 4: paleta monocromática com um único acento. O estado é lido pela
+/* §6.3: paleta monocromática com um único acento. O estado é lido pela
    posição, pelo rótulo e pela densidade do traço — nunca por três cores. */
 const STATE_FILL: Record<string, string> = {
   favorable: 'hsl(var(--ink))',
@@ -390,7 +390,10 @@ export default function WorldMap({
           <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-ink/30" /> atrito alto ≤ 39
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span aria-hidden className="atlas-hatch h-2.5 w-2.5 rounded-full border border-slate" />{' '}
+          <span
+            aria-hidden
+            className="portulano-hatch h-2.5 w-2.5 rounded-full border border-slate"
+          />{' '}
           sem dado
         </span>
         <span className="ml-auto">{labels.withData}</span>

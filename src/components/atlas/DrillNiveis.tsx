@@ -1,4 +1,4 @@
-/* ATLAS — DrillNiveis (Instrução §3.5, Onda 3). Cada nível da descida tem
+/* PORTULANO — DrillNiveis (§5.4). Cada nível da descida tem
    unidade visual própria, para o usuário saber onde está:
      anel (jurisdição) → ponto (praça) → marca (instituição) → ficha (veículo)
    O caminho fica sempre visível e o retorno é previsível. */
@@ -52,14 +52,14 @@ export default function DrillNiveis({
   return (
     <section
       className={cn('border border-line bg-paper', className)}
-      aria-label={TEXTS.map.drillsTitle}
+      aria-label={TEXTS.carta.drillsTitle}
     >
       <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line px-4 py-2">
         <div>
           <h2 className="text-[11px] uppercase tracking-[0.16em] text-ink-soft">
-            {TEXTS.map.drillsTitle}
+            {TEXTS.carta.drillsTitle}
           </h2>
-          <p className="mt-0.5 text-[10px] text-ink-soft">{TEXTS.map.drillsHint}</p>
+          <p className="mt-0.5 text-[10px] text-ink-soft">{TEXTS.carta.drillsHint}</p>
         </div>
         {canBack ? (
           <button
@@ -67,13 +67,13 @@ export default function DrillNiveis({
             onClick={onBack}
             className="min-h-[44px] px-2 text-[10px] uppercase tracking-[0.12em] text-brass"
           >
-            {TEXTS.map.drillBack}
+            {TEXTS.carta.drillBack}
           </button>
         ) : null}
       </header>
 
       {trail.length === 0 ? (
-        <p className="px-4 py-4 text-sm text-ink-soft">{TEXTS.map.drillEmpty}</p>
+        <p className="px-4 py-4 text-sm text-ink-soft">{TEXTS.carta.drillEmpty}</p>
       ) : (
         <ol className="divide-y divide-line">
           {trail.map((step, index) => (
@@ -86,10 +86,10 @@ export default function DrillNiveis({
               <div className="min-w-0 flex-1">
                 <p className="text-[9px] uppercase tracking-[0.12em] text-ink-soft">
                   {[
-                    TEXTS.map.drillLevel1,
-                    TEXTS.map.drillLevel2,
-                    TEXTS.map.drillLevel3,
-                    TEXTS.map.drillLevel4,
+                    TEXTS.carta.drillLevel1,
+                    TEXTS.carta.drillLevel2,
+                    TEXTS.carta.drillLevel3,
+                    TEXTS.carta.drillLevel4,
                   ][index] ?? step.key}
                 </p>
                 <p className="truncate text-sm text-ink">

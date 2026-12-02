@@ -1,6 +1,8 @@
-/* ATLAS — home page: headline, three blocks, live numbers and the positioning line. */
+/* PORTULANO — home page: logotipo + descritor, claim, pergunta, método, módulos e assinaturas.
+   Ordem obrigatória: Documento de Identidade de Marca PORTULANO v1.0, seção 9.1. */
 import { Link } from 'react-router-dom'
 import { TEXTS, ROUTES } from '@/lib/atlas/constants'
+import PortulanoMark from '@/components/atlas/PortulanoMark'
 
 const BLOCKS = [
   { title: TEXTS.home.blockMapTitle, body: TEXTS.home.blockMapBody, to: ROUTES.map },
@@ -11,14 +13,35 @@ const BLOCKS = [
 export default function Home() {
   return (
     <div className="mx-auto w-full max-w-[1200px] px-4 py-12 md:py-16">
+      {/* §9.1 (1) logotipo com o descritor — a marca nunca aparece sozinha no primeiro contato (§3.3) */}
       <header className="max-w-3xl">
-        <p className="text-[11px] uppercase tracking-[0.24em] text-brass">{TEXTS.productTagline}</p>
-        <h1 className="mt-3 font-serif text-3xl leading-tight text-ink md:text-5xl">
+        <div className="flex items-center gap-3">
+          <PortulanoMark size={40} variant="light" />
+          <div>
+            <p className="font-serif text-2xl font-semibold uppercase tracking-[0.24em] text-ink md:text-3xl">
+              {TEXTS.productName}
+            </p>
+            <p className="mt-0.5 text-xs uppercase tracking-[0.18em] text-ink-soft">
+              {TEXTS.productTagline}
+            </p>
+          </div>
+        </div>
+
+        {/* §9.1 (2) o claim */}
+        <p className="mt-8 border-l-2 border-brass pl-4 font-serif text-xl leading-relaxed text-ink md:text-3xl">
+          {TEXTS.positioning}
+        </p>
+
+        {/* §9.1 (3) a pergunta que abre o produto */}
+        <h1 className="mt-8 font-serif text-3xl leading-tight text-ink md:text-4xl">
           {TEXTS.home.headline}
         </h1>
+
+        {/* §9.1 (4) a linha de método */}
         <p className="mt-4 text-base leading-relaxed text-ink-soft">{TEXTS.home.subtitle}</p>
       </header>
 
+      {/* §9.1 (5) acesso aos três módulos, na ordem Carta, Rótulo, Sr. Investidor */}
       <div className="mt-10 grid gap-3 md:grid-cols-3">
         {BLOCKS.map((block) => (
           <Link
@@ -39,13 +62,12 @@ export default function Home() {
         ))}
       </div>
 
-      {/* Instrução §4: os contadores "Jurisdições / Veículos / Lacunas" foram
-          removidos sem substituição — em demonstração, comunicam escassez. */}
-      <p className="mt-10 border-l-2 border-brass pl-4 font-serif text-lg leading-relaxed text-ink md:text-2xl">
-        {TEXTS.positioning}
-      </p>
-
-      <p className="mt-8 text-xs leading-relaxed text-ink-soft">{TEXTS.footer.fictional}</p>
+      {/* §9.1 (6) as duas assinaturas obrigatórias no rodapé (§5.7) */}
+      <div className="mt-12 border-t border-line pt-4">
+        <p className="text-xs leading-relaxed text-ink-soft">{TEXTS.footer.informative}</p>
+        <p className="mt-1 text-xs leading-relaxed text-ink-soft">{TEXTS.footer.fiscal}</p>
+        <p className="mt-3 text-xs leading-relaxed text-ink-soft">{TEXTS.footer.fictional}</p>
+      </div>
     </div>
   )
 }

@@ -1,9 +1,11 @@
-/* ATLAS — route paths and every interface text. No Portuguese string lives inside a component. */
+/* PORTULANO — route paths and every interface text. No Portuguese string lives inside a component.
+   Verbal architecture per the Documento de Identidade de Marca v1.0 (§5.4): modules are
+   CARTA (antigo "Mapa"), RÓTULO and SR. INVESTIDOR, always presented in this order. */
 import { formatIndex, formatPercent } from './format'
 
 export const ROUTES = {
   home: '/',
-  map: '/mapa',
+  map: '/carta',
   labelIndex: '/rotulo',
   label: '/rotulo/:vehicleId',
   advisor: '/sr-investidor',
@@ -17,12 +19,12 @@ export const advisorPath = (vehicleId?: string): string =>
   vehicleId ? `/sr-investidor?veiculo=${vehicleId}` : '/sr-investidor'
 
 export const TEXTS = {
-  productName: 'ATLAS',
-  productTagline: 'Atlas de Custos de Investimento Global',
-  positioning: 'O ATLAS não diz onde investir. Diz quanto custa possuir.',
+  productName: 'PORTULANO',
+  productTagline: 'Custo de posse de investimento global',
+  positioning: 'O Portulano não diz onde investir. Diz quanto custa possuir.',
 
   nav: {
-    map: 'Mapa',
+    map: 'Carta',
     label: 'Rótulo',
     advisor: 'Sr. Investidor',
     documentation: 'Documentação',
@@ -37,7 +39,7 @@ export const TEXTS = {
     themeToDark: 'Ativar tema escuro',
     skipToContent: 'Ir para o conteúdo',
     placeholder: 'Esta área será construída na próxima fase.',
-    home: 'Página inicial do ATLAS',
+    home: 'Página inicial do Portulano',
   },
 
   footer: {
@@ -46,7 +48,7 @@ export const TEXTS = {
     informative: 'Produto informativo. Não é recomendação de investimento e não executa operações.',
     fiscal:
       'Toda afirmação fiscal é informativa e não substitui a orientação de um profissional habilitado.',
-    markLabel: 'Símbolo do ATLAS',
+    markLabel: 'Símbolo do Portulano',
   },
 
   errors: {
@@ -98,8 +100,8 @@ export const TEXTS = {
       'O ILP começa em 100 e desconta a penalidade de custo e a penalidade de complexidade. Quanto menor o custo de posse, maior a liberdade.',
   },
 
-  map: {
-    title: 'Mapa',
+  carta: {
+    title: 'Carta',
     subtitle:
       'Cada anel é uma praça de posse. A espessura de cada camada é o seu custo em cinco anos, medido a partir da jurisdição de referência.',
     searchLabel: 'Buscar país, cidade ou instituição',
@@ -136,8 +138,8 @@ export const TEXTS = {
     evidence: 'Fonte, versão e data',
     openLabel: 'Abrir rótulo',
 
-    /* Prancha 02 — mapa de praças e camadas (Onda 2) */
-    platesTitle: 'Prancha 02 — Mapa de praças e camadas',
+    /* Prancha 02 — carta de praças e camadas */
+    platesTitle: 'Prancha 02 — Carta de praças e camadas',
     platesHint:
       'Anéis concêntricos · custo de posse em 5 anos · delta contra a jurisdição de referência',
     platesReference: 'Referência',
@@ -157,7 +159,7 @@ export const TEXTS = {
         ctp === null ? TEXTS.status.missing : `custo de posse ${formatPercent(ctp)} em cinco anos`
       }, ${withData} ${withData === 1 ? 'veículo com dado' : 'veículos com dado'} e ${withoutData} sem dado`,
 
-    /* Prancha 03 — lacunas declaradas (Onda 3) */
+    /* Prancha 03 — lacunas declaradas */
     gapsTitle: 'Prancha 03 — Lacunas declaradas',
     gapsHint: 'O vazio é um ativo do produto: declarado, contado e localizado',
     gapsColumnPlace: 'Praça',
@@ -169,7 +171,7 @@ export const TEXTS = {
     gapsNote:
       'Nenhum campo nulo é preenchido por estimativa. Onde a evidência não existe, o produto diz que não sabe.',
 
-    /* Gramática dos quatro níveis (Onda 3) */
+    /* Gramática dos quatro níveis */
     drillsTitle: 'Quatro níveis da posse',
     drillsHint: 'Anel (jurisdição) → ponto (praça) → marca (instituição) → ficha (veículo)',
     drillLevel1: 'Anel · jurisdição',
@@ -189,7 +191,7 @@ export const TEXTS = {
     notFoundTitle: 'Veículo não encontrado',
     notFoundBody: 'O identificador informado não existe na base desta demonstração.',
     pickVehicle: 'Rótulo',
-    pickVehicleBody: 'Escolha um veículo no Mapa para abrir a ficha completa.',
+    pickVehicleBody: 'Escolha um veículo na Carta para abrir a ficha completa.',
     indexTitle: 'Catálogo de rótulos',
     indexBody:
       'Cada linha é uma ficha. O ILP mede a liberdade de posse sobre 100; o custo ao lado é o Custo Total de Posse em cinco anos.',
@@ -266,7 +268,7 @@ export const TEXTS = {
 
   legal: {
     license: 'MIT',
-    demoAlias: 'https://atlasinvestidor.goskip.app',
+    demoAlias: 'https://portulano.goskip.app',
   },
 
   access: {
@@ -362,19 +364,16 @@ export const TEXTS = {
     headline: 'Quanto custa possuir um investimento fora do Brasil?',
     subtitle:
       'Uma camada de dados sobre o custo total de posse: custódia, administração, spread, retenção e complexidade, em português claro.',
-    blockMapTitle: 'MAPA',
+    blockMapTitle: 'CARTA',
     blockMapBody:
       'Cada praça como anéis de camadas: veículo, instituição, jurisdição e saída, com o delta contra a jurisdição de referência.',
     blockLabelTitle: 'RÓTULO',
     blockLabelBody:
       'A ficha de um veículo em seis campos, com dois níveis de leitura e o corte longitudinal do custo.',
-    blockAdvisorTitle: 'Sr. Investidor',
+    blockAdvisorTitle: 'SR. INVESTIDOR',
     blockAdvisorBody:
       'Perguntas respondidas com citação de documento, versão e item, ou com abstenção declarada.',
     open: 'Abrir',
-    numbersJurisdictions: 'Jurisdições',
-    numbersVehicles: 'Veículos',
-    numbersGaps: 'Lacunas',
   },
 
   docs: {

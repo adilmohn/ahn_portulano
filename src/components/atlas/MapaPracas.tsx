@@ -124,7 +124,7 @@ function Rings({ spot, selected }: { spot: PracticeSpot; selected: boolean }): J
             strokeWidth={1}
             strokeDasharray="3 3"
           >
-            <title>{TEXTS.map.platesUndecomposed}</title>
+            <title>{TEXTS.carta.platesUndecomposed}</title>
           </circle>
         </>
       ) : (
@@ -183,17 +183,17 @@ export default function MapaPracas({
   const scaleMax = matrix.length ? Math.max(...matrix.map((spot) => spot.ctp as number)) * 1.08 : 10
 
   return (
-    <section className="border border-line bg-paper" aria-label={TEXTS.map.platesTitle}>
+    <section className="border border-line bg-paper" aria-label={TEXTS.carta.platesTitle}>
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line px-4 py-3">
         <div>
-          <h2 className="font-serif text-base text-ink">{TEXTS.map.platesTitle}</h2>
+          <h2 className="font-serif text-base text-ink">{TEXTS.carta.platesTitle}</h2>
           <p className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-ink-soft">
-            {TEXTS.map.platesHint}
+            {TEXTS.carta.platesHint}
           </p>
         </div>
         <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.1em] text-ink-soft">
           <span>
-            {TEXTS.map.platesReference}: <strong className="text-ink">{referenceName}</strong>
+            {TEXTS.carta.platesReference}: <strong className="text-ink">{referenceName}</strong>
           </span>
         </div>
       </header>
@@ -213,11 +213,11 @@ export default function MapaPracas({
         <span className="inline-flex items-center gap-1.5">
           <span
             aria-hidden
-            className="atlas-hatch inline-block h-2.5 w-2.5 rounded-full border border-slate"
+            className="portulano-hatch inline-block h-2.5 w-2.5 rounded-full border border-slate"
           />
-          {TEXTS.map.platesUndecomposed}
+          {TEXTS.carta.platesUndecomposed}
         </span>
-        <span className="ml-auto">{TEXTS.map.platesScale(formatPercent(scaleMax))}</span>
+        <span className="ml-auto">{TEXTS.carta.platesScale(formatPercent(scaleMax))}</span>
       </div>
 
       <ul className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 lg:grid-cols-4">
@@ -232,7 +232,7 @@ export default function MapaPracas({
                 onFocus={() => setFocus(spot.id)}
                 onBlur={() => setFocus((current) => (current === spot.id ? null : current))}
                 aria-pressed={isSelected}
-                aria-label={TEXTS.map.platesAria(
+                aria-label={TEXTS.carta.platesAria(
                   spot.name,
                   spot.ilp,
                   spot.ctp,
@@ -265,7 +265,7 @@ export default function MapaPracas({
                 </div>
                 <div className="tabular text-[10px] text-ink-soft">
                   {spot.deltaReference === null
-                    ? TEXTS.map.platesGapLabel
+                    ? TEXTS.carta.platesGapLabel
                     : `${spot.deltaReference > 0 ? '+' : ''}${formatPercent(spot.deltaReference)} vs ${referenceName}`}
                 </div>
                 {isFocus ? (
@@ -288,7 +288,7 @@ export default function MapaPracas({
 
       {gaps.length > 0 ? (
         <footer className="border-t border-line px-4 py-2 text-[10px] uppercase tracking-[0.1em] text-ink-soft">
-          {TEXTS.map.platesGapCount(gaps.length)}
+          {TEXTS.carta.platesGapCount(gaps.length)}
         </footer>
       ) : null}
     </section>

@@ -1,5 +1,5 @@
-/* ATLAS — MAPA. Country and city aggregated as points; a detail panel drills
-   country → institution → vehicle. Four states, search, filters, counters. */
+/* CARTA — praças agregadas por país e cidade; um painel de detalhe desce
+   jurisdição → instituição → veículo. Quatro estados, busca, filtros, contadores. */
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { X } from 'lucide-react'
@@ -25,7 +25,7 @@ import { useAtlasData } from '@/lib/atlas/useAtlasData'
 import type { IndexReading } from '@/lib/atlas/types'
 import { cn } from '@/lib/utils'
 
-/* Guardrail (Seção 4): paleta monocromática com um único acento — semáforo de
+/* Guardrail (§6.3): paleta monocromática com um único acento — semáforo de
    três cores proibido. A diferença de estado é declarada em texto, nunca só cor. */
 const STATE_RING: Record<IndexReading, string> = {
   favorable: 'border-ink',
@@ -70,7 +70,7 @@ const aggregate = (
       ? Math.round((values.reduce((sum, result) => sum + result.index, 0) / values.length) * 10) /
         10
       : null
-    /* Faixas publicadas na legenda (Instrução 1.5), as mesmas do motor. */
+    /* Faixas publicadas na legenda (§6.5), as mesmas do motor. */
     const reading: IndexReading =
       average === null
         ? 'missing'
@@ -110,7 +110,7 @@ const Marker = ({
         'inline-block shrink-0 rounded-full border-2 bg-paper',
         size === 'lg' ? 'h-6 w-6' : 'h-4 w-4',
         STATE_RING[reading],
-        reading === 'missing' && 'atlas-hatch',
+        reading === 'missing' && 'portulano-hatch',
       )}
     />
     <span className={cn('text-[11px] uppercase tracking-[0.1em]', STATE_TEXT[reading])}>
@@ -236,7 +236,7 @@ export default function MapPage() {
             id: `gap-${spot.id}`,
             place: spot.name,
             country: spot.country,
-            layer: TEXTS.map.drillLevel4,
+            layer: TEXTS.carta.drillLevel4,
             reason: first?.source ? TEXTS.label.missingFields : TEXTS.label.noEvidence,
             declaredAt: first?.date ?? null,
           }
@@ -294,23 +294,23 @@ export default function MapPage() {
         }}
       />
       {!country ? (
-        <p className="text-sm text-ink-soft">{TEXTS.map.selectPoint}</p>
+        <p className="text-sm text-ink-soft">{TEXTS.carta.selectPoint}</p>
       ) : (
         <>
           <div>
             <p className="text-[11px] uppercase tracking-[0.16em] text-ink-soft">
-              {TEXTS.map.kindCountry}
+              {TEXTS.carta.kindCountry}
             </p>
             <h2 className="font-serif text-2xl text-ink">{country.name}</h2>
             <p className="mt-1 text-xs text-ink-soft">
-              {country.hasTreatyWithBrazil ? TEXTS.map.treatyYes : TEXTS.map.treatyNo}
+              {country.hasTreatyWithBrazil ? TEXTS.carta.treatyYes : TEXTS.carta.treatyNo}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">{country.regulatoryNote}</p>
           </div>
 
           <div>
             <h3 className="mb-2 text-[11px] uppercase tracking-[0.16em] text-ink-soft">
-              {TEXTS.map.institutions}
+              {TEXTS.carta.institutions}
             </h3>
             <ul className="divide-y divide-line border-y border-line">
               {institutionRows.map((row) => {
@@ -325,12 +325,12 @@ export default function MapPage() {
                       <span>
                         <span className="block text-sm text-ink">{row.institutionName}</span>
                         <span className="block text-xs text-ink-soft">
-                          {row.cityName} · {TEXTS.map.kindVehicle}
+                          {row.cityName} · {TEXTS.carta.kindVehicle}
                         </span>
                       </span>
                       <span className="flex items-center gap-3">
                         <span className="font-numeric text-xl text-ink">
-                          {result.index === null ? TEXTS.map.noIndex : formatIndex(result.index)}
+                          {result.index === null ? TEXTS.carta.noIndex : formatIndex(result.index)}
                         </span>
                         <Marker reading={result.reading} label={TEXTS.status[result.reading]} />
                       </span>
@@ -342,7 +342,7 @@ export default function MapPage() {
                       to={labelPath(row.id)}
                       className="mt-2 inline-flex min-h-[44px] items-center text-xs uppercase tracking-[0.12em] text-brass"
                     >
-                      {TEXTS.map.openLabel}
+                      {TEXTS.carta.openLabel}
                     </Link>
                   </li>
                 )
@@ -357,8 +357,10 @@ export default function MapPage() {
   return (
     <div className="mx-auto w-full max-w-[1400px] px-4 py-8">
       <header className="mb-6">
-        <h1 className="font-serif text-3xl text-ink md:text-4xl">{TEXTS.map.title}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{TEXTS.map.subtitle}</p>
+        <h1 className="font-serif text-3xl text-ink md:text-4xl">{TEXTS.carta.title}</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          {TEXTS.carta.subtitle}
+        </p>
       </header>
 
       <div className="mb-4 grid gap-3 md:grid-cols-4">
@@ -367,29 +369,29 @@ export default function MapPage() {
             htmlFor="map-search"
             className="mb-1 block text-[11px] uppercase tracking-[0.12em] text-ink-soft"
           >
-            {TEXTS.map.searchLabel}
+            {TEXTS.carta.searchLabel}
           </label>
           <Input
             id="map-search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder={TEXTS.map.searchPlaceholder}
+            placeholder={TEXTS.carta.searchPlaceholder}
             className="h-11 border-line bg-paper-deep"
           />
         </div>
         <div>
           <span className="mb-1 block text-[11px] uppercase tracking-[0.12em] text-ink-soft">
-            {TEXTS.map.filterClass}
+            {TEXTS.carta.filterClass}
           </span>
           <Select value={vehicleClass} onValueChange={setVehicleClass}>
             <SelectTrigger
               className="h-11 border-line bg-paper-deep"
-              aria-label={TEXTS.map.filterClass}
+              aria-label={TEXTS.carta.filterClass}
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">{TEXTS.map.filterClassAll}</SelectItem>
+              <SelectItem value="all">{TEXTS.carta.filterClassAll}</SelectItem>
               {vehicleClasses.map((item) => (
                 <SelectItem key={item} value={item}>
                   {VEHICLE_CLASS_LABEL[item] ?? item}
@@ -400,19 +402,19 @@ export default function MapPage() {
         </div>
         <div>
           <span className="mb-1 block text-[11px] uppercase tracking-[0.12em] text-ink-soft">
-            {TEXTS.map.filterTreaty}
+            {TEXTS.carta.filterTreaty}
           </span>
           <Select value={treaty} onValueChange={setTreaty}>
             <SelectTrigger
               className="h-11 border-line bg-paper-deep"
-              aria-label={TEXTS.map.filterTreaty}
+              aria-label={TEXTS.carta.filterTreaty}
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">{TEXTS.map.filterTreatyAll}</SelectItem>
-              <SelectItem value="yes">{TEXTS.map.filterTreatyYes}</SelectItem>
-              <SelectItem value="no">{TEXTS.map.filterTreatyNo}</SelectItem>
+              <SelectItem value="all">{TEXTS.carta.filterTreatyAll}</SelectItem>
+              <SelectItem value="yes">{TEXTS.carta.filterTreatyYes}</SelectItem>
+              <SelectItem value="no">{TEXTS.carta.filterTreatyNo}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -420,23 +422,23 @@ export default function MapPage() {
 
       <div className="mb-6 flex flex-wrap items-center gap-4 border-y border-line py-3 text-xs text-ink-soft">
         <span>
-          {TEXTS.map.totalVehicles}:{' '}
+          {TEXTS.carta.totalVehicles}:{' '}
           <strong className="font-numeric text-ink">{rows.length}</strong>
         </span>
         <span>
-          {TEXTS.map.totalGaps}: <strong className="font-numeric text-ink">{gaps}</strong>
+          {TEXTS.carta.totalGaps}: <strong className="font-numeric text-ink">{gaps}</strong>
         </span>
         <button
           type="button"
           onClick={() => setSort((current) => (current === 'desc' ? 'asc' : 'desc'))}
           className="ml-auto min-h-[44px] px-2 text-xs uppercase tracking-[0.12em] text-brass"
-          aria-label={sort === 'desc' ? TEXTS.map.sortDesc : TEXTS.map.sortAsc}
+          aria-label={sort === 'desc' ? TEXTS.carta.sortDesc : TEXTS.carta.sortAsc}
         >
-          {sort === 'desc' ? TEXTS.map.sortDesc : TEXTS.map.sortAsc}
+          {sort === 'desc' ? TEXTS.carta.sortDesc : TEXTS.carta.sortAsc}
         </button>
       </div>
 
-      {/* Instrução §6.4: a prancha substitui o bloco de mapa-múndi de /mapa */}
+      {/* §6.6: a prancha substitui qualquer ilustração de destino */}
       <div className="mb-6">
         <MapaPracas
           spots={spots}
@@ -446,7 +448,7 @@ export default function MapPage() {
         />
       </div>
 
-      {/* Onda 3: a lacuna ganha representação própria */}
+      {/* Lacunas declaradas: o vazio ganha representação própria */}
       <div className="mb-6">
         <PranchaLacunas gaps={declaredGaps} />
       </div>
@@ -483,17 +485,17 @@ export default function MapPage() {
                     aria-pressed={selectedCountry === item.key}
                   >
                     <p className="text-[11px] uppercase tracking-[0.14em] text-ink-soft">
-                      {TEXTS.map.kindCountry}
+                      {TEXTS.carta.kindCountry}
                     </p>
                     <p className="font-serif text-xl text-ink">{item.name}</p>
-                    <p className="mt-3 font-numeric text-4xl leading-none text-ink">
-                      {item.average === null ? TEXTS.map.noIndex : formatIndex(item.average)}
+                    <p className="font-numeric mt-3 text-4xl leading-none text-ink">
+                      {item.average === null ? TEXTS.carta.noIndex : formatIndex(item.average)}
                     </p>
                     <div className="mt-2">
                       <Marker reading={item.reading} label={TEXTS.status[item.reading]} />
                     </div>
                     <p className="mt-3 text-xs text-ink-soft">
-                      {TEXTS.map.validVehicles}: {item.valid} · {TEXTS.map.missingVehicles}:{' '}
+                      {TEXTS.carta.validVehicles}: {item.valid} · {TEXTS.carta.missingVehicles}:{' '}
                       {item.gaps}
                     </p>
                   </button>
@@ -504,7 +506,7 @@ export default function MapPage() {
 
           <div className="mt-6">
             <h2 className="mb-2 text-[11px] uppercase tracking-[0.16em] text-ink-soft">
-              {TEXTS.map.cities}
+              {TEXTS.carta.cities}
             </h2>
             <div className="flex flex-wrap gap-2">
               {cities.map((city) => (
@@ -520,17 +522,17 @@ export default function MapPage() {
           </div>
         </div>
 
-        <aside className="atlas-motion hidden border border-line bg-paper-deep p-5 lg:static lg:block lg:max-h-[calc(100vh-8rem)] lg:w-[380px] lg:overflow-y-auto">
+        <aside className="portulano-motion hidden border border-line bg-paper-deep p-5 lg:static lg:block lg:max-h-[calc(100vh-8rem)] lg:w-[380px] lg:overflow-y-auto">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-[11px] uppercase tracking-[0.16em] text-ink-soft">
-              {TEXTS.map.kindInstitution}
+              {TEXTS.carta.kindInstitution}
             </h2>
             {selectedInstitution ? (
               <Button
                 variant="ghost"
                 size="icon"
                 className="h-11 w-11"
-                aria-label={TEXTS.map.back}
+                aria-label={TEXTS.carta.back}
                 onClick={() => setSelectedInstitution(null)}
               >
                 <X aria-hidden className="h-4 w-4" />
@@ -545,11 +547,11 @@ export default function MapPage() {
         <Sheet open={panelOpen} onOpenChange={setPanelOpen}>
           <SheetContent
             side="bottom"
-            className="atlas-motion max-h-[85vh] overflow-y-auto rounded-none border-line bg-paper"
+            className="portulano-motion max-h-[85vh] overflow-y-auto rounded-none border-line bg-paper"
           >
             <SheetHeader>
               <SheetTitle className="font-serif text-lg text-ink">
-                {country ? country.name : TEXTS.map.title}
+                {country ? country.name : TEXTS.carta.title}
               </SheetTitle>
             </SheetHeader>
             <div className="mt-4">{panel}</div>
