@@ -5,7 +5,7 @@ import pb from '@/lib/pocketbase/client'
 import { allCountries, allVehicles, type FlatVehicle } from './service'
 import type { Country, DataStatus, InstitutionType, VehicleClass } from './types'
 
-export interface AtlasPointRecord {
+export interface PortulanoPointRecord {
   id: string
   point_id: string
   name: string
@@ -43,12 +43,13 @@ const countryByCode = (code: string): Country | undefined =>
 
 const countryNameOf = (code: string): string => countryByCode(code)?.name ?? code
 
-export const pointToVehicle = (point: AtlasPointRecord): FlatVehicle => {
+export const pointToVehicle = (point: PortulanoPointRecord): FlatVehicle => {
   const code = (point.country || '').toUpperCase()
   const country = countryByCode(code)
   const countryId = country?.id ?? slug(code)
   const cityId = `${countryId}-${slug(point.city)}`
   const institutionId = `${cityId}-${slug(point.institution)}`
+  const hasSource = Boolean(point.source && point.source.trim() !== '')
 
   return {
     id: point.point_id,
@@ -102,17 +103,17 @@ export const countriesOf = (vehicles: FlatVehicle[]): Country[] => {
   })
 }
 
-export interface AtlasData {
+export interface PortulanoData {
   vehicles: FlatVehicle[]
   countries: Country[]
   /** 'database' when the curated records loaded, 'seed' when the fallback was used. */
   origin: 'database' | 'seed'
 }
 
-export const loadAtlasData = async (): Promise<AtlasData> => {
+export const loadPortulanoData = async (): Promise<PortulanoData> => {
   const records = await pb.collection('portulano_points').getFullList({ sort: 'point_id' })
 
-  const vehicles = (records as unknown as AtlasPointRecord[])
+  const vehicles = (records as unknown as PortulanoPointRecord[])
     .map(pointToVehicle)
     .filter((vehicle) => vehicle.id && vehicle.name)
 
@@ -124,7 +125,7 @@ export const loadAtlasData = async (): Promise<AtlasData> => {
 }
 
 /** The seed, for a first paint before the database answers. */
-export const seedData: AtlasData = {
+export const seedData: PortulanoData = {
   vehicles: allVehicles,
   countries: allCountries,
   origin: 'seed',
