@@ -381,14 +381,20 @@ export default function Globo({
   }, [lon0, lat0])
 
   /* Continentes: cada anel é desenhado em trechos com vértices z > 0; o
-     clipPath circular fecha o contorno no limbo. */
+     clipPath circular fecha o contorno no limbo. O preenchimento só vale para
+     anéis INTEIRAMENTE no hemisfério da frente: fechar à força um anel cortado
+     no limbo liga vértices de lados opostos do disco e vira uma mancha escura
+     atravessando o hemisfério (a "textura riscada" do print). Anéis cortados
+     ficam só com o contorno, recortado pelo clipPath. */
   const landPaths = useMemo(() => {
     if (!outlines) return []
     return outlines.map((outline) => {
       let d = ''
+      let dFill = ''
       outline.path.split('|').forEach((ring) => {
         let current = ''
         let pen = false
+        let allVisible = true
         ring.split(' ').forEach((point) => {
           const [lon, lat] = point.split(',').map(Number)
           const [x, y, z] = project(lon, lat, lon0, lat0)
@@ -397,11 +403,14 @@ export default function Globo({
             pen = true
           } else {
             pen = false
+            allVisible = false
           }
         })
-        if (current) d += `${d ? ' ' : ''}${current}`
+        if (!current) return
+        d += `${d ? ' ' : ''}${current}`
+        if (allVisible) dFill += `${dFill ? ' ' : ''}${current} Z`
       })
-      return d ? { code: outline.code, d } : null
+      return d ? { code: outline.code, d, dFill } : null
     })
   }, [outlines, lon0, lat0])
 
@@ -489,8 +498,10 @@ export default function Globo({
                   key={`land-${land.code}`}
                   d={land.d}
                   fill={
-                    activeByCode.has(land.code)
-                      ? (STATE_FILL[activeByCode.get(land.code) ?? 'missing'] ?? 'none')
+                    land.dFill
+                      ? activeByCode.has(land.code)
+                        ? (STATE_FILL[activeByCode.get(land.code) ?? 'missing'] ?? 'none')
+                        : 'none'
                       : 'none'
                   }
                   fillOpacity={0.3}
