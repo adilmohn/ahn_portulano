@@ -18,9 +18,15 @@ const RESUME_MS = 3000
 
 interface CountryOutline {
   code: string
-  /** anéis como sequência "lon,lat lon,lat …", afinados para renderizar */
-  path: string
+  /** anéis reamostrados: sequência plana lon,lat,lon,lat … (lon contínuo) */
+  rings: number[][]
   center: [number, number]
+  /** vetor unitário médio do país — teste barato de hemisfério por frame */
+  cx: number
+  cy: number
+  cz: number
+  /** seno do raio angular do país em torno do centro médio */
+  sinRad: number
 }
 
 interface GeoFeature {
@@ -42,13 +48,42 @@ const ISO_OVERRIDE: Record<string, string> = {
   KOS: 'XK',
 }
 
-const thin = (ring: number[][]): number[][] => {
-  if (ring.length <= 40) return ring
-  const step = Math.ceil(ring.length / 40)
-  const out = ring.filter((_, index) => index % step === 0)
-  const tail = out[out.length - 1]
-  const last = ring[ring.length - 1]
-  if (!tail || tail[0] !== last[0] || tail[1] !== last[1]) out.push(last)
+/* Distância (graus) de arco máximo entre dois pontos na esfera. */
+const greatCircleDeg = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+  const p1 = lat1 * DEG
+  const p2 = lat2 * DEG
+  const dl = (lon2 - lon1) * DEG
+  const cosD = Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(dl)
+  return Math.acos(Math.max(-1, Math.min(1, cosD))) / DEG
+}
+
+/* Reamostragem dos anéis: em vez de ligar vértices com cordas retas no espaço
+   projetado (que cortam o disco e viram manchas escuras — Rússia, Canadá e
+   Fiji cruzam o antimeridiano), cada segmento é subdividido em passos de no
+   máximo SAMPLE_STEP graus de arco, com a longitude mantida contínua (sem
+   salto de 360° no antimeridiano). A interpolação linear em lon/lat permanece
+   na superfície da esfera, então cada ponto amostrado tem z válido. */
+const SAMPLE_STEP = 4
+
+const resampleRing = (ring: number[][]): number[] => {
+  const out: number[] = []
+  let prevLon = ring[0][0]
+  let prevLat = ring[0][1]
+  out.push(prevLon, prevLat)
+  for (let i = 1; i < ring.length; i += 1) {
+    let lon = ring[i][0]
+    const lat = ring[i][1]
+    while (lon - prevLon > 180) lon -= 360
+    while (lon - prevLon < -180) lon += 360
+    const total = greatCircleDeg(prevLat, prevLon, lat, lon)
+    const steps = Math.max(1, Math.ceil(total / SAMPLE_STEP))
+    for (let s = 1; s <= steps; s += 1) {
+      const t = s / steps
+      out.push(prevLon + (lon - prevLon) * t, prevLat + (lat - prevLat) * t)
+    }
+    prevLon = lon
+    prevLat = lat
+  }
   return out
 }
 
@@ -68,16 +103,48 @@ const parseOutlines = (features: GeoFeature[]): CountryOutline[] =>
           : feature.geometry.type === 'MultiPolygon'
             ? (coords as number[][][][]).map((polygon) => polygon[0])
             : []
-      const path = ringsRaw
-        .filter((ring) => ring.length >= 4)
-        .map(thin)
-        .map((ring) => ring.map(([lon, lat]) => `${lon.toFixed(1)},${lat.toFixed(1)}`).join(' '))
-        .join('|')
-      if (!path) return null
+      const rings = ringsRaw.filter((ring) => ring.length >= 4).map(resampleRing)
+      if (rings.length === 0) return null
+      /* Vetor médio dos pontos e raio angular: permite pular no render os
+         países inteiramente no hemisfério de trás sem projetar nada. */
+      let sx = 0
+      let sy = 0
+      let sz = 0
+      let count = 0
+      rings.forEach((ring) => {
+        for (let i = 0; i < ring.length; i += 2) {
+          const phi = ring[i + 1] * DEG
+          const lambda = ring[i] * DEG
+          const cosPhi = Math.cos(phi)
+          sx += cosPhi * Math.cos(lambda)
+          sy += cosPhi * Math.sin(lambda)
+          sz += Math.sin(phi)
+          count += 1
+        }
+      })
+      const length = Math.hypot(sx, sy, sz) || 1
+      const cx = sx / length
+      const cy = sy / length
+      const cz = sz / length
+      let minDot = 1
+      rings.forEach((ring) => {
+        for (let i = 0; i < ring.length; i += 2) {
+          const phi = ring[i + 1] * DEG
+          const lambda = ring[i] * DEG
+          const cosPhi = Math.cos(phi)
+          const dot =
+            cosPhi * Math.cos(lambda) * cx + cosPhi * Math.sin(lambda) * cy + Math.sin(phi) * cz
+          if (dot < minDot) minDot = dot
+        }
+      })
       return {
         code: raw.toUpperCase(),
-        path,
+        rings,
         center: [props.LABEL_X ?? 0, props.LABEL_Y ?? 0] as [number, number],
+        cx,
+        cy,
+        cz,
+        sinRad: Math.sqrt(Math.max(0, 1 - minDot * minDot)),
       }
     })
     .filter((item): item is CountryOutline => item !== null)
@@ -380,38 +447,59 @@ export default function Globo({
     return paths
   }, [lon0, lat0])
 
-  /* Continentes: cada anel é desenhado em trechos com vértices z > 0; o
-     clipPath circular fecha o contorno no limbo. O preenchimento só vale para
-     anéis INTEIRAMENTE no hemisfério da frente: fechar à força um anel cortado
-     no limbo liga vértices de lados opostos do disco e vira uma mancha escura
-     atravessando o hemisfério (a "textura riscada" do print). Anéis cortados
+  /* Continentes: anéis reamostrados (passos de ≤ 4° de arco) são desenhados
+     como segmentos de polilinha com todos os vértices no hemisfério da frente;
+     o clipPath circular fecha o contorno no limbo. O preenchimento só vale para
+     anéis INTEIRAMENTE no hemisfério da frente — testado por PONTO AMOSTRADO,
+     não só pelos vértices originais: com cordas longas, um anel cujos vértices
+     passam no teste z > 0 ainda podia cruzar o limbo e virar mancha escura
+     (a "textura riscada" do print, que piorava ao arrastar). Anéis cortados
      ficam só com o contorno, recortado pelo clipPath. */
   const landPaths = useMemo(() => {
     if (!outlines) return []
-    return outlines.map((outline) => {
-      let d = ''
-      let dFill = ''
-      outline.path.split('|').forEach((ring) => {
-        let current = ''
-        let pen = false
-        let allVisible = true
-        ring.split(' ').forEach((point) => {
-          const [lon, lat] = point.split(',').map(Number)
-          const [x, y, z] = project(lon, lat, lon0, lat0)
-          if (z > 0) {
-            current += `${pen ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`
-            pen = true
-          } else {
-            pen = false
-            allVisible = false
+    const sinLat0 = Math.sin(lat0 * DEG)
+    const cosLat0 = Math.cos(lat0 * DEG)
+    return outlines
+      .map((outline) => {
+        /* Hemisfério de trás inteiro: nada é projetado nem desenhado. O teste
+           compara o vetor unitário médio do país (cartesiano) com a direção do
+           centro da vista; cos(90° + raio) = −sen(raio) dá o limiar exato. */
+        const phi0 = lat0 * DEG
+        const lambda0 = lon0 * DEG
+        const dot =
+          outline.cx * (Math.cos(phi0) * Math.cos(lambda0)) +
+          outline.cy * (Math.cos(phi0) * Math.sin(lambda0)) +
+          outline.cz * Math.sin(phi0)
+        if (dot < -(outline.sinRad + 0.02)) return null
+        let d = ''
+        let dFill = ''
+        outline.rings.forEach((ring) => {
+          let current = ''
+          let pen = false
+          let allVisible = true
+          for (let i = 0; i < ring.length; i += 2) {
+            const phi = ring[i + 1] * DEG
+            const lambda = (ring[i] - lon0) * DEG
+            const cosPhi = Math.cos(phi)
+            const sinPhi = Math.sin(phi)
+            const z = sinLat0 * sinPhi + cosLat0 * cosPhi * Math.cos(lambda)
+            if (z > 0) {
+              const x = C + R * cosPhi * Math.sin(lambda)
+              const y = C - R * (cosLat0 * sinPhi - sinLat0 * cosPhi * Math.cos(lambda))
+              current += `${pen ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`
+              pen = true
+            } else {
+              pen = false
+              allVisible = false
+            }
           }
+          if (!current) return
+          d += `${d ? ' ' : ''}${current}`
+          if (allVisible) dFill += `${dFill ? ' ' : ''}${current} Z`
         })
-        if (!current) return
-        d += `${d ? ' ' : ''}${current}`
-        if (allVisible) dFill += `${dFill ? ' ' : ''}${current} Z`
+        return d ? { code: outline.code, d, dFill } : null
       })
-      return d ? { code: outline.code, d, dFill } : null
-    })
+      .filter((item): item is NonNullable<typeof item> => item !== null)
   }, [outlines, lon0, lat0])
 
   /* Fase dos anéis: avança com o tick do rAF; reduzida quando o movimento é
