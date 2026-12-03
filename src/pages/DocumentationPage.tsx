@@ -1,10 +1,10 @@
 /* PORTULANO — documentação técnica em formato de página pública. */
-import { TEXTS } from '@/lib/atlas/constants'
+import { TEXTS } from '@/lib/portulano/constants'
 
 const SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: string }> = [
   {
     key: 'what',
-    body: 'O PORTULANO apresenta o custo total de posse de investimentos internacionais em três módulos: a CARTA (cada praça como anéis de camadas, com o delta contra a jurisdição de referência), o RÓTULO (a ficha de um veículo em seis campos) e o Sr. Investidor (respostas com citação de documento, versão e item, ou abstenção declarada).',
+    body: 'O PORTULANO apresenta o custo total de posse de investimentos internacionais em três módulos: a CARTA (cada praça como anéis de camadas, com o delta contra a jurisdição de referência), o RÓTULO (a ficha de um veículo em seis campos) e o Sr. Investidor (respostas com citação de documento, versão e item, ou abstenção declarada). O método mede custo de posse de investimento global — custódia, administração, spread, retenção e complexidade — e expressa o resultado como índice de 0 a 100 com uma casa decimal. Nada é estimado para preencher lacuna: cada campo sem evidência é declarado como lacuna, com motivo e data.',
   },
   {
     key: 'howToTest',

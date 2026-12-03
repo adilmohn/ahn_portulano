@@ -1,9 +1,10 @@
-/* ATLAS — BlocoEfeitoFiscal (Instrução §1.4 e §6.1). Mede o efeito fiscal da
+/* PORTULANO — BlocoEfeitoFiscal (Instrução §1.4 e §6.1). Mede o efeito fiscal da
    retenção: a diferença de retenção contra a jurisdição de referência e o
    efeito estimado sobre o capital em cinco anos.
    Regra: não exibir sem a jurisdição de referência nomeada. */
-import { TEXTS } from '@/lib/atlas/constants'
-import { formatPercent, formatPoints } from '@/lib/atlas/format'
+import type { JSX } from 'react'
+import { TEXTS } from '@/lib/portulano/constants'
+import { formatPercent, formatPoints } from '@/lib/portulano/format'
 import MarcaLacuna from './MarcaLacuna'
 import { cn } from '@/lib/utils'
 

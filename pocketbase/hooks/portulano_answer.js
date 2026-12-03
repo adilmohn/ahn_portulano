@@ -1,16 +1,16 @@
-// atlas-answer — optional model layer. Nothing in the frontend depends on it:
+// portulano-answer — optional model layer. Nothing in the frontend depends on it:
 // the deterministic engine stays the default and the fallback.
 //
-// Secrets: ATLAS_LLM_KEY            (required to answer through the model)
-// Env:     ATLAS_MODEL_ID, ATLAS_MODEL_ENDPOINT (no fixed value in code)
+// Secrets: PORTULANO_LLM_KEY        (required to answer through the model)
+// Env:     PORTULANO_MODEL_ID, PORTULANO_MODEL_ENDPOINT (no fixed value in code)
 
 routerAdd(
   'POST',
-  '/backend/v1/atlas-answer',
+  '/backend/v1/portulano-answer',
   (e) => {
-    const key = $secrets.get('ATLAS_LLM_KEY')
-    const model = $os.getenv('ATLAS_MODEL_ID')
-    const endpoint = $os.getenv('ATLAS_MODEL_ENDPOINT')
+    const key = $secrets.get('PORTULANO_LLM_KEY')
+    const model = $os.getenv('PORTULANO_MODEL_ID')
+    const endpoint = $os.getenv('PORTULANO_MODEL_ENDPOINT')
     if (!key || !model || !endpoint) {
       return e.json(503, { code: 'layer_not_configured', abstained: true })
     }

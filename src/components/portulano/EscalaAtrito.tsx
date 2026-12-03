@@ -1,9 +1,9 @@
-/* ATLAS — EscalaAtrito. A graduated 0–100 bar with the band limits published
+/* PORTULANO — EscalaAtrito. A graduated 0–100 bar with the band limits published
    on the component itself, plus an optional marker for the vehicle in view.
    It is a reading instrument, not a traffic light: position on a scale, never
    three colour buckets. */
-import { TEXTS } from '@/lib/atlas/constants'
-import { formatIndex } from '@/lib/atlas/format'
+import { TEXTS } from '@/lib/portulano/constants'
+import { formatIndex } from '@/lib/portulano/format'
 import { cn } from '@/lib/utils'
 
 interface EscalaAtritoProps {

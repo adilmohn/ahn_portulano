@@ -1,8 +1,9 @@
-/* ATLAS — Prancha de Lacunas Declaradas (Instrução §3.4, Onda 3).
+/* PORTULANO — Prancha de Lacunas Declaradas (Instrução §3.4, Onda 3).
    O vazio é um ativo do produto: aqui ele é contado, localizado e datado.
    Nenhum campo nulo vira zero, traço vazio ou interpolação. */
-import { TEXTS } from '@/lib/atlas/constants'
-import { formatDate } from '@/lib/atlas/format'
+import type { JSX } from 'react'
+import { TEXTS } from '@/lib/portulano/constants'
+import { formatDate } from '@/lib/portulano/format'
 
 export interface DeclaredGap {
   id: string

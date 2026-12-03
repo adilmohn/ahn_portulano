@@ -1,4 +1,4 @@
-// Server-side revalidation for every write on atlas_points: a record without
+// Server-side revalidation for every write on portulano_points: a record without
 // source, version or date never reaches the database, whatever the client sent.
 onRecordValidate((e) => {
   const source = String(e.record.getString('source') || '').trim()
@@ -31,4 +31,4 @@ onRecordValidate((e) => {
   }
 
   return e.next()
-}, 'atlas_points')
+}, 'portulano_points')

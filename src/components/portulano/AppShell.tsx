@@ -12,8 +12,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
-import { ROUTES, TEXTS } from '@/lib/atlas/constants'
-import { useTheme } from '@/lib/atlas/useTheme'
+import { ROUTES, TEXTS } from '@/lib/portulano/constants'
+import { useTheme } from '@/lib/portulano/useTheme'
 import { cn } from '@/lib/utils'
 
 const NAV_ITEMS = [

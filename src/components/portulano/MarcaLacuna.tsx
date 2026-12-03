@@ -1,6 +1,7 @@
 /* PORTULANO — MarcaLacuna (Instrução §6.1). Objeto de primeira classe: a marca
    vazia com contorno tracejado e a etiqueta "sem dado". Nunca oculta, nunca
    preenchida por interpolação, nunca renderizada como zero ou travessão solto. */
+import type { JSX } from 'react'
 import { TEXTS } from '@/lib/portulano/constants'
 import { cn } from '@/lib/utils'
 

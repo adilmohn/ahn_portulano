@@ -7,7 +7,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import AppShell from './components/portulano/AppShell'
 import ErrorBoundary from './components/portulano/ErrorBoundary'
 import NotFound from './pages/NotFound'
-import { TEXTS, ROUTES } from '@/lib/atlas/constants'
+import { TEXTS, ROUTES } from '@/lib/portulano/constants'
 
 const Home = lazy(() => import('./pages/Home'))
 const MapPage = lazy(() => import('./pages/MapPage'))

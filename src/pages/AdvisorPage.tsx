@@ -1,9 +1,9 @@
-/* ATLAS — Sr. Investidor. Deterministic answer engine over a fictional document
+/* PORTULANO — Sr. Investidor. Deterministic answer engine over a fictional document
    base: keyword scoring, mandatory citation, version priority and abstention. */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { TEXTS } from '@/lib/atlas/constants'
+import { TEXTS } from '@/lib/portulano/constants'
 import pb from '@/lib/pocketbase/client'
 import { cn } from '@/lib/utils'
 
@@ -268,7 +268,7 @@ const retrievedContext = (): RetrievedItem[] =>
 /** Optional model layer. Falls back to the deterministic answer on any failure. */
 const answerFromModel = async (question: string): Promise<Answer | null> => {
   try {
-    const response = await pb.send('/backend/v1/atlas-answer', {
+    const response = await pb.send('/backend/v1/portulano-answer', {
       method: 'POST',
       body: { question, context: retrievedContext() },
     })
@@ -374,7 +374,7 @@ export default function AdvisorPage() {
     void (async () => {
       try {
         const record = await pb
-          .collection('atlas_settings')
+          .collection('portulano_settings')
           .getFirstListItem('key = "answer_layer"')
         if (active) setLlmEnabled(record.llm_enabled === true)
       } catch {
@@ -390,7 +390,7 @@ export default function AdvisorPage() {
     () =>
       async (answer: Answer): Promise<void> => {
         try {
-          await pb.collection('atlas_telemetry').create({
+          await pb.collection('portulano_telemetry').create({
             question: answer.question,
             result: answer.text,
             had_citation: answer.citation !== null,

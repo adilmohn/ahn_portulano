@@ -1,12 +1,13 @@
-/* ATLAS — MapaPracas (Instrução §3.1 e §6.1). Cada praça é um conjunto de
+/* PORTULANO — MapaPracas (Instrução §3.1 e §6.1). Cada praça é um conjunto de
    anéis concêntricos: veículo → instituição → jurisdição → saída. A espessura
    do anel é o custo daquela camada; o raio externo é o custo de posse.
    Sem pino, sem zoom genérico. Onde a camada não tem decomposição, o anel é
    hachurado e declarado — nunca estimado. */
 import { useMemo, useState } from 'react'
-import { TEXTS } from '@/lib/atlas/constants'
-import { formatIndex, formatPercent } from '@/lib/atlas/format'
-import { LAYER_LABEL, type OwnershipLayer } from '@/lib/atlas/layers'
+import type { JSX } from 'react'
+import { TEXTS } from '@/lib/portulano/constants'
+import { formatIndex, formatPercent } from '@/lib/portulano/format'
+import { LAYER_LABEL, type OwnershipLayer } from '@/lib/portulano/layers'
 import { cn } from '@/lib/utils'
 
 export interface PracticeSpot {
@@ -99,7 +100,7 @@ function Rings({ spot, selected }: { spot: PracticeSpot; selected: boolean }): J
               por estimativa (Instrução §3.1). */}
           <defs>
             <pattern
-              id="atlas-undecomposed"
+              id="portulano-undecomposed"
               width="4"
               height="4"
               patternUnits="userSpaceOnUse"
@@ -116,7 +117,7 @@ function Rings({ spot, selected }: { spot: PracticeSpot; selected: boolean }): J
               />
             </pattern>
           </defs>
-          <circle r={outer} fill="url(#atlas-undecomposed)" stroke="none" />
+          <circle r={outer} fill="url(#portulano-undecomposed)" stroke="none" />
           <circle
             r={outer}
             fill="none"

@@ -1,6 +1,6 @@
 /* PORTULANO — route level error boundary. Its message is written in Portuguese. */
 import { Component, type ErrorInfo, type ReactNode } from 'react'
-import { TEXTS } from '@/lib/atlas/constants'
+import { TEXTS } from '@/lib/portulano/constants'
 import { Button } from '@/components/ui/button'
 
 type ErrorBoundaryProps = { children: ReactNode }

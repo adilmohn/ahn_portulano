@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T00:07:08.676Z",
+  "generatedAt": "2026-12-03T00:22:23.251Z",
   "collections": [
     {
       "name": "users",
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "atlas_telemetry",
+      "name": "portulano_telemetry",
       "type": "base",
       "apiRules": {
         "list": "@request.auth.id != ''",
@@ -94,10 +94,12 @@
           "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": ["CREATE INDEX idx_atlas_telemetry_created ON atlas_telemetry (created DESC)"]
+      "indexes": [
+        "CREATE INDEX `idx_portulano_telemetry_created` ON `portulano_telemetry` (created DESC)"
+      ]
     },
     {
-      "name": "atlas_settings",
+      "name": "portulano_settings",
       "type": "base",
       "apiRules": {
         "list": "",
@@ -140,10 +142,10 @@
           "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": ["CREATE UNIQUE INDEX idx_atlas_settings_key ON atlas_settings (key)"]
+      "indexes": ["CREATE UNIQUE INDEX `idx_portulano_settings_key` ON `portulano_settings` (key)"]
     },
     {
-      "name": "atlas_points",
+      "name": "portulano_points",
       "type": "base",
       "apiRules": {
         "list": "",
@@ -285,8 +287,8 @@
         }
       ],
       "indexes": [
-        "CREATE UNIQUE INDEX idx_atlas_points_point_id ON atlas_points (point_id)",
-        "CREATE INDEX idx_atlas_points_country ON atlas_points (country)"
+        "CREATE UNIQUE INDEX `idx_portulano_points_point_id` ON `portulano_points` (point_id)",
+        "CREATE INDEX `idx_portulano_points_country` ON `portulano_points` (country)"
       ]
     }
   ]

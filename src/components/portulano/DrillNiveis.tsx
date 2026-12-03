@@ -2,8 +2,9 @@
    unidade visual própria, para o usuário saber onde está:
      anel (jurisdição) → ponto (praça) → marca (instituição) → ficha (veículo)
    O caminho fica sempre visível e o retorno é previsível. */
-import { TEXTS } from '@/lib/atlas/constants'
-import { formatIndex, formatPercent } from '@/lib/atlas/format'
+import type { JSX } from 'react'
+import { TEXTS } from '@/lib/portulano/constants'
+import { formatIndex, formatPercent } from '@/lib/portulano/format'
 import { cn } from '@/lib/utils'
 
 export interface DrillLevel {

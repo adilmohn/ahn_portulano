@@ -1,10 +1,10 @@
-/* ATLAS — CorteCusto. The signature object: a vertical section from "your
+/* PORTULANO — CorteCusto. The signature object: a vertical section from "your
    pocket" down to "the asset", each layer of ownership drawn as a geological
    stratum whose thickness is that layer's cost in percent of capital.
    Labels on the left with hairline leaders, values on the right. The ILP sits
    at the top of the section with its scale. */
-import { TEXTS } from '@/lib/atlas/constants'
-import { formatIndex, formatPercent } from '@/lib/atlas/format'
+import { TEXTS } from '@/lib/portulano/constants'
+import { formatIndex, formatPercent } from '@/lib/portulano/format'
 import { cn } from '@/lib/utils'
 
 export interface CorteStratum {

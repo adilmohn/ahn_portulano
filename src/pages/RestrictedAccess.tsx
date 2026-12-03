@@ -1,16 +1,16 @@
-/* ATLAS — restrict panel: dataset points (create, edit, delete), validator, gaps,
+/* PORTULANO — restrict panel: dataset points (create, edit, delete), validator, gaps,
    metrics and settings. Every write asks for confirmation and revalidates. */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import pb from '@/lib/pocketbase/client'
-import { TEXTS } from '@/lib/atlas/constants'
-import { frictionIndex } from '@/lib/atlas/friction'
-import { VEHICLE_CLASS_LABEL, formatIndex } from '@/lib/atlas/format'
-import { vehicleClasses } from '@/lib/atlas/service'
-import { validateVehicle } from '@/lib/atlas/validator'
-import type { InstitutionType, VehicleClass, VehicleRecord } from '@/lib/atlas/types'
+import { TEXTS } from '@/lib/portulano/constants'
+import { frictionIndex } from '@/lib/portulano/friction'
+import { VEHICLE_CLASS_LABEL, formatIndex } from '@/lib/portulano/format'
+import { vehicleClasses } from '@/lib/portulano/service'
+import { validateVehicle } from '@/lib/portulano/validator'
+import type { InstitutionType, VehicleClass, VehicleRecord } from '@/lib/portulano/types'
 import { cn } from '@/lib/utils'
 
 type Tab = 'dataset' | 'validator' | 'gaps' | 'metrics' | 'settings'
@@ -182,7 +182,7 @@ export default function RestrictedAccess() {
   const loadPoints = useCallback(async (): Promise<void> => {
     setLoadError(null)
     try {
-      const records = await pb.collection('atlas_points').getFullList({ sort: 'point_id' })
+      const records = await pb.collection('portulano_points').getFullList({ sort: 'point_id' })
       setPoints(records as unknown as PointRecord[])
     } catch {
       setLoadError(TEXTS.states.errorBody)
@@ -197,7 +197,7 @@ export default function RestrictedAccess() {
     if (!session || tab !== 'metrics') return
     void (async () => {
       try {
-        const all = await pb.collection('atlas_telemetry').getFullList({ sort: '-created' })
+        const all = await pb.collection('portulano_telemetry').getFullList({ sort: '-created' })
         setQuestions(all.length)
         const abstained = all.filter((record) => record.abstained === true)
         setAbstentions(abstained.length)
@@ -231,7 +231,10 @@ export default function RestrictedAccess() {
     try {
       await pb
         .collection('users')
-        .authWithPassword(demo ? 'demo@atlas.demo' : email, demo ? 'AtlasDemo2026' : password)
+        .authWithPassword(
+          demo ? 'demo@portulano.demo' : email,
+          demo ? 'PortulanoDemo2026' : password,
+        )
       setSession(true)
     } catch {
       setError(demo ? TEXTS.access.demoError : TEXTS.access.error)
@@ -256,12 +259,12 @@ export default function RestrictedAccess() {
     try {
       const payload = toPayload(form)
       if (form.id) {
-        await pb.collection('atlas_points').update(form.id, payload)
+        await pb.collection('portulano_points').update(form.id, payload)
       } else {
         payload.point_id =
           form.point_id.trim() ||
           `${form.country.toLowerCase()}-${form.institution.toLowerCase().replace(/\s+/g, '-')}-${Date.now()}`
-        await pb.collection('atlas_points').create(payload)
+        await pb.collection('portulano_points').create(payload)
       }
       setForm(null)
       setNotice(TEXTS.access.saved)
@@ -277,7 +280,7 @@ export default function RestrictedAccess() {
     if (!pendingDelete) return
     setBusy(true)
     try {
-      await pb.collection('atlas_points').delete(pendingDelete.id)
+      await pb.collection('portulano_points').delete(pendingDelete.id)
       setNotice(TEXTS.access.removed)
       setPendingDelete(null)
       await loadPoints()
@@ -291,9 +294,9 @@ export default function RestrictedAccess() {
   const saveSettings = async (): Promise<void> => {
     try {
       const existing = await pb
-        .collection('atlas_settings')
+        .collection('portulano_settings')
         .getFirstListItem('key = "answer_layer"')
-      await pb.collection('atlas_settings').update(existing.id, {
+      await pb.collection('portulano_settings').update(existing.id, {
         llm_enabled: llmEnabled,
         similarity_threshold: Number(threshold),
       })

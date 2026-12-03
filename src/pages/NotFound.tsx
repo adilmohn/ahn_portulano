@@ -1,6 +1,6 @@
 /* PORTULANO — page not found. */
 import { Link } from 'react-router-dom'
-import { TEXTS, ROUTES } from '@/lib/atlas/constants'
+import { TEXTS, ROUTES } from '@/lib/portulano/constants'
 
 export default function NotFound() {
   return (

@@ -13,16 +13,16 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import MapaPracas, { type PracticeSpot } from '@/components/atlas/MapaPracas'
-import PranchaLacunas, { type DeclaredGap } from '@/components/atlas/PranchaLacunas'
-import DrillNiveis, { buildTrail } from '@/components/atlas/DrillNiveis'
-import { ROUTES, TEXTS, labelPath } from '@/lib/atlas/constants'
-import { BAND_LOW, BAND_MID, frictionIndex } from '@/lib/atlas/friction'
-import { deltaAgainstReference, layersOf, REFERENCE_JURISDICTION } from '@/lib/atlas/layers'
-import { VEHICLE_CLASS_LABEL, formatIndex, formatPercent } from '@/lib/atlas/format'
-import { filterVehicles, vehicleClasses, type FlatVehicle } from '@/lib/atlas/service'
-import { useAtlasData } from '@/lib/atlas/useAtlasData'
-import type { IndexReading } from '@/lib/atlas/types'
+import MapaPracas, { type PracticeSpot } from '@/components/portulano/MapaPracas'
+import PranchaLacunas, { type DeclaredGap } from '@/components/portulano/PranchaLacunas'
+import DrillNiveis, { buildTrail } from '@/components/portulano/DrillNiveis'
+import { ROUTES, TEXTS, labelPath } from '@/lib/portulano/constants'
+import { BAND_LOW, BAND_MID, frictionIndex } from '@/lib/portulano/friction'
+import { deltaAgainstReference, layersOf, REFERENCE_JURISDICTION } from '@/lib/portulano/layers'
+import { VEHICLE_CLASS_LABEL, formatIndex, formatPercent } from '@/lib/portulano/format'
+import { filterVehicles, vehicleClasses, type FlatVehicle } from '@/lib/portulano/service'
+import { usePortulanoData } from '@/lib/portulano/usePortulanoData'
+import type { IndexReading } from '@/lib/portulano/types'
 import { cn } from '@/lib/utils'
 
 /* Guardrail (§6.3): paleta monocromática com um único acento — semáforo de
@@ -120,7 +120,7 @@ const Marker = ({
 )
 
 export default function MapPage() {
-  const atlas = useAtlasData()
+  const carta = usePortulanoData()
   const [search, setSearch] = useState('')
   const [debounced, setDebounced] = useState('')
   const [vehicleClass, setVehicleClass] = useState<string>('all')
@@ -139,11 +139,11 @@ export default function MapPage() {
   // Treaty presence comes from the curated country list of the current load.
   const vehiclesWithTreaty = useMemo(
     () =>
-      atlas.vehicles.map((vehicle) => ({
+      carta.vehicles.map((vehicle) => ({
         ...vehicle,
         dataStatus: vehicle.dataStatus,
       })),
-    [atlas.vehicles],
+    [carta.vehicles],
   )
 
   const rows = useMemo(
@@ -155,9 +155,9 @@ export default function MapPage() {
           treaty: treaty as 'all',
         },
         vehiclesWithTreaty,
-        atlas.countries,
+        carta.countries,
       ),
-    [atlas.countries, vehiclesWithTreaty, debounced, vehicleClass, treaty],
+    [carta.countries, vehiclesWithTreaty, debounced, vehicleClass, treaty],
   )
 
   const countries = useMemo(
@@ -253,7 +253,7 @@ export default function MapPage() {
     setPanelOpen(true)
   }
 
-  const country = atlas.countries.find((item) => item.id === selectedCountry) ?? null
+  const country = carta.countries.find((item) => item.id === selectedCountry) ?? null
   const selectedCity = cities.find((city) => city.key === selectedCityId) ?? null
   const selectedSpot = spots.find((spot) => spot.id === selectedCityId) ?? null
   const trail = buildTrail(
@@ -455,7 +455,7 @@ export default function MapPage() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <div>
-          {atlas.loading && rows.length === 0 ? (
+          {carta.loading && rows.length === 0 ? (
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
               {[0, 1, 2, 3, 4, 5].map((item) => (
                 <li key={item} className="border border-line bg-paper-deep p-4">
@@ -559,14 +559,14 @@ export default function MapPage() {
         </Sheet>
       </div>
 
-      {atlas.error ? (
+      {carta.error ? (
         <div className="mt-6 flex flex-wrap items-center gap-3 border border-rust/50 bg-paper-deep px-4 py-3">
           <p className="text-xs text-rust">
-            {atlas.loading ? TEXTS.states.loading : TEXTS.states.errorBody}
+            {carta.loading ? TEXTS.states.loading : TEXTS.states.errorBody}
           </p>
           <button
             type="button"
-            onClick={atlas.reload}
+            onClick={carta.reload}
             className="min-h-[44px] px-2 text-xs uppercase tracking-[0.12em] text-brass"
           >
             {TEXTS.states.retry}
