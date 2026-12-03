@@ -1,8 +1,8 @@
 /* PORTULANO — home page: logotipo + descritor, claim, pergunta, método, módulos e assinaturas.
    Ordem obrigatória: Documento de Identidade de Marca PORTULANO v1.0, seção 9.1. */
 import { Link } from 'react-router-dom'
-import { TEXTS, ROUTES } from '@/lib/atlas/constants'
-import PortulanoMark from '@/components/atlas/PortulanoMark'
+import { TEXTS, ROUTES } from '@/lib/portulano/constants'
+import PortulanoMark from '@/components/portulano/PortulanoMark'
 
 const BLOCKS = [
   { title: TEXTS.home.blockMapTitle, body: TEXTS.home.blockMapBody, to: ROUTES.map },

@@ -16,7 +16,7 @@ import {
   formatDate,
   formatPercent,
 } from '@/lib/portulano/format'
-import { useAtlasData } from '@/lib/portulano/useAtlasData'
+import { usePortulanoData } from '@/lib/portulano/usePortulanoData'
 import type { IndexReading } from '@/lib/portulano/types'
 import { cn } from '@/lib/utils'
 
@@ -60,16 +60,16 @@ const EVIDENCE_TONE: Record<string, string> = {
 
 export default function LabelPage() {
   const { vehicleId } = useParams<{ vehicleId: string }>()
-  const atlas = useAtlasData()
+  const base = usePortulanoData()
   const [level, setLevel] = useState<'one' | 'two'>('one')
 
   const vehicle = useMemo(
-    () => (vehicleId ? atlas.vehicles.find((item) => item.id === vehicleId) : undefined),
-    [atlas.vehicles, vehicleId],
+    () => (vehicleId ? base.vehicles.find((item) => item.id === vehicleId) : undefined),
+    [base.vehicles, vehicleId],
   )
 
   if (!vehicle) {
-    if (atlas.loading) {
+    if (base.loading) {
       return (
         <section className="mx-auto w-full max-w-3xl px-4 py-16" aria-busy="true">
           <span className="block h-4 w-40 animate-pulse bg-line" />

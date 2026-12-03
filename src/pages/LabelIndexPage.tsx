@@ -1,14 +1,14 @@
-/* ATLAS — ÍNDICE DE RÓTULOS. O catálogo das fichas: cada veículo com praça,
+/* PORTULANO — ÍNDICE DE RÓTULOS. O catálogo das fichas: cada veículo com praça,
    instituição, classe, CTP 5 anos e ILP na faixa publicada. Existe porque a
    ficha só tem sentido quando se pode escolher qual abrir; o item 1.11 da
    Instrução preserva "Rótulo" como ativo de marca. */
 import { Link } from 'react-router-dom'
-import EscalaAtrito from '@/components/atlas/EscalaAtrito'
-import MarcaLacuna from '@/components/atlas/MarcaLacuna'
-import { ROUTES, TEXTS, labelPath } from '@/lib/atlas/constants'
-import { BAND_LOW, BAND_MID, frictionIndex } from '@/lib/atlas/friction'
-import { VEHICLE_CLASS_LABEL, formatIndex, formatPercent } from '@/lib/atlas/format'
-import { useAtlasData } from '@/lib/atlas/useAtlasData'
+import EscalaAtrito from '@/components/portulano/EscalaAtrito'
+import MarcaLacuna from '@/components/portulano/MarcaLacuna'
+import { ROUTES, TEXTS, labelPath } from '@/lib/portulano/constants'
+import { BAND_LOW, BAND_MID, frictionIndex } from '@/lib/portulano/friction'
+import { VEHICLE_CLASS_LABEL, formatIndex, formatPercent } from '@/lib/portulano/format'
+import { usePortulanoData } from '@/lib/portulano/usePortulanoData'
 
 const bandOf = (index: number): string =>
   index >= BAND_LOW
@@ -18,10 +18,10 @@ const bandOf = (index: number): string =>
       : TEXTS.status.unfavorable
 
 export default function LabelIndexPage() {
-  const atlas = useAtlasData()
+  const base = usePortulanoData()
 
   /* Ordena do maior ILP para o menor; sem dado vai para o fim, declarado. */
-  const rows = [...atlas.vehicles]
+  const rows = [...base.vehicles]
     .map((vehicle) => ({ vehicle, result: frictionIndex(vehicle) }))
     .sort((a, b) => (b.result.index ?? -1) - (a.result.index ?? -1))
 
@@ -40,7 +40,7 @@ export default function LabelIndexPage() {
         </p>
       </header>
 
-      {atlas.loading && rows.length === 0 ? (
+      {base.loading && rows.length === 0 ? (
         <ul className="mt-6 divide-y divide-line border-y border-line" aria-busy="true">
           {[0, 1, 2, 3, 4].map((item) => (
             <li key={item} className="py-4">
