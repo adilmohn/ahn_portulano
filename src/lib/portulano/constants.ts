@@ -405,6 +405,73 @@ export const TEXTS = {
   docs: {
     title: 'Documentação',
     intro: 'Como a solução funciona, como testar, o que foi declarado e o que ainda não cobre.',
+    branding: {
+      sections: {
+        whatIs: 'O que é PORTULANO',
+        modules: 'Os três módulos',
+        vocabulary: 'Vocabulário',
+        brand: 'A marca',
+      },
+      whatIs: [
+        'PORTULANO recebe o nome do portulano: a carta de navegação manuscrita usada pelos marinheiros antigos, um mapa de costas, portos e rotas desenhado para guiar a travessia. Aqui, a travessia é a posse de um investimento internacional.',
+        'O produto não recomenda onde investir. Mede quanto custa possuir. Cada leitura do método — anel, praça, ficha ou resposta — é feita sobre o custo de posse: custódia, administração, spread, retenção e complexidade, expressos como índice de 0 a 100 com uma casa decimal. Nada é estimado para preencher lacuna: o que não tem evidência é declarado como lacuna, com motivo e data.',
+      ],
+      claim: 'O Portulano não diz onde investir. Diz quanto custa possuir.',
+      descriptor: 'Custo de posse de investimento global',
+      modules: [
+        {
+          name: 'CARTA',
+          body: 'O mapa. Cada praça é desenhada como anéis de camadas de custo, com o custo comparado contra a jurisdição de referência. Um globo interativo posiciona os ativos pelo mundo e conduz a descida da hierarquia até a ficha.',
+        },
+        {
+          name: 'RÓTULO',
+          body: 'A ficha. O custo de posse de um ativo específico, campo a campo, com fonte e data em cada leitura e a memória de cálculo à vista.',
+        },
+        {
+          name: 'SR. INVESTIDOR',
+          body: 'O personagem que responde. Perguntas respondidas somente com citação de documento, versão e item — ou com abstenção declarada. Nunca estimativa.',
+        },
+      ],
+      hierarchy:
+        'País e praça dizem onde; instituição diz com quem; o ativo diz o que — e é nele que o custo de posse é medido.',
+      vocabulary: [
+        {
+          term: 'Anel',
+          body: 'A jurisdição, ou país, onde o investimento é mantido. É o primeiro nível da hierarquia e a referência contra a qual o custo é comparado.',
+        },
+        {
+          term: 'Praça',
+          body: 'A cidade onde a instituição opera. É a unidade desenhada na CARTA.',
+        },
+        {
+          term: 'Instituição',
+          body: 'A marca com quem se investe.',
+        },
+        {
+          term: 'Ativo',
+          body: 'O instrumento concreto — o último nível da hierarquia, e é nele que o custo de posse é medido.',
+        },
+        {
+          term: 'Índice',
+          body: 'Escala de 0 a 100, com uma casa decimal. Quanto maior o índice, maior o atrito — ou seja, maior o custo de posse.',
+        },
+        {
+          term: 'Componentes de custo',
+          body: 'O custo de posse se decompõe em cinco componentes: custódia, administração, spread, retenção e complexidade.',
+        },
+      ],
+      brand: [
+        'O azul-tinta (#0E2238) assenta sobre pergaminho (#EFE8DA), com o ocre (#A8763E) como único acento.',
+        'A tipografia é serifada nos títulos. O logotipo aparece sempre acompanhado do descritor no primeiro contato.',
+        'O rodapé carrega as duas assinaturas obrigatórias: o aviso informativo e o aviso fiscal.',
+        'A marca nunca usa superlativos nem rankings.',
+      ],
+      colors: [
+        { name: 'Azul-tinta', hex: '#0E2238', token: 'hsl(var(--ink))' },
+        { name: 'Pergaminho', hex: '#EFE8DA', token: 'hsl(var(--paper))' },
+        { name: 'Ocre', hex: '#A8763E', token: 'hsl(var(--brass))' },
+      ],
+    },
     sections: {
       what: 'O que a solução faz',
       howToTest: 'Como testar',

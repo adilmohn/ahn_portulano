@@ -1,7 +1,7 @@
-/* PORTULANO — documentação técnica em formato de página pública. */
+/* PORTULANO — documentação pública: a marca e o vocabulário primeiro, o técnico depois. */
 import { TEXTS } from '@/lib/portulano/constants'
 
-const SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: string }> = [
+const TECHNICAL_SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: string }> = [
   {
     key: 'what',
     body: 'O PORTULANO apresenta o custo total de posse de investimentos internacionais em três módulos: a CARTA (cada praça como anéis de camadas, com o delta contra a jurisdição de referência), o RÓTULO (a ficha de um ativo em seis campos) e o Sr. Investidor (respostas com citação de documento, versão e item, ou abstenção declarada). O método mede custo de posse de investimento global — custódia, administração, spread, retenção e complexidade — e expressa o resultado como índice de 0 a 100 com uma casa decimal. Nada é estimado para preencher lacuna: cada campo sem evidência é declarado como lacuna, com motivo e data.',
@@ -36,6 +36,24 @@ const SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: string }> =
   },
 ]
 
+const { branding } = TEXTS.docs
+
+function SectionHeading({ id, children }: { id: string; children: string }) {
+  return (
+    <dt id={id} className="font-serif text-lg uppercase tracking-[0.12em] text-ink">
+      {children}
+    </dt>
+  )
+}
+
+function Body({ children }: { children: string }) {
+  return (
+    <dd className="mt-2 border-t border-line pt-3 text-sm leading-relaxed text-ink-soft">
+      {children}
+    </dd>
+  )
+}
+
 export default function DocumentationPage() {
   return (
     <div className="mx-auto w-full max-w-[840px] px-4 py-12 md:py-16">
@@ -45,17 +63,99 @@ export default function DocumentationPage() {
       </header>
 
       <dl className="mt-10 space-y-8">
-        {SECTIONS.map((section) => (
+        {/* O que é PORTULANO */}
+        <section aria-labelledby="doc-brand-what-is">
+          <SectionHeading id="doc-brand-what-is">{branding.sections.whatIs}</SectionHeading>
+          <div className="mt-2 border-t border-line pt-3">
+            {branding.whatIs.map((paragraph) => (
+              <p
+                key={paragraph.slice(0, 32)}
+                className="text-sm leading-relaxed text-ink-soft [&:not(:first-child)]:mt-3"
+              >
+                {paragraph}
+              </p>
+            ))}
+            <p className="mt-4 border-l-2 border-brass pl-4 font-serif text-base leading-relaxed text-ink">
+              {branding.claim}
+            </p>
+            <p className="mt-3 text-xs uppercase tracking-[0.18em] text-brass-soft">
+              {branding.descriptor}
+            </p>
+          </div>
+        </section>
+
+        {/* Os três módulos */}
+        <section aria-labelledby="doc-brand-modules">
+          <SectionHeading id="doc-brand-modules">{branding.sections.modules}</SectionHeading>
+          <dd className="mt-3 grid gap-3 sm:grid-cols-3">
+            {branding.modules.map((module) => (
+              <div key={module.name} className="border-t border-line pt-3">
+                <p className="font-serif text-sm uppercase tracking-[0.14em] text-ink">
+                  {module.name}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{module.body}</p>
+              </div>
+            ))}
+          </dd>
+        </section>
+
+        {/* Vocabulário */}
+        <section aria-labelledby="doc-brand-vocabulary">
+          <SectionHeading id="doc-brand-vocabulary">{branding.sections.vocabulary}</SectionHeading>
+          <dd className="mt-2 border-t border-line pt-3">
+            <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              {branding.vocabulary.map((entry) => (
+                <div key={entry.term}>
+                  <dt className="font-serif text-sm text-ink">{entry.term}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-ink-soft">{entry.body}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 border-l-2 border-brass pl-4 text-sm leading-relaxed text-ink">
+              {branding.hierarchy}
+            </p>
+          </dd>
+        </section>
+
+        {/* A marca */}
+        <section aria-labelledby="doc-brand-brand">
+          <SectionHeading id="doc-brand-brand">{branding.sections.brand}</SectionHeading>
+          <dd className="mt-2 border-t border-line pt-3">
+            <ul className="space-y-2 text-sm leading-relaxed text-ink-soft">
+              {branding.brand.map((line) => (
+                <li key={line.slice(0, 32)}>{line}</li>
+              ))}
+            </ul>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {branding.colors.map((color) => (
+                <li
+                  key={color.hex}
+                  className="flex items-center gap-2 border border-line px-3 py-2"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-5 w-5 border border-line"
+                    style={{ backgroundColor: color.hex }}
+                  />
+                  <span className="text-xs text-ink">
+                    {color.name} <span className="text-ink-soft">{color.hex}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              {TEXTS.footer.informative} {TEXTS.footer.fiscal}
+            </p>
+          </dd>
+        </section>
+
+        {/* Seções técnicas */}
+        {TECHNICAL_SECTIONS.map((section) => (
           <section key={section.key} aria-labelledby={`doc-${section.key}`}>
-            <dt
-              id={`doc-${section.key}`}
-              className="font-serif text-lg uppercase tracking-[0.12em] text-ink"
-            >
+            <SectionHeading id={`doc-${section.key}`}>
               {TEXTS.docs.sections[section.key]}
-            </dt>
-            <dd className="mt-2 border-t border-line pt-3 text-sm leading-relaxed text-ink-soft">
-              {section.body}
-            </dd>
+            </SectionHeading>
+            <Body>{section.body}</Body>
           </section>
         ))}
       </dl>
