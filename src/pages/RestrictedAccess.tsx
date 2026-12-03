@@ -455,7 +455,6 @@ export default function RestrictedAccess() {
                   className="hidden overflow-x-auto md:block"
                   role="region"
                   aria-label={TEXTS.access.tabs.dataset}
-                  tabIndex={0}
                 >
                   <table className="w-full min-w-[720px] border-collapse text-left text-sm">
                     <thead>

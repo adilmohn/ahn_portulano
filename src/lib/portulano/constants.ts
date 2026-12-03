@@ -183,6 +183,30 @@ export const TEXTS = {
     drillNoData: 'Nenhuma instituição com dado nesta praça.',
     drillOpenFicha: 'Abrir a ficha',
     drillLayerCost: 'Custo da camada',
+
+    /* Globo ortográfico — popup da prancha da carta */
+    globo: {
+      open: 'Ver em globo',
+      title: 'A carta em globo',
+      description:
+        'Jurisdições e praças com dado sobre uma projeção ortográfica. Arraste para girar; o lado oposto do globo fica oculto.',
+      hint: 'Arraste para girar · clique num marcador para ver o custo',
+      loading: 'Carregando a geometria do globo…',
+      error: 'Não foi possível carregar a geometria do globo.',
+      retry: 'Tentar novamente',
+      globeLabel: 'Globo interativo: jurisdições e praças com custo de posse',
+      legend: 'Anéis das cinco dimensões do custo',
+      pickerLabel: 'Selecionar marcador pelo teclado',
+      pickerOption: 'Selecionar…',
+      groupCountries: 'Países',
+      groupPlaces: 'Praças',
+      markerCountry: 'País',
+      markerPlace: 'Praça',
+      ctp: 'Custo de posse (CTP 5 anos)',
+      ilp: 'ILP médio',
+      noValue: 'sem dado',
+      ringNames: ['Custódia', 'Administração', 'Spread', 'Retenção', 'Complexidade'],
+    },
   },
 
   label: {

@@ -13,7 +13,16 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 import MapaPracas, { type PracticeSpot } from '@/components/portulano/MapaPracas'
+import Globo from '@/components/portulano/Globo'
 import PranchaLacunas, { type DeclaredGap } from '@/components/portulano/PranchaLacunas'
 import DrillNiveis, { buildTrail } from '@/components/portulano/DrillNiveis'
 import { ROUTES, TEXTS, labelPath } from '@/lib/portulano/constants'
@@ -130,6 +139,7 @@ export default function MapPage() {
   const [selectedCityId, setSelectedCityId] = useState<string | null>(null)
   const [selectedInstitution, setSelectedInstitution] = useState<string | null>(null)
   const [panelOpen, setPanelOpen] = useState(false)
+  const [globoOpen, setGloboOpen] = useState(false)
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebounced(search), 300)
@@ -251,6 +261,50 @@ export default function MapPage() {
     setSelectedCountry(sample.countryId)
     setSelectedInstitution(null)
     setPanelOpen(true)
+  }
+
+  /* Dados do globo: mesma agregação por país da prancha, com a mesma legenda.
+     O globo reusa o dataset carregado — nada de nova busca de dados. */
+  const globeCountries = useMemo(
+    () =>
+      countries.map((item) => ({
+        code: item.key,
+        name: item.name,
+        state: item.reading,
+        value: item.average === null ? null : formatIndex(item.average),
+      })),
+    [countries],
+  )
+
+  const globePlaces = useMemo(
+    () =>
+      spots.map((spot) => {
+        const sample = rows.find((row) => row.cityId === spot.id)
+        return {
+          id: spot.id,
+          label: spot.name,
+          code: sample?.countryId ?? '',
+          value: spot.ilp === null ? null : formatIndex(spot.ilp),
+        }
+      }),
+    [spots, rows],
+  )
+
+  /* A seleção do globo chega na página como se tivesse sido feita na prancha:
+     país abre o painel, praça abre o painel na cidade. Fechar o popup não
+     limpa a seleção. */
+  const handleGlobeSelect = (code: string, cityId: string | null): void => {
+    if (cityId) {
+      const sample = rows.find((row) => row.cityId === cityId)
+      if (sample) {
+        setSelectedCityId(cityId)
+        setSelectedCountry(sample.countryId)
+        setSelectedInstitution(null)
+        setPanelOpen(true)
+        return
+      }
+    }
+    openCountry(code)
   }
 
   const country = carta.countries.find((item) => item.id === selectedCountry) ?? null
@@ -446,6 +500,37 @@ export default function MapPage() {
           onSelect={handleSpotSelect}
           referenceName={`${REFERENCE_JURISDICTION} ${referenceCtp === null ? '' : formatPercent(referenceCtp)}`}
         />
+      </div>
+
+      {/* Globo ortográfico (SVG puro) em popup: mesma seleção da prancha, à frente. */}
+      <div className="mb-6 flex justify-end">
+        <Dialog open={globoOpen} onOpenChange={setGloboOpen}>
+          <DialogTrigger asChild>
+            <Button
+              variant="outline"
+              className="border-line bg-paper-deep text-[11px] uppercase tracking-[0.12em] text-ink hover:border-brass hover:bg-paper"
+            >
+              {TEXTS.carta.globo.open}
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-h-[90dvh] overflow-y-auto border-line bg-paper sm:max-w-3xl">
+            <DialogHeader>
+              <DialogTitle className="font-serif text-xl text-ink">
+                {TEXTS.carta.globo.title}
+              </DialogTitle>
+              <DialogDescription className="text-xs leading-relaxed text-ink-soft">
+                {TEXTS.carta.globo.description}
+              </DialogDescription>
+            </DialogHeader>
+            <Globo
+              countries={globeCountries}
+              places={globePlaces}
+              selectedCountry={selectedCountry}
+              selectedCityId={selectedCityId}
+              onSelect={handleGlobeSelect}
+            />
+          </DialogContent>
+        </Dialog>
       </div>
 
       {/* Lacunas declaradas: o vazio ganha representação própria */}
