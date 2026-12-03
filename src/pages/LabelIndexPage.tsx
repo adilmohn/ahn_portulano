@@ -1,4 +1,4 @@
-/* PORTULANO — ÍNDICE DE RÓTULOS. O catálogo das fichas: cada veículo com praça,
+/* PORTULANO — ÍNDICE DE RÓTULOS. O catálogo das fichas: cada ativo com praça,
    instituição, classe, CTP 5 anos e ILP na faixa publicada. Existe porque a
    ficha só tem sentido quando se pode escolher qual abrir; o item 1.11 da
    Instrução preserva "Rótulo" como ativo de marca. */

@@ -13,7 +13,7 @@ export interface EfeitoFiscalProps {
   referenceName: string
   /** Retenção da jurisdição de referência, em percentual. */
   referenceRate: number | null
-  /** Retenção da praça do veículo, em percentual. */
+  /** Retenção da praça do ativo, em percentual. */
   practiceRate: number | null
   /** Prazo do efeito, em anos. */
   years: number

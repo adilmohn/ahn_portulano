@@ -1,5 +1,5 @@
 /* CARTA — praças agregadas por país e cidade; um painel de detalhe desce
-   jurisdição → instituição → veículo. Quatro estados, busca, filtros, contadores. */
+   jurisdição → instituição → ativo. Quatro estados, busca, filtros, contadores. */
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { X } from 'lucide-react'
@@ -13,14 +13,6 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog'
 import MapaPracas, { type PracticeSpot } from '@/components/portulano/MapaPracas'
 import Globo from '@/components/portulano/Globo'
 import PranchaLacunas, { type DeclaredGap } from '@/components/portulano/PranchaLacunas'
@@ -139,7 +131,6 @@ export default function MapPage() {
   const [selectedCityId, setSelectedCityId] = useState<string | null>(null)
   const [selectedInstitution, setSelectedInstitution] = useState<string | null>(null)
   const [panelOpen, setPanelOpen] = useState(false)
-  const [globoOpen, setGloboOpen] = useState(false)
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebounced(search), 300)
@@ -291,8 +282,11 @@ export default function MapPage() {
   )
 
   /* A seleção do globo chega na página como se tivesse sido feita na prancha:
-     país abre o painel, praça abre o painel na cidade. Fechar o popup não
-     limpa a seleção. */
+     país abre o painel, praça abre o painel na cidade. */
+  /* Um anel está selecionado quando há país ou praça na seleção da prancha —
+     é o estado que acende os ativos no globo. */
+  const hasGlobeSelection = selectedCountry !== null || selectedCityId !== null
+
   const handleGlobeSelect = (code: string, cityId: string | null): void => {
     if (cityId) {
       const sample = rows.find((row) => row.cityId === cityId)
@@ -502,35 +496,31 @@ export default function MapPage() {
         />
       </div>
 
-      {/* Globo ortográfico (SVG puro) em popup: mesma seleção da prancha, à frente. */}
-      <div className="mb-6 flex justify-end">
-        <Dialog open={globoOpen} onOpenChange={setGloboOpen}>
-          <DialogTrigger asChild>
-            <Button
-              variant="outline"
-              className="border-line bg-paper-deep text-[11px] uppercase tracking-[0.12em] text-ink hover:border-brass hover:bg-paper"
-            >
-              {TEXTS.carta.globo.open}
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-h-[90dvh] overflow-y-auto border-line bg-paper sm:max-w-3xl">
-            <DialogHeader>
-              <DialogTitle className="font-serif text-xl text-ink">
-                {TEXTS.carta.globo.title}
-              </DialogTitle>
-              <DialogDescription className="text-xs leading-relaxed text-ink-soft">
-                {TEXTS.carta.globo.description}
-              </DialogDescription>
-            </DialogHeader>
-            <Globo
-              countries={globeCountries}
-              places={globePlaces}
-              selectedCountry={selectedCountry}
-              selectedCityId={selectedCityId}
-              onSelect={handleGlobeSelect}
-            />
-          </DialogContent>
-        </Dialog>
+      {/* Globo ortográfico (SVG puro) embutido e permanente: os ativos ficam
+          foscos até que um anel seja selecionado; então se acendem e a
+          seleção fala com a mesma prancha do mapa plano. */}
+      <div className="mb-6 border border-line bg-paper">
+        <header className="border-b border-line px-4 py-3">
+          <h2 className="font-serif text-base text-ink">{TEXTS.carta.globo.title}</h2>
+          <p className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-ink-soft">
+            {TEXTS.carta.globo.description}
+          </p>
+        </header>
+        <div className="grid gap-6 p-4 lg:grid-cols-[420px_1fr]">
+          <Globo
+            countries={globeCountries}
+            places={globePlaces}
+            selectedCountry={selectedCountry}
+            selectedCityId={selectedCityId}
+            onSelect={handleGlobeSelect}
+            hasSelection={hasGlobeSelection}
+          />
+          <div className="hidden items-center justify-center lg:flex">
+            <p className="max-w-[36ch] text-sm leading-relaxed text-ink-soft">
+              {TEXTS.carta.globo.hint}
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Lacunas declaradas: o vazio ganha representação própria */}

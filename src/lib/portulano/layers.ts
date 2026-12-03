@@ -1,5 +1,5 @@
 /* PORTULANO — camadas da posse. Cada praça é um conjunto de anéis concêntricos:
-   veículo → instituição → jurisdição → saída. A espessura do anel é o custo
+   ativo → instituição → jurisdição → saída. A espessura do anel é o custo
    daquela camada; o raio externo é o custo total de posse em cinco anos.
    Regra de contrato (Instrução §6.2): campo nulo nunca vira estimativa —
    camada sem decomposição é declarada como "não decomposto". */
@@ -27,7 +27,7 @@ export interface PracticeLayers {
 }
 
 export const LAYER_LABEL: Record<LayerKind, string> = {
-  veiculo: 'Veículo',
+  veiculo: 'Ativo',
   instituicao: 'Instituição',
   jurisdicao: 'Jurisdição',
   saida: 'Saída',

@@ -1,6 +1,6 @@
 /* PORTULANO — DrillNiveis (§5.4). Cada nível da descida tem
    unidade visual própria, para o usuário saber onde está:
-     anel (jurisdição) → ponto (praça) → marca (instituição) → ficha (veículo)
+     anel (jurisdição) → ponto (praça) → marca (instituição) → ficha (ativo)
    O caminho fica sempre visível e o retorno é previsível. */
 import type { JSX } from 'react'
 import { TEXTS } from '@/lib/portulano/constants'

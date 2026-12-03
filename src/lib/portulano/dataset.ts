@@ -62,7 +62,7 @@ export const COUNTRY_SEEDS: CountrySeed[] = [
     name: 'Luxemburgo',
     code: 'LU',
     treaty: true,
-    note: 'Sede de veículos coletivos com regras próprias de custódia e de retenção.',
+    note: 'Sede de fundos e ativos coletivos com regras próprias de custódia e de retenção.',
   },
   {
     id: 'ch',

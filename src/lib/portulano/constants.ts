@@ -65,12 +65,12 @@ export const TEXTS = {
 
   states: {
     loading: 'Carregando dados…',
-    emptyTitle: 'Nenhum veículo encontrado',
+    emptyTitle: 'Nenhum ativo encontrado',
     emptyBody: 'Ajuste a busca ou os filtros para ver outros registros.',
     errorTitle: 'Não foi possível carregar os dados',
     errorBody: 'Tente novamente. Se o erro continuar, recarregue a página.',
     retry: 'Tentar novamente',
-    jumpTo: 'Ir para a ficha deste veículo',
+    jumpTo: 'Ir para a ficha deste ativo',
   },
 
   /* Faixas do ILP — limites publicados na legenda, nunca opinião. */
@@ -106,7 +106,7 @@ export const TEXTS = {
       'Cada anel é uma praça de posse. A espessura de cada camada é o seu custo em cinco anos, medido a partir da jurisdição de referência.',
     searchLabel: 'Buscar país, cidade ou instituição',
     searchPlaceholder: 'Digite um nome…',
-    filterClass: 'Classe do veículo',
+    filterClass: 'Classe do ativo',
     filterClassAll: 'Todas as classes',
     filterTreaty: 'Tratado com o Brasil',
     filterTreatyAll: 'Todos',
@@ -118,7 +118,7 @@ export const TEXTS = {
     kindCountry: 'País',
     kindCity: 'Cidade',
     kindInstitution: 'Instituição',
-    kindVehicle: 'Veículo',
+    kindVehicle: 'Ativo',
     back: 'Voltar um nível',
     closePanel: 'Fechar painel de detalhe',
     selectPoint: 'Selecione uma praça na prancha para ver as instituições.',
@@ -127,8 +127,8 @@ export const TEXTS = {
     missingVehicles: 'Sem dado',
     cities: 'Cidades',
     institutions: 'Instituições',
-    vehicles: 'Veículos',
-    totalVehicles: 'Veículos no recorte',
+    vehicles: 'Ativos',
+    totalVehicles: 'Ativos no recorte',
     totalGaps: 'Lacunas declaradas no recorte',
     noIndex: 'sem dado',
     treatyYes: 'Com tratado com o Brasil',
@@ -157,7 +157,7 @@ export const TEXTS = {
     ) =>
       `${name}, ${ilp === null ? TEXTS.status.missing : `ILP ${formatIndex(ilp)}`}, ${
         ctp === null ? TEXTS.status.missing : `custo de posse ${formatPercent(ctp)} em cinco anos`
-      }, ${withData} ${withData === 1 ? 'veículo com dado' : 'veículos com dado'} e ${withoutData} sem dado`,
+      }, ${withData} ${withData === 1 ? 'ativo com dado' : 'ativos com dado'} e ${withoutData} sem dado`,
 
     /* Prancha 03 — lacunas declaradas */
     gapsTitle: 'Prancha 03 — Lacunas declaradas',
@@ -173,20 +173,20 @@ export const TEXTS = {
 
     /* Gramática dos quatro níveis */
     drillsTitle: 'Quatro níveis da posse',
-    drillsHint: 'Anel (jurisdição) → ponto (praça) → marca (instituição) → ficha (veículo)',
+    drillsHint:
+      'Anel (jurisdição) → ponto (praça) → marca (instituição) → ficha (ativo) — país e praça dizem onde; instituição diz com quem; o ativo diz o que — e é nele que o custo de posse é medido.',
     drillLevel1: 'Anel · jurisdição',
     drillLevel2: 'Ponto · praça',
     drillLevel3: 'Marca · instituição',
-    drillLevel4: 'Ficha · veículo',
+    drillLevel4: 'Ficha · ativo',
     drillBack: 'Voltar um nível',
     drillEmpty: 'Selecione uma praça na prancha para descer um nível.',
     drillNoData: 'Nenhuma instituição com dado nesta praça.',
     drillOpenFicha: 'Abrir a ficha',
     drillLayerCost: 'Custo da camada',
 
-    /* Globo ortográfico — popup da prancha da carta */
+    /* Globo ortográfico — embutido na prancha da carta, sempre visível */
     globo: {
-      open: 'Ver em globo',
       title: 'A carta em globo',
       description:
         'Jurisdições e praças com dado sobre uma projeção ortográfica. Arraste para girar; o lado oposto do globo fica oculto.',
@@ -196,6 +196,8 @@ export const TEXTS = {
       retry: 'Tentar novamente',
       globeLabel: 'Globo interativo: jurisdições e praças com custo de posse',
       legend: 'Anéis das cinco dimensões do custo',
+      dimHint: 'Ativos em cor fosca — selecione um anel na carta para acendê-los.',
+      litHint: 'Ativos acesos: praça e jurisdição selecionadas na carta.',
       pickerLabel: 'Selecionar marcador pelo teclado',
       pickerOption: 'Selecionar…',
       groupCountries: 'Países',
@@ -210,19 +212,19 @@ export const TEXTS = {
   },
 
   label: {
-    title: 'Rótulo do veículo',
+    title: 'Rótulo do ativo',
     subtitle: 'Seis campos fixos, dois níveis de leitura e a memória de cálculo aberta.',
-    notFoundTitle: 'Veículo não encontrado',
+    notFoundTitle: 'Ativo não encontrado',
     notFoundBody: 'O identificador informado não existe na base desta demonstração.',
     pickVehicle: 'Rótulo',
-    pickVehicleBody: 'Escolha um veículo na Carta para abrir a ficha completa.',
+    pickVehicleBody: 'Escolha um ativo na Carta para abrir a ficha completa.',
     indexTitle: 'Catálogo de rótulos',
     indexBody:
       'Cada linha é uma ficha. O ILP mede a liberdade de posse sobre 100; o custo ao lado é o Custo Total de Posse em cinco anos.',
     indexNote: (gaps: number) =>
       gaps === 0
-        ? 'Todos os veículos do recorte têm dado suficiente para calcular o ILP.'
-        : `${gaps} ${gaps === 1 ? 'veículo sem dado' : 'veículos sem dado'} no recorte — lacuna declarada, não estimada.`,
+        ? 'Todos os ativos do recorte têm dado suficiente para calcular o ILP.'
+        : `${gaps} ${gaps === 1 ? 'ativo sem dado' : 'ativos sem dado'} no recorte — lacuna declarada, não estimada.`,
     levelOne: 'Nível 1',
     levelTwo: 'Nível 2',
     levelControlLabel: 'Nível de leitura',
@@ -314,7 +316,7 @@ export const TEXTS = {
       settings: 'Configurações',
     },
     tableHeaders: {
-      vehicle: 'Veículo',
+      vehicle: 'Ativo',
       country: 'País',
       institution: 'Instituição',
       class: 'Classe',
@@ -323,7 +325,7 @@ export const TEXTS = {
       actions: 'Ações',
     },
     validatorTitle: 'Teste um registro',
-    validatorBody: 'Escolha um veículo para ver o resultado do validador de integridade.',
+    validatorBody: 'Escolha um ativo para ver o resultado do validador de integridade.',
     validatorOk: 'Registro aprovado',
     validatorBlocked: 'Salvamento bloqueado',
     gapsTitle: 'Lacunas declaradas',
@@ -359,12 +361,12 @@ export const TEXTS = {
     loading: 'Carregando registros…',
     empty: 'Nenhum registro na base.',
     fields: {
-      name: 'Nome do veículo',
+      name: 'Nome do ativo',
       country: 'País (código)',
       city: 'Cidade',
       institution: 'Instituição',
       institutionType: 'Tipo de instituição',
-      vehicleClass: 'Classe do veículo',
+      vehicleClass: 'Classe do ativo',
       iof: 'IOF (%)',
       entrySpread: 'Spread de entrada (%)',
       annualAdministration: 'Administração anual (%)',
@@ -390,10 +392,10 @@ export const TEXTS = {
       'Uma camada de dados sobre o custo total de posse: custódia, administração, spread, retenção e complexidade, em português claro.',
     blockMapTitle: 'CARTA',
     blockMapBody:
-      'Cada praça como anéis de camadas: veículo, instituição, jurisdição e saída, com o delta contra a jurisdição de referência.',
+      'Cada praça como anéis de camadas: ativo, instituição, jurisdição e saída, com o delta contra a jurisdição de referência.',
     blockLabelTitle: 'RÓTULO',
     blockLabelBody:
-      'A ficha de um veículo em seis campos, com dois níveis de leitura e o corte longitudinal do custo.',
+      'A ficha de um ativo em seis campos, com dois níveis de leitura e o corte longitudinal do custo.',
     blockAdvisorTitle: 'SR. INVESTIDOR',
     blockAdvisorBody:
       'Perguntas respondidas com citação de documento, versão e item, ou com abstenção declarada.',

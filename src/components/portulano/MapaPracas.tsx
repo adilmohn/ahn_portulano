@@ -1,5 +1,5 @@
 /* PORTULANO — MapaPracas (Instrução §3.1 e §6.1). Cada praça é um conjunto de
-   anéis concêntricos: veículo → instituição → jurisdição → saída. A espessura
+   anéis concêntricos: ativo → instituição → jurisdição → saída. A espessura
    do anel é o custo daquela camada; o raio externo é o custo de posse.
    Sem pino, sem zoom genérico. Onde a camada não tem decomposição, o anel é
    hachurado e declarado — nunca estimado. */

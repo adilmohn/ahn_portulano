@@ -108,7 +108,7 @@ export default function LabelPage() {
       name: TEXTS.label.fields.lastro,
       value: VEHICLE_CLASS_LABEL[vehicle.vehicleClass] ?? vehicle.vehicleClass,
       status: evidenceStatus,
-      levelOne: `Este veículo é da classe ${VEHICLE_CLASS_LABEL[vehicle.vehicleClass] ?? vehicle.vehicleClass}, descrita na ficha técnica da instituição.`,
+      levelOne: `Este ativo é da classe ${VEHICLE_CLASS_LABEL[vehicle.vehicleClass] ?? vehicle.vehicleClass}, descrita na ficha técnica da instituição.`,
     },
     {
       key: 'custodiante',
@@ -122,7 +122,7 @@ export default function LabelPage() {
       name: TEXTS.label.fields.jurisdicao,
       value: `${vehicle.countryName} · ${vehicle.cityName}`,
       status: evidenceStatus,
-      levelOne: `A jurisdição do veículo é ${vehicle.countryName}, na praça de ${vehicle.cityName}.`,
+      levelOne: `A jurisdição do ativo é ${vehicle.countryName}, na praça de ${vehicle.cityName}.`,
     },
     {
       key: 'resgate',

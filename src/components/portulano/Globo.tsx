@@ -1,7 +1,9 @@
 /* PORTULANO — globo ortográfico em SVG puro (sem three.js, sem d3). Projeção
    ortográfica própria; o globo gira sozinho devagar, pausa quando o usuário
    arrasta e retoma após 3 s. Marcadores no hemisfério de trás ficam ocultos;
-   os da frente são clicáveis e falam com a seleção da carta por trás do popup.
+   os da frente são clicáveis e falam com a seleção da carta. Ativos ficam
+   foscos (apagados) enquanto nenhum anel está selecionado e se acendem
+   (marcação em ocre) quando a praça/jurisdição correspondente é selecionada.
    Cinco anéis concêntricos girando representam as cinco dimensões do custo:
    custódia, administração, spread, retenção e complexidade. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -100,6 +102,8 @@ interface GloboProps {
   selectedCountry: string | null
   selectedCityId: string | null
   onSelect: (countryCode: string, cityId: string | null) => void
+  /** True quando algum anel/nível da carta está selecionado — acende os ativos. */
+  hasSelection?: boolean
 }
 
 const VIEW = 320
@@ -163,6 +167,7 @@ export default function Globo({
   selectedCountry,
   selectedCityId,
   onSelect,
+  hasSelection = false,
 }: GloboProps) {
   const [outlines, setOutlines] = useState<CountryOutline[] | null>(null)
   const [failed, setFailed] = useState(false)
@@ -526,10 +531,22 @@ export default function Globo({
                   fill={
                     isSelected
                       ? 'hsl(var(--brass))'
-                      : (STATE_FILL[marker.state] ?? 'hsl(var(--slate))')
+                      : hasSelection
+                        ? 'hsl(var(--ink) / 0.14)'
+                        : 'hsl(var(--ink) / 0.22)'
                   }
                   stroke="hsl(var(--paper))"
                   strokeWidth={1}
+                />
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={isSelected ? 7.5 : 5}
+                  fill="none"
+                  stroke={isSelected ? 'hsl(var(--brass))' : 'hsl(var(--ink) / 0.18)'}
+                  strokeWidth={isSelected ? 1.4 : 0.8}
+                  opacity={isSelected ? 1 : 0.55}
+                  aria-hidden
                 />
                 <title>{`${marker.name} · ${marker.value}`}</title>
               </g>
@@ -563,6 +580,9 @@ export default function Globo({
         <p className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">
           {TEXTS.carta.globo.legend}
         </p>
+        <p className="mt-1 text-[10px] leading-relaxed text-ink-soft">
+          {hasSelection ? TEXTS.carta.globo.litHint : TEXTS.carta.globo.dimHint}
+        </p>
         <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
           {TEXTS.carta.globo.ringNames.map((name, index) => (
             <li key={name} className="flex items-center gap-1.5 text-[10px] text-ink">
@@ -577,7 +597,7 @@ export default function Globo({
         </ul>
       </div>
 
-      {/* painel do marcador escolhido, dentro do popup */}
+      {/* painel do marcador escolhido, embutido na carta */}
       {panel ? (
         <div className="border border-brass bg-paper-deep px-4 py-3" role="status">
           <p className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">
