@@ -283,7 +283,7 @@ export default function MapPage() {
 
   /* A seleção do globo chega na página como se tivesse sido feita na prancha:
      país abre o painel, praça abre o painel na cidade. */
-  /* Um anel está selecionado quando há país ou praça na seleção da prancha —
+  /* Uma camada está selecionada quando há país ou praça na seleção da prancha —
      é o estado que acende os ativos no globo. */
   const hasGlobeSelection = selectedCountry !== null || selectedCityId !== null
 
@@ -497,7 +497,7 @@ export default function MapPage() {
       </div>
 
       {/* Globo ortográfico (SVG puro) embutido e permanente: os ativos ficam
-          foscos até que um anel seja selecionado; então se acendem e a
+          foscos até que uma camada seja selecionada; então se acendem e a
           seleção fala com a mesma prancha do mapa plano. */}
       <div className="mb-6 border border-line bg-paper">
         <header className="border-b border-line px-4 py-3">

@@ -29,10 +29,10 @@ export const TEXTS = {
   about: {
     title: 'Sobre',
     paragraphs: [
-      'O nome PORTULANO vem da carta portulana, o mapa que os pilotos levavam a bordo. Não era ornamento: era instrumento de travessia. Trazia portos, rotas, correntes e baixios — e deixava em branco o que ainda não havia sido levantado.',
+      'O nome PORTULANO vem da carta portulana, o mapa que os pilotos levavam a bordo. Não era ornamento: era instrumento de travessia. Trazia portos, rotas, correntes e baixios, e deixava em branco o que ainda não havia sido levantado.',
       'Investir fora do país é isso: navegar entre jurisdições. As praças e instituições são os portos. Os mares são os câmbios, as regras e as retenções que se atravessam entre eles.',
-      'O investidor brasileiro tem hoje um pôster, não uma carta. Sabe o saldo, não sabe a taxa. Compara alíquotas de entrada e ignora o custo real de possuir por cinco anos. E, quando a resposta não existe, recebe texto confiante em vez de silêncio — porque a maioria dos assistentes foi desenhada para responder sempre.',
-      'O Sr. Investidor é o navegador que percorre todos os cantos. Não busca promessa: busca carta. Cada resposta traz a conclusão, o documento, a versão e o item que a sustentam. Quando a base não alcança, o sistema declara a lacuna e indica o caminho humano — porque carta honesta admite o trecho não levantado.',
+      'O investidor brasileiro tem hoje um pôster, não uma carta. Sabe o saldo, não sabe a taxa. Compara alíquotas de entrada e ignora o custo real de possuir por cinco anos. E, quando a resposta não existe, recebe texto confiante em vez de silêncio, porque a maioria dos assistentes foi desenhada para responder sempre.',
+      'O Sr. Investidor é o navegador que percorre todos os cantos. Não busca promessa: busca carta. Cada resposta traz a conclusão, o documento, a versão e o item que a sustentam. Quando a base não alcança, o sistema declara a lacuna e indica o caminho humano, porque carta honesta admite o trecho não levantado.',
     ],
     signature: 'PORTULANO. Onde está o porto, quanto custa chegar e onde ainda não há carta.',
   },
@@ -118,7 +118,7 @@ export const TEXTS = {
   carta: {
     title: 'Carta',
     subtitle:
-      'Cada anel é uma praça de posse. A espessura de cada camada é o seu custo em cinco anos, medido a partir da jurisdição de referência.',
+      'Cada praça de posse é desenhada em camadas concêntricas. A espessura de cada camada é o seu custo em cinco anos, medido a partir da jurisdição de referência.',
     searchLabel: 'Buscar país, cidade ou instituição',
     searchPlaceholder: 'Digite um nome…',
     filterClass: 'Classe do ativo',
@@ -156,7 +156,7 @@ export const TEXTS = {
     /* Prancha 02 — carta de praças e camadas */
     platesTitle: 'Prancha 02 — Carta de praças e camadas',
     platesHint:
-      'Anéis concêntricos · custo de posse em 5 anos · delta contra a jurisdição de referência',
+      'Camadas concêntricas · custo de posse em 5 anos · delta contra a jurisdição de referência',
     platesReference: 'Referência',
     platesUndecomposed: 'não decomposto',
     platesScale: (value: string) => `raio externo = ${value}`,
@@ -189,8 +189,8 @@ export const TEXTS = {
     /* Gramática dos quatro níveis */
     drillsTitle: 'Quatro níveis da posse',
     drillsHint:
-      'Anel (jurisdição) → ponto (praça) → marca (instituição) → ficha (ativo) — país e praça dizem onde; instituição diz com quem; o ativo diz o que — e é nele que o custo de posse é medido.',
-    drillLevel1: 'Anel · jurisdição',
+      'País (jurisdição) → ponto (praça) → marca (instituição) → ficha (ativo) — país e praça dizem onde; instituição diz com quem; o ativo diz o que — e é nele que o custo de posse é medido.',
+    drillLevel1: 'Jurisdição · país',
     drillLevel2: 'Ponto · praça',
     drillLevel3: 'Marca · instituição',
     drillLevel4: 'Ficha · ativo',
@@ -210,8 +210,8 @@ export const TEXTS = {
       error: 'Não foi possível carregar a geometria do globo.',
       retry: 'Tentar novamente',
       globeLabel: 'Globo interativo: jurisdições e praças com custo de posse',
-      legend: 'Anéis das cinco dimensões do custo',
-      dimHint: 'Ativos em cor fosca — selecione um anel na carta para acendê-los.',
+      legend: 'Camadas das cinco dimensões do custo',
+      dimHint: 'Ativos em cor fosca — selecione uma camada na carta para acendê-los.',
       litHint: 'Ativos acesos: praça e jurisdição selecionadas na carta.',
       pickerLabel: 'Selecionar marcador pelo teclado',
       pickerOption: 'Selecionar…',
@@ -223,6 +223,7 @@ export const TEXTS = {
       ilp: 'ILP médio',
       noValue: 'sem dado',
       ringNames: ['Custódia', 'Administração', 'Spread', 'Retenção', 'Complexidade'],
+      // "Anel" aqui é termo interno da rosa dos ventos, não aparece ao usuário.
     },
   },
 
@@ -394,7 +395,7 @@ export const TEXTS = {
       obligations: 'Obrigações acessórias',
       undecomposed: 'Camada sem decomposição declarada',
       undecomposedHint:
-        'Marque quando a praça não tiver divisão do custo por camada. A prancha desenha o anel hachurado e declara a ausência, sem estimar a divisão.',
+        'Marque quando a praça não tiver divisão do custo por camada. A prancha desenha a camada hachurada e declara a ausência, sem estimar a divisão.',
       source: 'Fonte',
       version: 'Versão',
       date: 'Data',
@@ -545,7 +546,7 @@ export const TEXTS = {
       'O extrato do investimento em português claro: reconciliação completa, efeitos do período e um resumo em que cada frase aponta as linhas que a sustentam.',
     demoButton: 'Abrir a demonstração — sem cadastro',
     demoHint: 'Sem download, sem instalação e sem criação de conta. Os dados são fictícios.',
-    compassPause: 'Pausar a bússola',
+    compassPause: 'Pausar o giro da bússola',
     compassPlay: 'Girar a bússola',
     qaTitle: 'Perguntas frequentes',
     qaPause: 'Pausar a faixa de perguntas',
@@ -616,8 +617,8 @@ export const TEXTS = {
       ],
       vocabulary: [
         {
-          term: 'Anel',
-          body: 'A jurisdição, ou país, onde o investimento é mantido. É o primeiro nível da leitura e a referência contra a qual o custo é comparado.',
+          term: 'Jurisdição',
+          body: 'O país onde o investimento é mantido. É o primeiro nível da leitura na CARTA e a referência contra a qual o custo é comparado.',
         },
         {
           term: 'Praça',
@@ -630,6 +631,10 @@ export const TEXTS = {
         {
           term: 'Ativo',
           body: 'O instrumento concreto — o último nível da leitura, e é nele que o custo de posse é medido.',
+        },
+        {
+          term: 'Camada',
+          body: 'Cada nível da leitura na CARTA, desenhado concêntrico na praça: ativo, instituição, jurisdição e saída. A espessura de cada camada é o seu custo em cinco anos.',
         },
         {
           term: 'Índice',

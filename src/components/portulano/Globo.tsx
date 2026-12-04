@@ -2,9 +2,9 @@
    ortográfica própria; o globo gira sozinho devagar, pausa quando o usuário
    arrasta e retoma após 3 s. Marcadores no hemisfério de trás ficam ocultos;
    os da frente são clicáveis e falam com a seleção da carta. Ativos ficam
-   foscos (apagados) enquanto nenhum anel está selecionado e se acendem
+   foscos (apagados) enquanto nenhuma camada está selecionada e se acendem
    (marcação em ocre) quando a praça/jurisdição correspondente é selecionada.
-   Cinco anéis concêntricos girando representam as cinco dimensões do custo:
+   Cinco camadas concêntricas girando representam as cinco dimensões do custo:
    custódia, administração, spread, retenção e complexidade. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { TEXTS } from '@/lib/portulano/constants'
@@ -18,7 +18,7 @@ const RESUME_MS = 3000
 
 interface CountryOutline {
   code: string
-  /** anéis reamostrados: sequência plana lon,lat,lon,lat … (lon contínuo) */
+  /** anéis de geometria reamostrados: sequência plana lon,lat,lon,lat … (lon contínuo) */
   rings: number[][]
   center: [number, number]
   /** vetor unitário médio do país — teste barato de hemisfério por frame */
@@ -57,7 +57,7 @@ const greatCircleDeg = (lat1: number, lon1: number, lat2: number, lon2: number):
   return Math.acos(Math.max(-1, Math.min(1, cosD))) / DEG
 }
 
-/* Reamostragem dos anéis: em vez de ligar vértices com cordas retas no espaço
+/* Reamostragem dos anéis de geometria: em vez de ligar vértices com cordas retas no espaço
    projetado (que cortam o disco e viram manchas escuras — Rússia, Canadá e
    Fiji cruzam o antimeridiano), cada segmento é subdividido em passos de no
    máximo SAMPLE_STEP graus de arco, com a longitude mantida contínua (sem
@@ -169,7 +169,7 @@ interface GloboProps {
   selectedCountry: string | null
   selectedCityId: string | null
   onSelect: (countryCode: string, cityId: string | null) => void
-  /** True quando algum anel/nível da carta está selecionado — acende os ativos. */
+  /** True quando alguma camada/nível da carta está selecionado — acende os ativos. */
   hasSelection?: boolean
 }
 
@@ -196,7 +196,8 @@ const project = (
   return [C + R * x, C - R * y, z]
 }
 
-/* Raio e inclinação fixos por anel; velocidades diferentes dão profundidade. */
+/* Raio e inclinação fixos de cada anel da rosa dos ventos girante; velocidades
+   diferentes entre si dão profundidade. */
 const RINGS = [
   { radius: R + 10, tilt: 0.42, speed: 0.9 },
   { radius: R + 16, tilt: -0.3, speed: -0.7 },
@@ -289,7 +290,7 @@ export default function Globo({
     }
   }, [reducedMotion, dragging])
 
-  /* Os anéis giram mesmo quando o globo está pausado — fase própria. */
+  /* Os anéis da rosa dos ventos giram mesmo quando o globo está pausado — fase própria. */
   useEffect(() => {
     if (reducedMotion) return
     let frame: number | null = window.requestAnimationFrame(function step() {
@@ -447,14 +448,14 @@ export default function Globo({
     return paths
   }, [lon0, lat0])
 
-  /* Continentes: anéis reamostrados (passos de ≤ 4° de arco) são desenhados
-     como segmentos de polilinha com todos os vértices no hemisfério da frente;
-     o clipPath circular fecha o contorno no limbo. O preenchimento só vale para
-     anéis INTEIRAMENTE no hemisfério da frente — testado por PONTO AMOSTRADO,
-     não só pelos vértices originais: com cordas longas, um anel cujos vértices
-     passam no teste z > 0 ainda podia cruzar o limbo e virar mancha escura
-     (a "textura riscada" do print, que piorava ao arrastar). Anéis cortados
-     ficam só com o contorno, recortado pelo clipPath. */
+  /* Continentes: anéis de geometria reamostrados (passos de ≤ 4° de arco) são
+     desenhados como segmentos de polilinha com todos os vértices no hemisfério
+     da frente; o clipPath circular fecha o contorno no limbo. O preenchimento
+     só vale para anéis INTEIRAMENTE no hemisfério da frente — testado por PONTO
+     AMOSTRADO, não só pelos vértices originais: com cordas longas, um anel de
+     geometria cujos vértices passam no teste z > 0 ainda podia cruzar o limbo
+     e virar mancha escura (a "textura riscada" do print, que piorava ao
+     arrastar). Anéis cortados ficam só com o contorno, recortado pelo clipPath. */
   const landPaths = useMemo(() => {
     if (!outlines) return []
     const sinLat0 = Math.sin(lat0 * DEG)
@@ -502,9 +503,9 @@ export default function Globo({
       .filter((item): item is NonNullable<typeof item> => item !== null)
   }, [outlines, lon0, lat0])
 
-  /* Fase dos anéis: avança com o tick do rAF; reduzida quando o movimento é
-     dispensável (prefers-reduced-motion) — anéis ficam estáticos, legenda
-     continua valendo. */
+  /* Fase dos anéis da rosa dos ventos: avança com o tick do rAF; reduzida quando
+     o movimento é dispensável (prefers-reduced-motion) — ficam estáticos, e a
+     legenda continua valendo. */
   const ringPhaseBase = reducedMotion ? 0 : ringTick * 0.02
 
   if (!outlines) {
@@ -548,7 +549,7 @@ export default function Globo({
             </clipPath>
           </defs>
 
-          {/* anéis, metade de trás (atrás da esfera) */}
+          {/* anéis da rosa dos ventos, metade de trás (atrás da esfera) */}
           {RINGS.map((ring, index) => (
             <polygon
               key={`ring-back-${index}`}
@@ -652,7 +653,7 @@ export default function Globo({
             )
           })}
 
-          {/* anéis, metade da frente, com acento em ocre */}
+          {/* anéis da rosa dos ventos, metade da frente, com acento em ocre */}
           {RINGS.map((ring, index) => (
             <polygon
               key={`ring-front-${index}`}
@@ -674,7 +675,7 @@ export default function Globo({
         </svg>
       </div>
 
-      {/* legenda fixa e acessível dos cinco anéis */}
+      {/* legenda fixa e acessível das cinco camadas de custo */}
       <div className="border border-line bg-paper-deep px-3 py-2">
         <p className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">
           {TEXTS.carta.globo.legend}

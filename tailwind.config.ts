@@ -33,7 +33,7 @@ export default {
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
-        /* ATLAS design tokens */
+        /* PORTULANO design tokens */
         ink: 'hsl(var(--ink))',
         'ink-soft': 'hsl(var(--ink-soft))',
         paper: 'hsl(var(--paper))',

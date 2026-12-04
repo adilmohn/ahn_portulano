@@ -1,8 +1,8 @@
 /* PORTULANO — MapaPracas (Instrução §3.1 e §6.1). Cada praça é um conjunto de
-   anéis concêntricos: ativo → instituição → jurisdição → saída. A espessura
-   do anel é o custo daquela camada; o raio externo é o custo de posse.
-   Sem pino, sem zoom genérico. Onde a camada não tem decomposição, o anel é
-   hachurado e declarado — nunca estimado. */
+   camadas concêntricas: ativo → instituição → jurisdição → saída. A espessura
+   de cada camada é o seu custo; o raio externo é o custo de posse.
+   Sem pino, sem zoom genérico. Onde a camada não tem decomposição, ela é
+   hachurada e declarada — nunca estimada. */
 import { useMemo, useState } from 'react'
 import type { JSX } from 'react'
 import { TEXTS } from '@/lib/portulano/constants'
@@ -81,7 +81,7 @@ function Rings({ spot, selected }: { spot: PracticeSpot; selected: boolean }): J
       role="img"
       aria-label={`${spot.name}: ${spot.ctp === null ? TEXTS.status.missing : formatPercent(spot.ctp)}`}
     >
-      {/* anel de lacuna: contorno tracejado, objeto de primeira classe */}
+      {/* camada de lacuna: contorno tracejado, objeto de primeira classe */}
       {isGap ? (
         <>
           <circle
@@ -199,7 +199,7 @@ export default function MapaPracas({
         </div>
       </header>
 
-      {/* legenda dos anéis: instrumento, não semáforo */}
+      {/* legenda das camadas: instrumento, não semáforo */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-line px-4 py-2 text-[10px] uppercase tracking-[0.1em] text-ink-soft">
         {ORDER.map((kind) => (
           <span key={kind} className="inline-flex items-center gap-1.5">

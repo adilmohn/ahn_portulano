@@ -1,6 +1,6 @@
-/* PORTULANO — camadas da posse. Cada praça é um conjunto de anéis concêntricos:
-   ativo → instituição → jurisdição → saída. A espessura do anel é o custo
-   daquela camada; o raio externo é o custo total de posse em cinco anos.
+/* PORTULANO — camadas da posse. Cada praça é um conjunto de camadas concêntricas:
+   ativo → instituição → jurisdição → saída. A espessura de cada camada é o seu
+   custo; o raio externo é o custo total de posse em cinco anos.
    Regra de contrato (Instrução §6.2): campo nulo nunca vira estimativa —
    camada sem decomposição é declarada como "não decomposto". */
 import { breakdownOf } from './friction'
@@ -72,7 +72,7 @@ export const layersOf = (costs: CostStructure, undecomposed = false): PracticeLa
 
   /* Curadoria pode declarar que a praça não tem decomposição por camada. Nesse
      caso o CTP continua calculado, mas as camadas são declaradas ausentes: a
-     prancha desenha o anel hachurado, nunca uma divisão estimada. */
+     prancha desenha a camada hachurada, nunca uma divisão estimada. */
   if (undecomposed) {
     return {
       layers: [

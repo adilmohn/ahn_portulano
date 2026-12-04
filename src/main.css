@@ -250,3 +250,23 @@
     animation: slide-up 0.6s ease-out;
   }
 }
+
+/* Backstop de movimento reduzido (JS e classes fora do alcance do @layer):
+   sob prefers-reduced-motion, animações terminam no estado final, loops
+   param e transform/transition de JS não compõem com o media query. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin {
+    animation-duration: 1.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
