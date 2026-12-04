@@ -25,6 +25,18 @@ export const TEXTS = {
   productTagline: 'Custo de posse de investimento global',
   positioning: 'O Portulano não diz onde investir. Diz quanto custa possuir.',
 
+  /* Texto institucional oficial (D3). Usado integralmente na Home e na Documentação. */
+  about: {
+    title: 'Sobre',
+    paragraphs: [
+      'O nome PORTULANO vem da carta portulana, o mapa que os pilotos levavam a bordo. Não era ornamento: era instrumento de travessia. Trazia portos, rotas, correntes e baixios — e deixava em branco o que ainda não havia sido levantado.',
+      'Investir fora do país é isso: navegar entre jurisdições. As praças e instituições são os portos. Os mares são os câmbios, as regras e as retenções que se atravessam entre eles.',
+      'O investidor brasileiro tem hoje um pôster, não uma carta. Sabe o saldo, não sabe a taxa. Compara alíquotas de entrada e ignora o custo real de possuir por cinco anos. E, quando a resposta não existe, recebe texto confiante em vez de silêncio — porque a maioria dos assistentes foi desenhada para responder sempre.',
+      'O Sr. Investidor é o navegador que percorre todos os cantos. Não busca promessa: busca carta. Cada resposta traz a conclusão, o documento, a versão e o item que a sustentam. Quando a base não alcança, o sistema declara a lacuna e indica o caminho humano — porque carta honesta admite o trecho não levantado.',
+    ],
+    signature: 'PORTULANO. Onde está o porto, quanto custa chegar e onde ainda não há carta.',
+  },
+
   nav: {
     map: 'Carta',
     label: 'Rótulo',
@@ -516,12 +528,11 @@ export const TEXTS = {
   },
 
   home: {
-    headline: 'Quanto custa possuir um investimento fora do Brasil?',
-    subtitle:
-      'Uma camada de dados sobre o custo total de posse: custódia, administração, spread, retenção e complexidade, em português claro.',
+    commercial:
+      'A carta náutica do seu investimento no exterior. Antes de atravessar, veja onde está o porto, quanto custa e onde o mapa ainda é branco.',
     blockMapTitle: 'CARTA',
     blockMapBody:
-      'Cada praça como anéis de camadas: ativo, instituição, jurisdição e saída, com o delta contra a jurisdição de referência.',
+      'Cada praça com as cinco camadas de custo — custódia, administração, spread, retenção e complexidade — e o delta contra a jurisdição de referência.',
     blockLabelTitle: 'RÓTULO',
     blockLabelBody:
       'A ficha de um ativo em seis campos, com dois níveis de leitura e o corte longitudinal do custo.',
@@ -576,21 +587,19 @@ export const TEXTS = {
     intro: 'Como a solução funciona, como testar, o que foi declarado e o que ainda não cobre.',
     branding: {
       sections: {
-        whatIs: 'O que é PORTULANO',
+        whatIs: 'Sobre o PORTULANO',
         modules: 'Os módulos',
         vocabulary: 'Vocabulário',
         brand: 'A marca',
       },
-      whatIs: [
-        'PORTULANO recebe o nome do portulano: a carta de navegação manuscrita usada pelos marinheiros antigos, um mapa de costas, portos e rotas desenhado para guiar a travessia. Aqui, a travessia é a posse de um investimento internacional.',
-        'O produto não recomenda onde investir. Mede quanto custa possuir. Cada leitura do método — anel, praça, ficha ou resposta — é feita sobre o custo de posse: custódia, administração, spread, retenção e complexidade, expressos como índice de 0 a 100 com uma casa decimal. Nada é estimado para preencher lacuna: o que não tem evidência é declarado como lacuna, com motivo e data.',
-      ],
       claim: 'O Portulano não diz onde investir. Diz quanto custa possuir.',
       descriptor: 'Custo de posse de investimento global',
+      hierarchy:
+        'País e praça dizem onde; instituição diz com quem; o ativo diz o que — e é nele que o custo de posse é medido.',
       modules: [
         {
           name: 'CARTA',
-          body: 'O mapa. Cada praça é desenhada como anéis de camadas de custo, com o custo comparado contra a jurisdição de referência. Um globo interativo posiciona os ativos pelo mundo e conduz a descida da hierarquia até a ficha.',
+          body: 'O mapa. Cada praça mostra as cinco camadas de custo, comparadas contra a jurisdição de referência. Um globo interativo posiciona os ativos pelo mundo e conduz a descida até a ficha do ativo.',
         },
         {
           name: 'RÓTULO',
@@ -602,15 +611,13 @@ export const TEXTS = {
         },
         {
           name: 'EXTRATO',
-          body: 'O mês que qualquer um entende. Reconciliação que fecha, decomposição de efeitos e um resumo em que cada frase aponta as linhas do extrato que a sustentam.',
+          body: 'O extrato que qualquer um entende. Reconciliação que fecha, decomposição de efeitos e um resumo em que cada frase aponta as linhas do extrato que a sustentam.',
         },
       ],
-      hierarchy:
-        'País e praça dizem onde; instituição diz com quem; o ativo diz o que — e é nele que o custo de posse é medido.',
       vocabulary: [
         {
           term: 'Anel',
-          body: 'A jurisdição, ou país, onde o investimento é mantido. É o primeiro nível da hierarquia e a referência contra a qual o custo é comparado.',
+          body: 'A jurisdição, ou país, onde o investimento é mantido. É o primeiro nível da leitura e a referência contra a qual o custo é comparado.',
         },
         {
           term: 'Praça',
@@ -622,11 +629,11 @@ export const TEXTS = {
         },
         {
           term: 'Ativo',
-          body: 'O instrumento concreto — o último nível da hierarquia, e é nele que o custo de posse é medido.',
+          body: 'O instrumento concreto — o último nível da leitura, e é nele que o custo de posse é medido.',
         },
         {
           term: 'Índice',
-          body: 'Escala de 0 a 100, com uma casa decimal. Quanto maior o índice, maior o atrito — ou seja, maior o custo de posse.',
+          body: 'Escala de 0 a 100, com uma casa decimal. Quanto maior o índice, menor o atrito — ou seja, menor o custo de posse.',
         },
         {
           term: 'Componentes de custo',

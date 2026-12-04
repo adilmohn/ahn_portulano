@@ -1,5 +1,5 @@
-/* PORTULANO — home page: faixa de perguntas, logotipo + descritor, claim, pergunta, método,
-   bússola, módulos e assinaturas. Ordem obrigatória: Documento de Identidade de Marca PORTULANO v1.0, seção 9.1. */
+/* PORTULANO — home page: faixa de perguntas, logotipo + descritor, claim, texto comercial,
+   botão da demo, módulos e Sobre institucional. Textos oficiais do D3, usados verbatim. */
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { TEXTS, ROUTES } from '@/lib/portulano/constants'
@@ -20,7 +20,7 @@ export default function Home() {
 
       <div className="mx-auto w-full max-w-[1200px] px-4 py-12 md:py-16">
         <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
-          {/* §9.1 (1) logotipo com o descritor — a marca nunca aparece sozinha no primeiro contato (§3.3) */}
+          {/* Logotipo com o descritor — a marca nunca aparece sozinha no primeiro contato */}
           <header className="max-w-3xl">
             <div className="flex items-center gap-3">
               <PortulanoMark size={40} variant="light" />
@@ -34,18 +34,15 @@ export default function Home() {
               </div>
             </div>
 
-            {/* §9.1 (2) o claim */}
+            {/* O claim */}
             <p className="mt-8 border-l-2 border-brass pl-4 font-serif text-xl leading-relaxed text-ink md:text-3xl">
               {TEXTS.positioning}
             </p>
 
-            {/* §9.1 (3) a pergunta que abre o produto */}
-            <h1 className="mt-8 font-serif text-3xl leading-tight text-ink md:text-4xl">
-              {TEXTS.home.headline}
-            </h1>
-
-            {/* §9.1 (4) a linha de método */}
-            <p className="mt-4 text-base leading-relaxed text-ink-soft">{TEXTS.home.subtitle}</p>
+            {/* Texto comercial oficial (D3), verbatim */}
+            <p className="mt-6 text-base leading-relaxed text-ink md:text-lg">
+              {TEXTS.home.commercial}
+            </p>
           </header>
 
           <BussolaInterativa />
@@ -59,7 +56,7 @@ export default function Home() {
           <p className="text-xs leading-relaxed text-ink-soft">{TEXTS.home.demoHint}</p>
         </div>
 
-        {/* §9.1 (5) acesso aos três módulos, na ordem Carta, Rótulo, Sr. Investidor */}
+        {/* Acesso aos três módulos, na ordem Carta, Rótulo, Sr. Investidor */}
         <div className="mt-10 grid gap-3 md:grid-cols-3">
           {BLOCKS.map((block) => (
             <Link
@@ -96,7 +93,22 @@ export default function Home() {
           </span>
         </Link>
 
-        {/* §9.1 (6) as duas assinaturas obrigatórias no rodapé (§5.7) */}
+        {/* Sobre institucional oficial (D3), verbatim e integral */}
+        <section aria-labelledby="home-sobre" className="mt-12 max-w-3xl">
+          <h2 id="home-sobre" className="font-serif text-xl uppercase tracking-[0.14em] text-ink">
+            {TEXTS.about.title}
+          </h2>
+          <div className="mt-4 space-y-4 text-base leading-relaxed text-ink-soft">
+            {TEXTS.about.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+            ))}
+            <p className="border-l-2 border-brass pl-4 font-serif text-base leading-relaxed text-ink">
+              {TEXTS.about.signature}
+            </p>
+          </div>
+        </section>
+
+        {/* As duas assinaturas obrigatórias no rodapé (§5.7) */}
         <div className="mt-12 border-t border-line pt-4">
           <p className="text-xs leading-relaxed text-ink-soft">{TEXTS.footer.informative}</p>
           <p className="mt-1 text-xs leading-relaxed text-ink-soft">{TEXTS.footer.fiscal}</p>
