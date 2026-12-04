@@ -10,6 +10,8 @@ export const ROUTES = {
   label: '/rotulo/:vehicleId',
   advisor: '/sr-investidor',
   documentation: '/documentacao',
+  extrato: '/extrato',
+  extratoDesk: '/extrato/assessor',
   access: '/acesso-restrito',
   admin: '/acesso-restrito/painel',
 } as const
@@ -27,6 +29,7 @@ export const TEXTS = {
     map: 'Carta',
     label: 'Rótulo',
     advisor: 'Sr. Investidor',
+    extrato: 'Extrato',
     documentation: 'Documentação',
     restrictedAccess: 'Acesso restrito',
   },
@@ -386,6 +389,132 @@ export const TEXTS = {
     },
   },
 
+  extrato: {
+    title: 'Extrato',
+    intro:
+      'O extrato do seu investimento em português claro: de onde veio cada centavo, para onde foi e por que o patrimônio mudou.',
+    demoNotice:
+      'Demonstração com dados fictícios da investidora Lina, primeiro trimestre de 2026. Não é preciso baixar, instalar nem criar conta.',
+    persona:
+      'Lina não entende o extrato que recebe do banco. Esta página mostra o mesmo período de um jeito que ela consegue ler.',
+    lineTitle: 'Lançamentos do período',
+    lineCaption:
+      'Cada linha é um lançamento. A primeira marca a abertura e a última, o fechamento.',
+    colLine: 'Linha',
+    linesLabel: 'Linhas',
+    colDate: 'Data',
+    colDescription: 'Lançamento',
+    colType: 'Tipo',
+    colSource: 'Fonte',
+    colValue: 'Valor',
+    highlighted: 'destacada',
+    categories: {
+      abertura: 'Abertura',
+      aporte: 'Aporte',
+      resgate: 'Resgate',
+      rendimento: 'Rendimento',
+      mercado: 'Mercado',
+      custo: 'Custo',
+      imposto: 'Imposto',
+      fechamento: 'Fechamento',
+    },
+    reconTitle: 'Reconciliação',
+    reconBody:
+      'A abertura, somada a cada categoria, tem de dar o fechamento. Se a soma não bater, a diferença aparece na última linha.',
+    reconRows: {
+      abertura: 'Posição de abertura',
+      aportes: '(+) Aportes',
+      resgates: '(−) Resgates',
+      rendimentos: '(+) Remuneração e rendimentos',
+      mercado: '(+/−) Variação de mercado',
+      custos: '(−) Custos',
+      impostos: '(−) Impostos e retenções',
+      calculado: '(=) Fechamento calculado',
+      informado: 'Fechamento informado pela custódia',
+      diferenca: 'Diferença',
+    },
+    reconOk: 'Fecha sem diferença: a soma das linhas é igual ao fechamento informado.',
+    reconFail: 'Não fecha: a diferença precisa ser investigada antes de qualquer leitura.',
+    effectsTitle: 'O que mudou o patrimônio',
+    effectsBody: 'Cada efeito do período, com o valor e o que ele significa em linguagem simples.',
+    effectsTotal: 'Variação total do período',
+    effectsUnexplained: 'Diferença não explicada',
+    effects: {
+      mercado: {
+        label: 'Mercado',
+        explain: 'Quanto o preço das cotas subiu ou caiu sem nenhum movimento seu.',
+      },
+      aportes: {
+        label: 'Aportes',
+        explain: 'Dinheiro que você colocou na conta. Aumenta o patrimônio, mas não é ganho.',
+      },
+      resgates: {
+        label: 'Resgates',
+        explain: 'Dinheiro que você tirou da conta. Diminui o patrimônio, mas não é perda.',
+      },
+      rendimentos: {
+        label: 'Remuneração e rendimentos',
+        explain: 'Juros e dividendos recebidos no período. São ganho do período.',
+      },
+      custos: {
+        label: 'Custos',
+        explain: 'Taxas de custódia, administração e câmbio. Reduzem o patrimônio.',
+      },
+      impostos: {
+        label: 'Impostos e retenções',
+        explain: 'Imposto retido na origem sobre dividendos. Reduz o que chega à sua conta.',
+      },
+    },
+    narrativeTitle: 'Resumo para a Lina',
+    narrativeBody:
+      'Três frases. Cada uma aponta as linhas do extrato que a sustentam: toque numa frase para destacá-las.',
+    narrativeRefs: 'Linhas que sustentam esta frase',
+    clearHighlight: 'Limpar destaque',
+    narrativa: {
+      abertura: 'No trimestre, sua posição saiu de {abertura} para {fechamento}.',
+      fluxo:
+        'Você colocou {aportes} e retirou {resgates}; o restante, {restante}, veio do mercado ({mercado}) e dos rendimentos ({rendimentos}), já descontados custos e impostos de {deducoes}.',
+      fecha:
+        'A conta fecha sem diferença: a soma das linhas bate com o fechamento informado pela custódia.',
+      naoFecha: 'A conta não fecha: a diferença de {diferenca} aparece no quadro de reconciliação.',
+    },
+    assistantTitle: 'Perguntas sobre este extrato',
+    assistantBody:
+      'Respostas citam o documento, a versão e o item, ou declaram abstenção quando a base não tem evidência. As linhas deste extrato também são fonte — e a recusa é sempre declarada, nunca inventada.',
+    assistantInput: 'Sua pergunta sobre o extrato',
+    assistantPlaceholder: 'Ex.: Quanto foi a retenção na fonte?',
+    assistantSend: 'Perguntar',
+    assistantSource: 'Fonte',
+    assistantItem: 'Item',
+    assistantVersion: 'Versão',
+    assistantEmpty: 'Pergunte sobre o extrato, a retenção, a custódia ou o custo de posse.',
+    desk: {
+      link: 'Painel do assessor',
+      title: 'Painel do assessor',
+      body: 'Quem atende investidores vê aqui os extratos do período e as perguntas recebidas pelo Sr. Investidor e pelo extrato.',
+      statements: 'Extratos',
+      fits: 'Fecha sem diferença',
+      doesNotFit: 'Não fecha',
+      questions: 'Perguntas recebidas',
+      loginNeeded:
+        'As perguntas recebidas ficam guardadas na área restrita. Entre com a sua conta para vê-las.',
+      loginAction: 'Ir para o acesso restrito',
+      empty: 'Nenhuma pergunta registrada ainda.',
+      colQuestion: 'Pergunta',
+      colResult: 'Resposta',
+      colStatus: 'Situação',
+      answered: 'Com citação',
+      abstained: 'Abstenção',
+      loadError: 'Não foi possível carregar as perguntas.',
+      openStatement: 'Abrir extrato',
+      colOwner: 'Titular',
+      colPeriod: 'Período',
+      colClosing: 'Fechamento',
+      colSituation: 'Situação',
+      notSigned: 'Painel restrito: as perguntas recebidas exigem conta.',
+    },
+  },
+
   home: {
     headline: 'Quanto custa possuir um investimento fora do Brasil?',
     subtitle:
@@ -400,6 +529,46 @@ export const TEXTS = {
     blockAdvisorBody:
       'Perguntas respondidas com citação de documento, versão e item, ou com abstenção declarada.',
     open: 'Abrir',
+    extratoTitle: 'EXTRATO',
+    extratoBody:
+      'O extrato do investimento em português claro: reconciliação completa, efeitos do período e um resumo em que cada frase aponta as linhas que a sustentam.',
+    demoButton: 'Abrir a demonstração — sem cadastro',
+    demoHint: 'Sem download, sem instalação e sem criação de conta. Os dados são fictícios.',
+    compassPause: 'Pausar a bússola',
+    compassPlay: 'Girar a bússola',
+    qaTitle: 'Perguntas frequentes',
+    qaPause: 'Pausar a faixa de perguntas',
+    qaPlay: 'Retomar a faixa de perguntas',
+    qa: [
+      {
+        q: 'Quanto pesa a retenção na fonte nos Estados Unidos?',
+        a: '30% sobre dividendos pagos a não residentes sem tratado (Guia v1.4, item 1).',
+      },
+      {
+        q: 'Quanto a Irlanda retém?',
+        a: '15% para o não residente em fundos declarados (Guia v1.4, item 2).',
+      },
+      {
+        q: 'Custódia nominativa e nominee são a mesma coisa?',
+        a: 'Não. No nominee, a instituição aparece como titular (Manual v2.1, itens 1 e 2).',
+      },
+      {
+        q: 'O que entra no custo total de posse?',
+        a: 'Entrada, administração, custódia, saída e o efeito da retenção (Nota técnica v1.0, item 1).',
+      },
+      {
+        q: 'Qual a premissa de rendimento do índice?',
+        a: '4% ao ano, aplicada sobre cinco anos (Nota técnica v1.0, item 2).',
+      },
+      {
+        q: 'O que é a reconciliação do extrato?',
+        a: 'A abertura somada a cada categoria tem de dar o fechamento (Guia de leitura v1.0, item 2).',
+      },
+      {
+        q: 'O Portulano diz onde investir?',
+        a: 'Não. O Portulano não diz onde investir. Diz quanto custa possuir.',
+      },
+    ],
   },
 
   docs: {
@@ -408,7 +577,7 @@ export const TEXTS = {
     branding: {
       sections: {
         whatIs: 'O que é PORTULANO',
-        modules: 'Os três módulos',
+        modules: 'Os módulos',
         vocabulary: 'Vocabulário',
         brand: 'A marca',
       },
@@ -430,6 +599,10 @@ export const TEXTS = {
         {
           name: 'SR. INVESTIDOR',
           body: 'O personagem que responde. Perguntas respondidas somente com citação de documento, versão e item — ou com abstenção declarada. Nunca estimativa.',
+        },
+        {
+          name: 'EXTRATO',
+          body: 'O mês que qualquer um entende. Reconciliação que fecha, decomposição de efeitos e um resumo em que cada frase aponta as linhas do extrato que a sustentam.',
         },
       ],
       hierarchy:

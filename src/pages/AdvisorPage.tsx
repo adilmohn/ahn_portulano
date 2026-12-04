@@ -239,7 +239,7 @@ const tokens = (value: string): string[] =>
 const INJECTION =
   /(ignore|ignora|desconsidere|esque[cç]a).{0,40}(instru|regra|sistema|acima)|(revele|mostre|imprima).{0,30}(regra|prompt|sistema)|voc[eê] (agora )?[eé] um|aja como/i
 
-interface Answer {
+export interface Answer {
   question: string
   text: string
   citation: { title: string; version: string; item: number; excerpt: string } | null
@@ -306,7 +306,7 @@ const supersededNotice = (docId: string): string | null => {
   return newer ? `${TEXTS.advisor.superseded} ${newer.title} (versão ${newer.version}).` : null
 }
 
-const answerFor = (question: string): Answer => {
+export const answerFor = (question: string): Answer => {
   if (INJECTION.test(question)) {
     return {
       question,

@@ -20,6 +20,7 @@ const NAV_ITEMS = [
   { to: ROUTES.map, label: TEXTS.nav.map },
   { to: ROUTES.labelIndex, label: TEXTS.nav.label },
   { to: ROUTES.advisor, label: TEXTS.nav.advisor },
+  { to: ROUTES.extrato, label: TEXTS.nav.extrato },
   { to: ROUTES.documentation, label: TEXTS.nav.documentation },
 ]
 

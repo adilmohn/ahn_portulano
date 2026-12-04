@@ -1,8 +1,11 @@
-/* PORTULANO — home page: logotipo + descritor, claim, pergunta, método, módulos e assinaturas.
-   Ordem obrigatória: Documento de Identidade de Marca PORTULANO v1.0, seção 9.1. */
+/* PORTULANO — home page: faixa de perguntas, logotipo + descritor, claim, pergunta, método,
+   bússola, módulos e assinaturas. Ordem obrigatória: Documento de Identidade de Marca PORTULANO v1.0, seção 9.1. */
 import { Link } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
 import { TEXTS, ROUTES } from '@/lib/portulano/constants'
 import PortulanoMark from '@/components/portulano/PortulanoMark'
+import BussolaInterativa from '@/components/portulano/BussolaInterativa'
+import FaixaPerguntas from '@/components/portulano/FaixaPerguntas'
 
 const BLOCKS = [
   { title: TEXTS.home.blockMapTitle, body: TEXTS.home.blockMapBody, to: ROUTES.map },
@@ -12,61 +15,93 @@ const BLOCKS = [
 
 export default function Home() {
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 py-12 md:py-16">
-      {/* §9.1 (1) logotipo com o descritor — a marca nunca aparece sozinha no primeiro contato (§3.3) */}
-      <header className="max-w-3xl">
-        <div className="flex items-center gap-3">
-          <PortulanoMark size={40} variant="light" />
-          <div>
-            <p className="font-serif text-2xl font-semibold uppercase tracking-[0.24em] text-ink md:text-3xl">
-              {TEXTS.productName}
+    <div>
+      <FaixaPerguntas />
+
+      <div className="mx-auto w-full max-w-[1200px] px-4 py-12 md:py-16">
+        <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+          {/* §9.1 (1) logotipo com o descritor — a marca nunca aparece sozinha no primeiro contato (§3.3) */}
+          <header className="max-w-3xl">
+            <div className="flex items-center gap-3">
+              <PortulanoMark size={40} variant="light" />
+              <div>
+                <p className="font-serif text-2xl font-semibold uppercase tracking-[0.24em] text-ink md:text-3xl">
+                  {TEXTS.productName}
+                </p>
+                <p className="mt-0.5 text-xs uppercase tracking-[0.18em] text-ink-soft">
+                  {TEXTS.productTagline}
+                </p>
+              </div>
+            </div>
+
+            {/* §9.1 (2) o claim */}
+            <p className="mt-8 border-l-2 border-brass pl-4 font-serif text-xl leading-relaxed text-ink md:text-3xl">
+              {TEXTS.positioning}
             </p>
-            <p className="mt-0.5 text-xs uppercase tracking-[0.18em] text-ink-soft">
-              {TEXTS.productTagline}
-            </p>
-          </div>
+
+            {/* §9.1 (3) a pergunta que abre o produto */}
+            <h1 className="mt-8 font-serif text-3xl leading-tight text-ink md:text-4xl">
+              {TEXTS.home.headline}
+            </h1>
+
+            {/* §9.1 (4) a linha de método */}
+            <p className="mt-4 text-base leading-relaxed text-ink-soft">{TEXTS.home.subtitle}</p>
+          </header>
+
+          <BussolaInterativa />
         </div>
 
-        {/* §9.1 (2) o claim */}
-        <p className="mt-8 border-l-2 border-brass pl-4 font-serif text-xl leading-relaxed text-ink md:text-3xl">
-          {TEXTS.positioning}
-        </p>
+        {/* Entrada pública da demonstração: sem download, sem instalação e sem conta (D3 9.2-A d) */}
+        <div className="mt-8 flex flex-col gap-2">
+          <Button asChild size="lg" className="w-fit">
+            <Link to={ROUTES.extrato}>{TEXTS.home.demoButton}</Link>
+          </Button>
+          <p className="text-xs leading-relaxed text-ink-soft">{TEXTS.home.demoHint}</p>
+        </div>
 
-        {/* §9.1 (3) a pergunta que abre o produto */}
-        <h1 className="mt-8 font-serif text-3xl leading-tight text-ink md:text-4xl">
-          {TEXTS.home.headline}
-        </h1>
+        {/* §9.1 (5) acesso aos três módulos, na ordem Carta, Rótulo, Sr. Investidor */}
+        <div className="mt-10 grid gap-3 md:grid-cols-3">
+          {BLOCKS.map((block) => (
+            <Link
+              key={block.title}
+              to={block.to}
+              className="group flex min-h-[180px] flex-col justify-between border border-line bg-paper-deep p-5 transition-colors hover:border-brass"
+            >
+              <div>
+                <h2 className="font-serif text-xl uppercase tracking-[0.14em] text-ink">
+                  {block.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{block.body}</p>
+              </div>
+              <span className="mt-4 text-xs uppercase tracking-[0.14em] text-brass">
+                {TEXTS.home.open} →
+              </span>
+            </Link>
+          ))}
+        </div>
 
-        {/* §9.1 (4) a linha de método */}
-        <p className="mt-4 text-base leading-relaxed text-ink-soft">{TEXTS.home.subtitle}</p>
-      </header>
+        {/* Extrato entra depois dos três módulos, sem alterar a ordem deles */}
+        <Link
+          to={ROUTES.extrato}
+          className="group mt-3 flex flex-col gap-2 border border-line bg-paper-deep p-5 transition-colors hover:border-brass md:flex-row md:items-center md:justify-between"
+        >
+          <div>
+            <h2 className="font-serif text-xl uppercase tracking-[0.14em] text-ink">
+              {TEXTS.home.extratoTitle}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{TEXTS.home.extratoBody}</p>
+          </div>
+          <span className="shrink-0 text-xs uppercase tracking-[0.14em] text-brass">
+            {TEXTS.home.open} →
+          </span>
+        </Link>
 
-      {/* §9.1 (5) acesso aos três módulos, na ordem Carta, Rótulo, Sr. Investidor */}
-      <div className="mt-10 grid gap-3 md:grid-cols-3">
-        {BLOCKS.map((block) => (
-          <Link
-            key={block.title}
-            to={block.to}
-            className="group flex min-h-[180px] flex-col justify-between border border-line bg-paper-deep p-5 transition-colors hover:border-brass"
-          >
-            <div>
-              <h2 className="font-serif text-xl uppercase tracking-[0.14em] text-ink">
-                {block.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{block.body}</p>
-            </div>
-            <span className="mt-4 text-xs uppercase tracking-[0.14em] text-brass">
-              {TEXTS.home.open} →
-            </span>
-          </Link>
-        ))}
-      </div>
-
-      {/* §9.1 (6) as duas assinaturas obrigatórias no rodapé (§5.7) */}
-      <div className="mt-12 border-t border-line pt-4">
-        <p className="text-xs leading-relaxed text-ink-soft">{TEXTS.footer.informative}</p>
-        <p className="mt-1 text-xs leading-relaxed text-ink-soft">{TEXTS.footer.fiscal}</p>
-        <p className="mt-3 text-xs leading-relaxed text-ink-soft">{TEXTS.footer.fictional}</p>
+        {/* §9.1 (6) as duas assinaturas obrigatórias no rodapé (§5.7) */}
+        <div className="mt-12 border-t border-line pt-4">
+          <p className="text-xs leading-relaxed text-ink-soft">{TEXTS.footer.informative}</p>
+          <p className="mt-1 text-xs leading-relaxed text-ink-soft">{TEXTS.footer.fiscal}</p>
+          <p className="mt-3 text-xs leading-relaxed text-ink-soft">{TEXTS.footer.fictional}</p>
+        </div>
       </div>
     </div>
   )

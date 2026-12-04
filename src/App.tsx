@@ -16,6 +16,8 @@ const LabelIndexPage = lazy(() => import('./pages/LabelIndexPage'))
 const AdvisorPage = lazy(() => import('./pages/AdvisorPage'))
 const DocumentationPage = lazy(() => import('./pages/DocumentationPage'))
 const RestrictedAccess = lazy(() => import('./pages/RestrictedAccess'))
+const ExtratoPage = lazy(() => import('./pages/ExtratoPage'))
+const ExtratoAssessorPage = lazy(() => import('./pages/ExtratoAssessorPage'))
 
 const RouteFallback = () => (
   <div className="mx-auto w-full max-w-[1200px] px-4 py-16" role="status" aria-live="polite">
@@ -37,6 +39,8 @@ const App = () => (
               <Route path="/rotulo" element={<LabelIndexPage />} />
               <Route path="/rotulo/:vehicleId" element={<LabelPage />} />
               <Route path={ROUTES.advisor} element={<AdvisorPage />} />
+              <Route path={ROUTES.extrato} element={<ExtratoPage />} />
+              <Route path={ROUTES.extratoDesk} element={<ExtratoAssessorPage />} />
               <Route path={ROUTES.documentation} element={<DocumentationPage />} />
               <Route path={ROUTES.access} element={<RestrictedAccess />} />
             </Route>

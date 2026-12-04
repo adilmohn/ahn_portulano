@@ -4,11 +4,11 @@ import { TEXTS } from '@/lib/portulano/constants'
 const TECHNICAL_SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: string }> = [
   {
     key: 'what',
-    body: 'O PORTULANO apresenta o custo total de posse de investimentos internacionais em três módulos: a CARTA (cada praça como anéis de camadas, com o delta contra a jurisdição de referência), o RÓTULO (a ficha de um ativo em seis campos) e o Sr. Investidor (respostas com citação de documento, versão e item, ou abstenção declarada). O método mede custo de posse de investimento global — custódia, administração, spread, retenção e complexidade — e expressa o resultado como índice de 0 a 100 com uma casa decimal. Nada é estimado para preencher lacuna: cada campo sem evidência é declarado como lacuna, com motivo e data.',
+    body: 'O PORTULANO apresenta o custo total de posse de investimentos internacionais em quatro módulos: a CARTA (cada praça como anéis de camadas, com o delta contra a jurisdição de referência), o RÓTULO (a ficha de um ativo em seis campos), o Sr. Investidor (respostas com citação de documento, versão e item, ou abstenção declarada) e o EXTRATO (o período de posse de um ativo reconciliado, com decomposição de efeitos e resumo rastreável). O método mede custo de posse de investimento global — custódia, administração, spread, retenção e complexidade — e expressa o resultado como índice de 0 a 100 com uma casa decimal. Nada é estimado para preencher lacuna: cada campo sem evidência é declarado como lacuna, com motivo e data.',
   },
   {
     key: 'howToTest',
-    body: 'Abra a CARTA, busque um país, desça até um ativo e abra o RÓTULO. Alterne entre o nível 1 e o nível 2 de leitura e confira a memória de cálculo. No Sr. Investidor, faça a pergunta de controle de abstenção — a base responde com abstenção declarada, nunca com estimativa.',
+    body: 'Abra a CARTA, busque um país, desça até um ativo e abra o RÓTULO. Alterne entre o nível 1 e o nível 2 de leitura e confira a memória de cálculo. No Sr. Investidor, faça a pergunta de controle de abstenção — a base responde com abstenção declarada, nunca com estimativa. No EXTRATO, confira a reconciliação (abertura + entradas − saídas = fechamento), clique em cada frase do resumo da Lina para ver as linhas que a sustentam e pergunte ao assistente algo fora da base — a recusa é declarada, nunca inventada.',
   },
   {
     key: 'tech',
@@ -87,7 +87,7 @@ export default function DocumentationPage() {
         {/* Os três módulos */}
         <section aria-labelledby="doc-brand-modules">
           <SectionHeading id="doc-brand-modules">{branding.sections.modules}</SectionHeading>
-          <dd className="mt-3 grid gap-3 sm:grid-cols-3">
+          <dd className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {branding.modules.map((module) => (
               <div key={module.name} className="border-t border-line pt-3">
                 <p className="font-serif text-sm uppercase tracking-[0.14em] text-ink">
