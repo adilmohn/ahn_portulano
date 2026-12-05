@@ -36,7 +36,7 @@ export default function BussolaInterativa() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center motion-reduce:transform-none"
       >
-        <WorldBackdrop className="h-[280px] w-[280px] md:h-[340px] md:w-[340px]" />
+        <WorldBackdrop className="h-[184px] w-[184px]" />
       </span>
 
       <button

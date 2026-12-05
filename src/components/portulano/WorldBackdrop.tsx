@@ -1,21 +1,32 @@
 /* PORTULANO — fundo da bússola na home: um mundo em traço fino, ao estilo das
-   cartas portulanas. Os continentes usam coordenadas geográficas reais
-   simplificadas (equiretangular: longitude −180…180 → x 0…100, latitude
-   90…−90 → y 0…100) e são traçados como contorno contínuo e suavizado, para que
-   a silhueta de cada continente seja reconhecível — sem os polígonos angulosos
-   de antes. A cor segue a identidade: azul-tinta sobre pergaminho, com
-   opacidade baixa para nunca competir com a leitura do hero.
+   cartas portulanas. O desenho fica CONFINADO ao círculo do instrumento: o mapa
+   (continentes + grade) é uma faixa equiretangular cujo retângulo cabe inteiro
+   dentro do círculo externo — diagonal 44,7 < raio 46 —, então nenhum traço
+   escapa para o pergaminho. Os contornos usam coordenadas geográficas reais
+   simplificadas (Natural Earth, 1:110m) e são traçados como contorno contínuo
+   e suavizado, com um clip de segurança no círculo. A grade é propositalmente
+   rala: dois meridianos, o equador e dois paralelos, todos terminando no
+   quadro do mapa — nenhuma linha solta. A cor segue a identidade: azul-tinta
+   sobre pergaminho, com opacidade baixa para nunca competir com a bússola.
    Componente puramente decorativo: aria-hidden e sem interação. */
 
 interface WorldBackdropProps {
   className?: string
 }
 
+/* Faixa do mapa dentro do viewBox 0…100: x 10…90, y 30…70 (proporção 2:1).
+   Cantos a 44,7 do centro (50,50) — dentro do círculo de raio 46 que recorta
+   tudo: nenhum traço do mapa alcança a borda do instrumento. */
+const MAP_X = 10
+const MAP_Y = 30
+const MAP_W = 80
+const MAP_H = 40
+
 /* Contornos em pares (longitude, latitude), na ordem, fechados automaticamente.
    Fonte: linha de costa simplificada (Natural Earth, 1:110m), amostrada a cada
-   poucos graus — poucos pontos, forma reconhecível. Contornos que cruzam o
-   antimeridiano têm a parte além de ±180° deslocada para manter o traçado
-   contínuo (ver toPath). */
+   poucos graus — poucos pontos, forma reconhecível. Sem faixa além do
+   antimeridiano: a Chukotka é um contorno curto próprio, então não há traçado
+   longo cruzando o topo do mapa. */
 const CONTINENTS: [number, number][][] = [
   // América do Norte (com Alasca, Canadá, Groenlândia, EUA, México e América Central)
   [
@@ -271,60 +282,15 @@ const CONTINENTS: [number, number][][] = [
     [137, 34],
     [132, 31],
   ],
-  // Australásia (Sibéria oriental + China + Indochina; contorno deslocado no
-  // antimeridiano para acompanhar a América do Norte sem cortar o mundo ao meio)
+  // Chukotka (ponta nordeste da Sibéria, do outro lado do Bering — contorno
+  // curto, sem faixa contínua pelo antimeridiano)
   [
     [160, 66],
     [170, 68],
-    [-178, 66],
-    [-170, 63],
-    [-166, 60],
-    [-162, 55],
-    [-154, 58],
-    [-146, 60],
-    [-136, 58],
-    [-130, 54],
-    [-124, 48],
-    [-124, 43],
-    [-117, 33],
-    [-114, 28],
-    [-110, 23],
-    [-105, 20],
-    [-97, 16],
-    [-97, 22],
-    [-94, 29],
-    [-97, 26],
-    [-90, 29],
-    [-83, 29],
-    [-81, 25],
-    [-80, 32],
-    [-76, 35],
-    [-74, 39],
-    [-70, 42],
-    [-65, 45],
-    [-70, 47],
-    [-80, 55],
-    [-70, 62],
-    [-78, 62],
-    [-90, 63],
-    [-82, 62],
-    [-92, 57],
-    [-79, 51],
-    [-66, 50],
-    [-56, 52],
-    [-64, 60],
-    [-72, 68],
-    [-80, 73],
-    [-84, 70],
-    [-92, 72],
-    [-104, 74],
-    [-118, 73],
-    [-128, 70],
-    [-140, 70],
-    [-156, 71],
-    [-162, 70],
-    [-168, 66],
-    [-166, 60],
+    [178, 66],
+    [172, 62],
+    [166, 60],
+    [161, 62],
   ],
   // Austrália
   [
@@ -361,10 +327,10 @@ const CONTINENTS: [number, number][][] = [
   ],
 ]
 
-/* Projeção equiretangular simples, suficiente para um fundo decorativo. */
+/* Projeção equiretangular simples, escalada para a faixa do mapa. */
 const project = ([lon, lat]: [number, number]): [number, number] => [
-  ((lon + 180) / 360) * 100,
-  ((90 - lat) / 180) * 100,
+  MAP_X + ((lon + 180) / 360) * MAP_W,
+  MAP_Y + ((90 - lat) / 180) * MAP_H,
 ]
 
 /* Converte um contorno (lon, lat) em um caminho SVG fechado e suavizado. Cada
@@ -384,6 +350,11 @@ const toPath = (contour: [number, number][]): string => {
   return `${d} Z`
 }
 
+/* Linhas da grade, terminando no quadro do mapa (nenhuma ponta solta). */
+const MERIDIANS = [38, 62] // longitudes ±60°
+const PARALLELS = [44, 56] // latitudes ±30°
+const EQUATOR_Y = 50
+
 export default function WorldBackdrop({ className }: WorldBackdropProps) {
   return (
     <svg
@@ -394,39 +365,60 @@ export default function WorldBackdrop({ className }: WorldBackdropProps) {
       /* Traço fino em azul-tinta, muito suave sobre o pergaminho */
       style={{ color: 'hsl(var(--ink))', opacity: 0.14 }}
     >
+      <defs>
+        {/* Segurança: nada do mapa passa do círculo do instrumento */}
+        <clipPath id="world-backdrop-clip">
+          <circle cx="50" cy="50" r="46" />
+        </clipPath>
+      </defs>
+
       {/* Rosa dos ventos concêntrica: círculos graduados como na etiqueta da marca */}
       <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" strokeWidth="0.35" />
       <circle
         cx="50"
         cy="50"
-        r="40"
+        r="41"
         fill="none"
         stroke="currentColor"
         strokeDasharray="1.5 1.5"
         strokeWidth="0.25"
       />
 
-      {/* Meridianos e paralelos: a grade da carta */}
-      <g fill="none" stroke="currentColor" strokeWidth="0.2">
-        <ellipse cx="50" cy="50" rx="14" ry="47" />
-        <ellipse cx="50" cy="50" rx="30" ry="47" />
-        <ellipse cx="50" cy="50" rx="42" ry="47" />
-        <line x1="3" y1="50" x2="97" y2="50" />
-        <path d="M 11 27 A 55 55 0 0 1 89 27" />
-        <path d="M 11 73 A 55 55 0 0 0 89 73" />
-      </g>
+      <g clipPath="url(#world-backdrop-clip)">
+        {/* Quadro da carta: fecha a faixa do mapa e ancora as pontas da grade */}
+        <rect
+          x={MAP_X}
+          y={MAP_Y}
+          width={MAP_W}
+          height={MAP_H}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.25"
+        />
 
-      {/* Linhas de costa: contorno contínuo e suave, sem preenchimento */}
-      <g
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="0.55"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      >
-        {CONTINENTS.map((contour, index) => (
-          <path key={index} d={toPath(contour)} />
-        ))}
+        {/* Meridianos e paralelos: grade rala, só dentro do quadro */}
+        <g fill="none" stroke="currentColor" strokeWidth="0.2">
+          {MERIDIANS.map((x) => (
+            <line key={`m-${x}`} x1={x} y1={MAP_Y} x2={x} y2={MAP_Y + MAP_H} />
+          ))}
+          {PARALLELS.map((y) => (
+            <line key={`p-${y}`} x1={MAP_X} y1={y} x2={MAP_X + MAP_W} y2={y} />
+          ))}
+          <line x1={MAP_X} y1={EQUATOR_Y} x2={MAP_X + MAP_W} y2={EQUATOR_Y} strokeWidth="0.25" />
+        </g>
+
+        {/* Linhas de costa: contorno contínuo e suave, sem preenchimento */}
+        <g
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.55"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        >
+          {CONTINENTS.map((contour, index) => (
+            <path key={index} d={toPath(contour)} />
+          ))}
+        </g>
       </g>
     </svg>
   )
