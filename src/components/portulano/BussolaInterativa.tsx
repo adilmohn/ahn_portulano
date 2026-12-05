@@ -29,7 +29,7 @@ const DEFAULT_BACKDROP: 'globo' | 'linhas' = 'globo'
     referência visual do usuário: o globo se estende além do instrumento.
     Calibragem em um só lugar; a opacidade fica no GlobeBackdrop. Em telas
     menores que o globo, ele encolhe para caber (a bússola não muda). */
-const GLOBE_SIZE_PX = 384
+const GLOBE_SIZE_PX = 440
 const GLOBE_SIZE: CSSProperties = {
   width: `min(${GLOBE_SIZE_PX}px, 100vmin - 48px)`,
   height: `min(${GLOBE_SIZE_PX}px, 100vmin - 48px)`,
@@ -74,6 +74,7 @@ export default function BussolaInterativa() {
           /* O globo gira sozinho, por projeção (não por transform CSS, que
              giraria também a luz e o terminador). Pausa junto com a bússola. */
           <GlobeBackdrop
+            className="shrink-0"
             style={GLOBE_SIZE}
             girando={!paused}
             grausPorSegundo={BACKDROP_DEGREES_PER_SECOND}
