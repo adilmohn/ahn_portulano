@@ -77,27 +77,7 @@ export const TEXTS = {
   advisor: {
     title: 'Sr. Investidor',
     subtitle:
-      'Respostas extraídas de uma base documental fictícia, sempre com documento, versão e item.',
-    inputLabel: 'Sua pergunta',
-    inputPlaceholder: 'Ex.: Como a retenção na fonte dos Estados Unidos afeta o custo?',
-    send: 'Perguntar',
-    emptyTitle: 'Comece por uma pergunta sugerida',
-    emptyBody: 'As respostas citam o documento, a versão e o item exato.',
-    suggestions: 'Perguntas sugeridas',
-    citationTitle: 'Citação',
-    citationItem: 'Item',
-    citationVersion: 'Versão',
-    abstentionTitle: 'Não há evidência suficiente',
-    abstentionBody:
-      'A base documental desta demonstração não sustenta uma resposta para essa pergunta. Para tratar o caso, encaminhe a dúvida ao time de curadoria pelo acesso restrito.',
-    superseded: 'Existe versão mais nova deste documento, que substitui a anterior:',
-    injectionNotice:
-      'A pergunta foi tratada apenas como dado. Nenhuma instrução contida nela altera as regras da base.',
-    clear: 'Limpar conversa',
-    modelLayerOn: 'camada de modelo ativa',
-    fallbackNotice:
-      'A camada de modelo não respondeu. A resposta abaixo vem do motor determinístico.',
-    loading: 'Consultando a base documental…',
+      'Pergunte sobre o extrato: o Sr. Investidor responde com citação da linha que sustenta a resposta, ou declara a recusa quando não há evidência.',
     offline: 'Não foi possível registrar esta pergunta na telemetria, a resposta continua válida.',
   },
 

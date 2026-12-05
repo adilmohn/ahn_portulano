@@ -8,7 +8,6 @@ import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
 import { TEXTS } from '@/lib/portulano/constants'
 import {
   QUESTION_LIBRARY,
@@ -17,6 +16,7 @@ import {
 } from '@/lib/portulano/extratoAssistant'
 import { statementOf } from '@/lib/portulano/extratoBuilder'
 import type { ProfileId } from '@/lib/portulano/extratoTypes'
+import { StatementAnswerCard } from './ExtratoAnswerCard'
 
 const askSchema = z.object({
   question: z.string().trim().min(1),
@@ -31,7 +31,14 @@ interface AssistantProps {
   monthIndex: number
 }
 
-export default function ExtratoAssistente({ profile, monthIndex }: AssistantProps) {
+/** Hook compartilhado com a página do Sr. Investidor: pergunta, resposta e foco.
+   `onAnswered` recebe cada resposta calculada (a página do Sr. Investidor usa
+   para a telemetria, sem recalcular). */
+export const useStatementAsk = (
+  profile: ProfileId,
+  monthIndex: number,
+  onAnswered?: (answer: StatementAnswer) => void,
+) => {
   const [answer, setAnswer] = useState<StatementAnswer | null>(null)
   const answerRef = useRef<HTMLDivElement>(null)
   const form = useForm<AskForm>({
@@ -42,8 +49,9 @@ export default function ExtratoAssistente({ profile, monthIndex }: AssistantProp
   const ask = (question: string) => {
     const clean = question.trim()
     if (!clean) return
-    const result = answerStatementQuestion(clean, profile, monthIndex)
-    setAnswer(result)
+    const next = answerStatementQuestion(clean, profile, monthIndex)
+    setAnswer(next)
+    onAnswered?.(next)
     requestAnimationFrame(() => {
       answerRef.current?.focus()
     })
@@ -55,6 +63,49 @@ export default function ExtratoAssistente({ profile, monthIndex }: AssistantProp
     form.reset({ question: '' })
   }, [profile, monthIndex])
 
+  return { answer, answerRef, form, ask }
+}
+
+/** Campo de pergunta, compartilhado com a página do Sr. Investidor. */
+export const StatementAskForm = ({
+  form,
+  onAsk,
+}: {
+  form: ReturnType<typeof useStatementAsk>['form']
+  onAsk: (question: string) => void
+}) => (
+  <Form {...form}>
+    <form
+      className="mt-4 max-w-3xl"
+      onSubmit={form.handleSubmit((values) => onAsk(values.question))}
+      noValidate
+    >
+      <FormField
+        control={form.control}
+        name="question"
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel htmlFor="extrato-pergunta">{TEXTS.extrato.assistantInput}</FormLabel>
+            <FormControl>
+              <Input
+                id="extrato-pergunta"
+                placeholder={TEXTS.extrato.assistantPlaceholder}
+                autoComplete="off"
+                {...field}
+              />
+            </FormControl>
+          </FormItem>
+        )}
+      />
+      <Button type="submit" className="mt-3">
+        {TEXTS.extrato.assistantSend}
+      </Button>
+    </form>
+  </Form>
+)
+
+export default function ExtratoAssistente({ profile, monthIndex }: AssistantProps) {
+  const { answer, answerRef, form, ask } = useStatementAsk(profile, monthIndex)
   const statement = statementOf(profile, monthIndex)
 
   return (
@@ -66,34 +117,7 @@ export default function ExtratoAssistente({ profile, monthIndex }: AssistantProp
         {TEXTS.extrato.assistantBody}
       </p>
 
-      <Form {...form}>
-        <form
-          className="mt-4 max-w-3xl"
-          onSubmit={form.handleSubmit((values) => ask(values.question))}
-          noValidate
-        >
-          <FormField
-            control={form.control}
-            name="question"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel htmlFor="extrato-pergunta">{TEXTS.extrato.assistantInput}</FormLabel>
-                <FormControl>
-                  <Input
-                    id="extrato-pergunta"
-                    placeholder={TEXTS.extrato.assistantPlaceholder}
-                    autoComplete="off"
-                    {...field}
-                  />
-                </FormControl>
-              </FormItem>
-            )}
-          />
-          <Button type="submit" className="mt-3">
-            {TEXTS.extrato.assistantSend}
-          </Button>
-        </form>
-      </Form>
+      <StatementAskForm form={form} onAsk={ask} />
 
       <h3 className="mt-6 text-sm font-semibold text-ink">{TEXTS.extrato.assistantSuggestions}</h3>
       <ul className="mt-2 flex flex-wrap gap-2">
@@ -111,32 +135,12 @@ export default function ExtratoAssistente({ profile, monthIndex }: AssistantProp
           <p className="mt-6 text-sm text-ink-soft">{TEXTS.extrato.assistantEmpty}</p>
         )}
         {answer !== null && (
-          <div className="mt-6 border border-line bg-paper-deep p-4">
-            <p className="text-sm font-semibold text-ink">{answer.question}</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink">{answer.text}</p>
-            {answer.notice !== null && (
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{answer.notice}</p>
-            )}
-            {answer.citation !== null && (
-              <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-ink-soft">
-                <Badge variant="outline">{TEXTS.extrato.assistantSource}</Badge>
-                <span>
-                  {answer.citation.title} ({TEXTS.extrato.assistantVersion}{' '}
-                  {answer.citation.version})
-                </span>
-                {answer.citation.item !== null && (
-                  <span>
-                    · {TEXTS.extrato.assistantItem} {answer.citation.item}
-                  </span>
-                )}
-              </p>
-            )}
-            {answer.abstained && (
-              <p className="mt-3 text-xs text-ink-soft">
-                {statement.owner} · {statement.month}
-              </p>
-            )}
-          </div>
+          <StatementAnswerCard
+            answer={answer}
+            profile={profile}
+            monthIndex={monthIndex}
+            showPeriod
+          />
         )}
       </div>
     </section>
