@@ -192,9 +192,19 @@ export const TEXTS = {
     intro:
       'O extrato do seu investimento em português claro: de onde veio cada centavo, para onde foi e por que o patrimônio mudou.',
     demoNotice:
-      'Demonstração com dados fictícios: três perfis de investidor (P1, P2 e P3) ao longo dos 12 meses de 2026. Não é preciso baixar, instalar nem criar conta.',
+      'Demonstração com dados fictícios: três perfis de investidor (P1, P2 e P3) ao longo dos 12 meses de dez/2025 a nov/2026. Não é preciso baixar, instalar nem criar conta.',
     persona:
       'P1 aporta todo mês (e reforça o aporte no mês de queda do ativo), P2 mantém a posição parada e P3 resgata justamente num mês negativo. Os mesmos meses de mercado, três leituras diferentes do extrato.',
+    profiles: {
+      p1: 'P1 — aporta todo mês (e reforça na queda)',
+      p2: 'P2 — mantém a posição',
+      p3: 'P3 — resgatou na queda',
+    },
+    activeStatement: 'Extrato em foco',
+    focusBody:
+      'As perguntas abaixo respondem sobre o extrato do perfil e do mês selecionados na página do extrato.',
+    changeSelection: 'Escolher outro perfil ou mês no extrato',
+    refusalExamples: 'Exemplos de recusa declarada',
     lineTitle: 'Lançamentos do período',
     lineCaption:
       'Cada linha é um lançamento. A primeira marca a abertura e a última, o fechamento.',
