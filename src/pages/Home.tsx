@@ -1,5 +1,6 @@
 /* PORTULANO — home page: faixa de perguntas, logotipo + descritor, claim, texto comercial,
-   botão da demo, módulos e Sobre institucional. Textos oficiais do D3, usados verbatim. */
+   botões da demo, os módulos vigentes (Extrato e Sr. Investidor) e Sobre institucional.
+   Textos oficiais do D3, usados verbatim. */
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { TEXTS, ROUTES } from '@/lib/portulano/constants'
@@ -8,8 +9,7 @@ import BussolaInterativa from '@/components/portulano/BussolaInterativa'
 import FaixaPerguntas from '@/components/portulano/FaixaPerguntas'
 
 const BLOCKS = [
-  { title: TEXTS.home.blockMapTitle, body: TEXTS.home.blockMapBody, to: ROUTES.map },
-  { title: TEXTS.home.blockLabelTitle, body: TEXTS.home.blockLabelBody, to: ROUTES.labelIndex },
+  { title: TEXTS.home.extratoTitle, body: TEXTS.home.extratoBody, to: ROUTES.extrato },
   { title: TEXTS.home.blockAdvisorTitle, body: TEXTS.home.blockAdvisorBody, to: ROUTES.advisor },
 ]
 
@@ -67,8 +67,8 @@ export default function Home() {
           <BussolaInterativa />
         </div>
 
-        {/* Acesso aos três módulos, na ordem Carta, Rótulo, Sr. Investidor */}
-        <div className="mt-10 grid gap-3 md:grid-cols-3">
+        {/* Acesso aos módulos, na ordem Extrato, Sr. Investidor */}
+        <div className="mt-10 grid gap-3 md:grid-cols-2">
           {BLOCKS.map((block) => (
             <Link
               key={block.title}
@@ -87,22 +87,6 @@ export default function Home() {
             </Link>
           ))}
         </div>
-
-        {/* Extrato entra depois dos três módulos, sem alterar a ordem deles */}
-        <Link
-          to={ROUTES.extrato}
-          className="group mt-3 flex flex-col gap-2 border border-line bg-paper-deep p-5 transition-colors hover:border-brass md:flex-row md:items-center md:justify-between"
-        >
-          <div>
-            <h2 className="font-serif text-xl uppercase tracking-[0.14em] text-ink">
-              {TEXTS.home.extratoTitle}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{TEXTS.home.extratoBody}</p>
-          </div>
-          <span className="shrink-0 text-xs uppercase tracking-[0.14em] text-brass">
-            {TEXTS.home.open} →
-          </span>
-        </Link>
 
         {/* Sobre institucional oficial (D3), verbatim e integral */}
         <section aria-labelledby="home-sobre" className="mt-12 max-w-3xl">

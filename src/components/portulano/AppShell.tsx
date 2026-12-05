@@ -17,10 +17,8 @@ import { useTheme } from '@/lib/portulano/useTheme'
 import { cn } from '@/lib/utils'
 
 const NAV_ITEMS = [
-  { to: ROUTES.map, label: TEXTS.nav.map },
-  { to: ROUTES.labelIndex, label: TEXTS.nav.label },
-  { to: ROUTES.advisor, label: TEXTS.nav.advisor },
   { to: ROUTES.extrato, label: TEXTS.nav.extrato },
+  { to: ROUTES.advisor, label: TEXTS.nav.advisor },
   { to: ROUTES.documentation, label: TEXTS.nav.documentation },
 ]
 
