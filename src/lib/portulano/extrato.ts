@@ -1,5 +1,5 @@
 /* PORTULANO — extrato fictício da investidora Lina (Desafio 3). Todos os valores são fictícios.
-   Reconciliação, efeitos e resumo são derivados dos lançamentos, nunca digitados à mão. */
+   Conciliação, efeitos e resumo são derivados dos lançamentos, nunca digitados à mão. */
 import { TEXTS } from './constants'
 
 export type LineCategory =

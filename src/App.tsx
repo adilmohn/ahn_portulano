@@ -1,6 +1,6 @@
 /* PORTULANO — router: lazy routes with Suspense and an ErrorBoundary. */
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -38,6 +38,8 @@ const App = () => (
               <Route path={ROUTES.documentation} element={<DocumentationPage />} />
               <Route path={ROUTES.access} element={<RestrictedAccess />} />
             </Route>
+            {/* Endereço antigo do módulo Sr. Investidor, redirecionado ao caminho atual */}
+            <Route path="/advisor" element={<Navigate to={ROUTES.advisor} replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

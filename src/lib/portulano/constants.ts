@@ -216,7 +216,7 @@ export const TEXTS = {
       imposto: 'Imposto',
       fechamento: 'Fechamento',
     },
-    reconTitle: 'Reconciliação',
+    reconTitle: 'Conciliação',
     reconBody:
       'A abertura, somada a cada categoria, tem de dar o fechamento. Se a soma não bater, a diferença aparece na última linha.',
     reconRows: {
@@ -274,7 +274,7 @@ export const TEXTS = {
         'Você colocou {aportes} e retirou {resgates}; o restante, {restante}, veio do mercado ({mercado}) e dos rendimentos ({rendimentos}), já descontados custos e impostos de {deducoes}.',
       fecha:
         'A conta fecha sem diferença: a soma das linhas bate com o fechamento informado pela custódia.',
-      naoFecha: 'A conta não fecha: a diferença de {diferenca} aparece no quadro de reconciliação.',
+      naoFecha: 'A conta não fecha: a diferença de {diferenca} aparece no quadro de conciliação.',
     },
     assistantTitle: 'Perguntas sobre este extrato',
     assistantBody:
@@ -327,7 +327,7 @@ export const TEXTS = {
       'Perguntas respondidas com citação de documento, versão e item, ou com abstenção declarada.',
     extratoTitle: 'EXTRATO',
     extratoBody:
-      'O extrato do investimento em português claro: reconciliação completa, efeitos do período e um resumo em que cada frase aponta as linhas que a sustentam.',
+      'O extrato do investimento em português claro: conciliação completa, efeitos do período e um resumo em que cada frase aponta as linhas que a sustentam.',
     heroPrimary: 'Ver extrato de demonstração',
     heroSecondary: 'Perguntar ao extrato',
     heroExampleQuestion: 'Quanto foi a retenção na fonte?',
@@ -359,7 +359,7 @@ export const TEXTS = {
         a: '4% ao ano, aplicada sobre cinco anos (Nota técnica v1.0, item 2).',
       },
       {
-        q: 'O que é a reconciliação do extrato?',
+        q: 'O que é a conciliação do extrato?',
         a: 'A abertura somada a cada categoria tem de dar o fechamento (Guia de leitura v1.0, item 2).',
       },
       {
@@ -386,7 +386,7 @@ export const TEXTS = {
       modules: [
         {
           name: 'EXTRATO',
-          body: 'O coração do produto. O extrato do investimento em português claro: reconciliação que fecha, decomposição dos efeitos do período e um resumo em que cada frase aponta as linhas do extrato que a sustentam — mais um assistente que responde com fonte e declara a recusa.',
+          body: 'O coração do produto. O extrato do investimento em português claro: conciliação que fecha, decomposição dos efeitos do período e um resumo em que cada frase aponta as linhas do extrato que a sustentam — mais um assistente que responde com fonte e declara a recusa.',
         },
         {
           name: 'SR. INVESTIDOR',
@@ -399,7 +399,7 @@ export const TEXTS = {
           body: 'O documento que separa o mês em efeito do ativo, efeito do câmbio, aportes, resgates e taxas — cada número abrindo a linha que o originou.',
         },
         {
-          term: 'Reconciliação',
+          term: 'Conciliação',
           body: 'A conferência de que a abertura, somada a cada categoria do período, dá exatamente o fechamento informado. Se não der, a diferença é declarada.',
         },
         {

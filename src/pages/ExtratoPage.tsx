@@ -1,4 +1,4 @@
-/* PORTULANO — módulo Extrato: reconciliação, efeitos do período, resumo da Lina com rastreabilidade
+/* PORTULANO — módulo Extrato: conciliação, efeitos do período, resumo da Lina com rastreabilidade
    e assistente. Dados fictícios; a demonstração é pública (sem conta). */
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -57,7 +57,7 @@ export default function ExtratoPage() {
         </p>
       </header>
 
-      {/* Reconciliação: abertura, cada categoria e o fechamento calculado contra o informado */}
+      {/* Conciliação: abertura, cada categoria e o fechamento calculado contra o informado */}
       <section aria-labelledby="extrato-recon-titulo" className="mt-10">
         <h2 id="extrato-recon-titulo" className="font-serif text-2xl text-ink">
           {TEXTS.extrato.reconTitle}

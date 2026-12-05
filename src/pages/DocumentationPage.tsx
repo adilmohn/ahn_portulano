@@ -4,11 +4,11 @@ import { TEXTS } from '@/lib/portulano/constants'
 const TECHNICAL_SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: string }> = [
   {
     key: 'what',
-    body: 'O PORTULANO apresenta o extrato do investimento em português claro. A reconciliação confere que a abertura, somada a cada categoria do período (aportes, resgates, rendimentos, mercado, custos e impostos), dá exatamente o fechamento informado pela custódia — se não der, a diferença é declarada. A decomposição de efeitos separa o que mudou o patrimônio: mercado, aportes, resgates, rendimentos, custos e impostos, cada um com o valor e o que significa em linguagem simples. O resumo para a Lina narra o período em três frases, e cada frase aponta as linhas do extrato que a sustentam. O assistente do extrato responde perguntas citando a linha ou o documento (com versão e item), e a recusa é declarada, nunca inventada. O Sr. Investidor responde na mesma régua, a partir de uma base documental — quando a base não alcança, o sistema declara a lacuna e encaminha ao time de curadoria.',
+    body: 'O PORTULANO apresenta o extrato do investimento em português claro. A conciliação confere que a abertura, somada a cada categoria do período (aportes, resgates, rendimentos, mercado, custos e impostos), dá exatamente o fechamento informado pela custódia — se não der, a diferença é declarada. A decomposição de efeitos separa o que mudou o patrimônio: mercado, aportes, resgates, rendimentos, custos e impostos, cada um com o valor e o que significa em linguagem simples. O resumo para a Lina narra o período em três frases, e cada frase aponta as linhas do extrato que a sustentam. O assistente do extrato responde perguntas citando a linha ou o documento (com versão e item), e a recusa é declarada, nunca inventada. O Sr. Investidor responde na mesma régua, a partir de uma base documental — quando a base não alcança, o sistema declara a lacuna e encaminha ao time de curadoria.',
   },
   {
     key: 'howToTest',
-    body: 'A demonstração abre pelo botão "Abrir a demonstração — sem cadastro", na página inicial — sem download, sem instalação e sem criação de conta —, ou diretamente pelo endereço /extrato. Confira a reconciliação (a soma das linhas tem de dar o fechamento informado), toque em cada frase do resumo da Lina para ver as linhas que a sustentam e pergunte ao assistente "Quanto foi a retenção na fonte?" — a resposta cita a linha. Depois pergunte algo fora da base (por exemplo, sobre feriados de Tóquio em 2027) — a recusa é declarada, nunca inventada. No /sr-investidor, faça a pergunta de controle de abstenção e confira a citação de documento, versão e item.',
+    body: 'A demonstração abre pelo botão "Abrir a demonstração — sem cadastro", na página inicial — sem download, sem instalação e sem criação de conta —, ou diretamente pelo endereço /extrato. Confira a conciliação (a soma das linhas tem de dar o fechamento informado), toque em cada frase do resumo da Lina para ver as linhas que a sustentam e pergunte ao assistente "Quanto foi a retenção na fonte?" — a resposta cita a linha. Depois pergunte algo fora da base (por exemplo, sobre feriados de Tóquio em 2027) — a recusa é declarada, nunca inventada. No /sr-investidor, faça a pergunta de controle de abstenção e confira a citação de documento, versão e item.',
   },
   {
     key: 'tech',
@@ -16,7 +16,7 @@ const TECHNICAL_SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: s
   },
   {
     key: 'tests',
-    body: 'Conferência manual da reconciliação (a soma das categorias fecha com o fechamento informado). Verificação de abstenção declarada para perguntas sem evidência, tanto no assistente do extrato quanto no Sr. Investidor. Validação de escrita bloqueada no cliente e no servidor para registro sem fonte datada.',
+    body: 'Conferência manual da conciliação (a soma das categorias fecha com o fechamento informado). Verificação de abstenção declarada para perguntas sem evidência, tanto no assistente do extrato quanto no Sr. Investidor. Validação de escrita bloqueada no cliente e no servidor para registro sem fonte datada.',
   },
   {
     key: 'limits',
