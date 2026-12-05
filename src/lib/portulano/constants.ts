@@ -22,8 +22,8 @@ export const advisorPath = (vehicleId?: string): string =>
 
 export const TEXTS = {
   productName: 'PORTULANO',
-  productTagline: 'Custo de posse de investimento global',
-  positioning: 'O Portulano não diz onde investir. Diz quanto custa possuir.',
+  productTagline: 'Onde está o porto, quanto custa chegar e onde ainda não há carta.',
+  positioning: 'Onde está o porto, quanto custa chegar e onde ainda não há carta.',
 
   /* Texto institucional oficial (D3). Usado integralmente na Home e na Documentação. */
   about: {
@@ -578,7 +578,7 @@ export const TEXTS = {
       },
       {
         q: 'O Portulano diz onde investir?',
-        a: 'Não. O Portulano não diz onde investir. Diz quanto custa possuir.',
+        a: 'Não. O Portulano mede quanto custa possuir — o porto, o custo da travessia e o trecho que ainda não tem carta.',
       },
     ],
   },
@@ -593,7 +593,7 @@ export const TEXTS = {
         vocabulary: 'Vocabulário',
         brand: 'A marca',
       },
-      claim: 'O Portulano não diz onde investir. Diz quanto custa possuir.',
+      claim: 'Onde está o porto, quanto custa chegar e onde ainda não há carta.',
       descriptor: 'Custo de posse de investimento global',
       hierarchy:
         'País e praça dizem onde; instituição diz com quem; o ativo diz o que — e é nele que o custo de posse é medido.',
@@ -647,7 +647,7 @@ export const TEXTS = {
       ],
       brand: [
         'O azul-tinta (#0E2238) assenta sobre pergaminho (#EFE8DA), com o ocre (#A8763E) como único acento.',
-        'A tipografia é serifada nos títulos. O logotipo aparece sempre acompanhado do descritor no primeiro contato.',
+        'A tipografia é serifada nos títulos. O logotipo aparece sempre acompanhado da frase-assinatura no primeiro contato: "Onde está o porto, quanto custa chegar e onde ainda não há carta."',
         'O rodapé carrega as duas assinaturas obrigatórias: o aviso informativo e o aviso fiscal.',
         'A marca nunca usa superlativos nem rankings.',
       ],

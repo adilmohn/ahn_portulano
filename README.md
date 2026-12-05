@@ -1,10 +1,10 @@
-# PORTULANO — Custo de posse de investimento global
+# PORTULANO — Onde está o porto, quanto custa chegar e onde ainda não há carta.
 
 ## O que é
 
-O PORTULANO é uma camada de dados sobre o custo total de possuir um investimento internacional. Ele não diz onde investir: diz quanto custa possuir. A mesma base hierárquica, com país, cidade, instituição e veículo, alimenta três módulos: a CARTA, o RÓTULO e o Sr. Investidor.
+O PORTULANO é uma camada de dados sobre o custo total de possuir um investimento internacional. A mesma base hierárquica, com país, cidade, instituição e veículo, alimenta três módulos: a CARTA, o RÓTULO e o Sr. Investidor.
 
-Claim oficial: "O Portulano não diz onde investir. Diz quanto custa possuir."
+Frase-assinatura: "Onde está o porto, quanto custa chegar e onde ainda não há carta."
 
 ## Método
 

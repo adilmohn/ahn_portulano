@@ -60,8 +60,8 @@ export default function DocumentationPage() {
       <header>
         <h1 className="font-serif text-3xl text-ink md:text-4xl">{TEXTS.docs.title}</h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-soft">{TEXTS.docs.intro}</p>
-        <p className="mt-3 text-xs uppercase tracking-[0.18em] text-brass-soft">
-          {branding.descriptor}
+        <p className="mt-3 max-w-2xl border-l-2 border-brass pl-4 font-serif text-base leading-relaxed text-ink">
+          {branding.claim}
         </p>
       </header>
 
@@ -81,11 +81,8 @@ export default function DocumentationPage() {
             <p className="mt-4 border-l-2 border-brass pl-4 font-serif text-base leading-relaxed text-ink">
               {TEXTS.about.signature}
             </p>
-            <p className="mt-4 border-l-2 border-brass pl-4 font-serif text-base leading-relaxed text-ink">
-              {branding.claim}
-            </p>
-            <p className="mt-3 text-xs uppercase tracking-[0.18em] text-brass-soft">
-              {branding.descriptor}
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              Descritor: {branding.descriptor}
             </p>
           </div>
         </section>
