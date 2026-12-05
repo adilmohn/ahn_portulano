@@ -23,6 +23,15 @@
     --rust: 8 51% 37%;
     --slate: 0 0% 34%;
     --line: 40 20% 74%;
+    /* Globo de fundo da home (GlobeBackdrop) — cores no tema claro */
+    --globe-ocean-light: #7ab5e3;
+    --globe-ocean: #4a90d0;
+    --globe-ocean-deep: #2468a8;
+    --globe-land-1: #86b46a;
+    --globe-land-2: #d5bf8e;
+    --globe-land-3: #6a9a55;
+    --globe-land-4: #c7a96f;
+    --globe-shade-ink: 210 60% 12%;
     /* aliases used by the shadcn primitives */
     --background: var(--paper);
     --foreground: var(--ink);
@@ -74,6 +83,17 @@
     --rust: 10 50% 58%;
     --slate: 0 0% 60%;
     --line: 40 10% 20%;
+
+    /* Globo de fundo da home (GlobeBackdrop) — tons mais claros no escuro:
+       oceano legível e continentes distintos contra o papel azul profundo */
+    --globe-ocean-light: #9ecdf0;
+    --globe-ocean: #5fa2dd;
+    --globe-ocean-deep: #3a6fb0;
+    --globe-land-1: #a4c48a;
+    --globe-land-2: #dcc9a0;
+    --globe-land-3: #86ad70;
+    --globe-land-4: #cfb484;
+    --globe-shade-ink: 210 60% 6%;
 
     --background: var(--paper);
     --foreground: var(--ink);
@@ -179,6 +199,39 @@
       hsl(var(--slate)) 0 1.5px,
       transparent 1.5px 4px
     );
+  }
+
+  /* Cores do globo de fundo da home (GlobeBackdrop): gradiente radial e
+     sombra do terminador consomem os tokens --globe-* de :root/.dark. */
+  .fill-globe-ocean-light {
+    stop-color: var(--globe-ocean-light);
+  }
+  .fill-globe-ocean {
+    stop-color: var(--globe-ocean);
+  }
+  .fill-globe-ocean-deep {
+    stop-color: var(--globe-ocean-deep);
+  }
+  .fill-globe-land-1 {
+    fill: var(--globe-land-1);
+  }
+  .fill-globe-land-2 {
+    fill: var(--globe-land-2);
+  }
+  .fill-globe-land-3 {
+    fill: var(--globe-land-3);
+  }
+  .fill-globe-land-4 {
+    fill: var(--globe-land-4);
+  }
+  .fill-globe-shade-0 {
+    stop-color: hsl(var(--globe-shade-ink) / 0);
+  }
+  .fill-globe-shade-35 {
+    stop-color: hsl(var(--globe-shade-ink) / 0.35);
+  }
+  .fill-globe-shade-55 {
+    stop-color: hsl(var(--globe-shade-ink) / 0.55);
   }
 
   .portulano-motion {

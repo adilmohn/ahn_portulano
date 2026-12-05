@@ -3,10 +3,11 @@
    Atrás da bússola, um fundo gira bem devagar — e congela sob prefers-reduced-motion.
 
    FUNDO ALTERNÁVEL (para reversão fácil): o padrão é o GLOBO COLORIDO
-   (GlobeBackdrop, 264px, semitransparente). A versão anterior, o mapa-múndi
-   em traço fino (WorldBackdrop, 184px), continua disponível pela URL:
-   /?fundo=linhas. Para REVERTER o padrão ao mapa de linhas, troque
-   DEFAULT_BACKDROP para 'linhas' — uma linha, abaixo. */
+   (GlobeBackdrop, 352px, semitransparente — v0.0.36, antes 264px). A versão
+   anterior, o mapa-múndi em traço fino (WorldBackdrop, 184px), continua
+   disponível pela URL: /?fundo=linhas. Para REVERTER o padrão ao mapa de
+   linhas, troque DEFAULT_BACKDROP para 'linhas' — uma linha, abaixo. */
+import type { CSSProperties } from 'react'
 import { useRef, useState } from 'react'
 import PortulanoMark from '@/components/portulano/PortulanoMark'
 import { TEXTS } from '@/lib/portulano/constants'
@@ -22,10 +23,15 @@ const BACKDROP_DEGREES_PER_SECOND = 1.2
     REVERSÃO: mudar este valor para 'linhas' restaura a versão anterior. */
 const DEFAULT_BACKDROP: 'globo' | 'linhas' = 'globo'
 
-/** Tamanho do globo de fundo (px). Maior que a bússola (168 + pausa), a
-    "distância maior" pedida: estende um pouco além do instrumento. */
-const GLOBE_SIZE_PX = 264
-const GLOBE_CLASS = `h-[${GLOBE_SIZE_PX}px] w-[${GLOBE_SIZE_PX}px]`
+/** Tamanho do globo de fundo (px). Bem maior que a bússola de 168px, como na
+    referência visual do usuário: o globo se estende além do instrumento.
+    Calibragem em um só lugar; a opacidade fica no GlobeBackdrop. Em telas
+    menores que o globo, ele encolhe para caber (a bússola não muda). */
+const GLOBE_SIZE_PX = 352
+const GLOBE_SIZE: CSSProperties = {
+  width: `min(${GLOBE_SIZE_PX}px, 100vmin - 48px)`,
+  height: `min(${GLOBE_SIZE_PX}px, 100vmin - 48px)`,
+}
 
 const readBackdropPreference = (): 'globo' | 'linhas' => {
   if (typeof window === 'undefined') return DEFAULT_BACKDROP
@@ -63,7 +69,7 @@ export default function BussolaInterativa() {
         {backdropPreference === 'linhas' ? (
           <WorldBackdrop className="h-[184px] w-[184px]" />
         ) : (
-          <GlobeBackdrop className={GLOBE_CLASS} />
+          <GlobeBackdrop style={GLOBE_SIZE} />
         )}
       </span>
 

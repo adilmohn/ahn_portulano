@@ -2,15 +2,30 @@
    (alternativa ao mapa em traço fino do WorldBackdrop). O globo é uma esfera
    ortográfica com oceano azul e continentes verdes/creme, evocando uma foto
    de satélite: o centro é mais claro (a luz vem da frente) e a borda escurece
-   num leve terminador. Fica SEMITRANSPARENTE (opacidade 0,17) e MAIOR que a
-   bússola — a moldura da marca continua intocada, por cima — e gira devagar
-   no mesmo laço da bússola. Sob prefers-reduced-motion, o giro para.
-   Componente puramente decorativo: aria-hidden e sem interação. */
+   num leve terminador. Fica SEMITRANSPARENTE (GLOBE_OPACITY, abaixo) e MAIOR
+   que a bússola (o tamanho, GLOBE_SIZE_PX, vem de BussolaInterativa) — a
+   moldura da marca continua intocada, por cima — e gira devagar no mesmo laço
+   da bússola. Sob prefers-reduced-motion, o giro para.
+   Componente puramente decorativo: aria-hidden e sem interação.
+
+   CORES: as paletas do oceano e dos continentes são tokens de tema em
+   src/main.css (--globe-ocean-*, --globe-land-*, --globe-shade-ink) — o tema
+   escuro usa tons mais claros para o globo não se apagar no fundo.
+
+   CALIBRAGEM: o único valor de opacidade do globo é GLOBE_OPACITY, aqui. */
+import type { CSSProperties } from 'react'
 import { CONTINENTS } from '@/components/portulano/WorldBackdrop'
 
 interface GlobeBackdropProps {
   className?: string
+  /** Tamanho do globo (width/height, via BussolaInterativa). */
+  style?: CSSProperties
 }
+
+/** Opacidade do globo de fundo — presente nos dois temas sem competir com a
+    bússola (v0.0.36: subiu de 0,17 para deixar oceano e continentes legíveis
+    no tema escuro). ÚNICO lugar onde a opacidade é calibrada. */
+const GLOBE_OPACITY = 0.3
 
 /* Projeção ortográfica de um ponto (longitude, latitude) para o plano. O
    hemisfério visível é o centrado em (lon0, lat0); pontos no hemisfério
@@ -85,27 +100,30 @@ const GLOBE_VIEWS: [lon0: number, lat0: number][] = [
   [100, 10],
 ]
 
-export default function GlobeBackdrop({ className }: GlobeBackdropProps) {
+export default function GlobeBackdrop({ className, style }: GlobeBackdropProps) {
   return (
     <svg
       viewBox="0 0 100 100"
       className={className}
       aria-hidden="true"
       focusable="false"
-      style={{ opacity: 0.17 }}
+      style={{ ...style, opacity: GLOBE_OPACITY }}
     >
       <defs>
-        {/* Oceano: radial do centro (claro, iluminado) para a borda (terminador) */}
+        {/* Oceano: radial do centro (claro, iluminado) para a borda (terminador).
+            As cores vêm de tokens de tema (main.css): o tema escuro usa tons
+            mais claros para o globo não se confundir com o fundo. */}
         <radialGradient id="globe-ocean" cx="38%" cy="34%" r="75%">
-          <stop offset="0%" stopColor="#4d9bd8" />
-          <stop offset="55%" stopColor="#2f7ec2" />
-          <stop offset="100%" stopColor="#0e4d84" />
+          <stop offset="0%" className="fill-globe-ocean-light" />
+          <stop offset="55%" className="fill-globe-ocean" />
+          <stop offset="100%" className="fill-globe-ocean-deep" />
         </radialGradient>
-        {/* Sombra esférica: escurece só a borda, por cima de tudo */}
+        {/* Sombra esférica: escurece só a borda, por cima de tudo (token de
+            tema --globe-shade-ink, main.css) */}
         <radialGradient id="globe-shade" cx="50%" cy="50%" r="50%">
-          <stop offset="72%" stopColor="rgba(10, 30, 55, 0)" />
-          <stop offset="94%" stopColor="rgba(10, 30, 55, 0.35)" />
-          <stop offset="100%" stopColor="rgba(10, 30, 55, 0.55)" />
+          <stop offset="72%" className="fill-globe-shade-0" />
+          <stop offset="94%" className="fill-globe-shade-35" />
+          <stop offset="100%" className="fill-globe-shade-55" />
         </radialGradient>
         {/* Brilho especular sutil, deslocado para cima/esquerda */}
         <radialGradient id="globe-glint" cx="34%" cy="28%" r="40%">
@@ -143,12 +161,12 @@ export default function GlobeBackdrop({ className }: GlobeBackdropProps) {
   )
 }
 
-/* Paleta dos continentes: verdes e creme/ocre alternados, como na referência
-   fotorrealista (vegetação e deserto). As duas primeiras linhas são os tons
-   dominantes; as demais variam para não ficar chapado. */
+/* Paleta dos continentes: classes que resolvem para os tokens de tema de
+   main.css (--globe-land-1…4) — verdes e creme/ocre no claro, versões mais
+   claras no escuro. */
 const LAND_TONES = [
-  '#7ca85c', // verde vegetação
-  '#c9b282', // creme/deserto
-  '#5f8f4a', // verde escuro
-  '#b89a63', // ocre claro
+  'fill-globe-land-1', // verde vegetação
+  'fill-globe-land-2', // creme/deserto
+  'fill-globe-land-3', // verde escuro
+  'fill-globe-land-4', // ocre claro
 ]
