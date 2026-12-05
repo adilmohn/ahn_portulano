@@ -47,10 +47,10 @@ Todas as instituições, cidades e valores são fictícios e existem apenas para
 
 Ferramentas de geração de código e de texto foram usadas para escrever a aplicação, revisar textos e montar a documentação. Nenhum dado real de pessoa foi enviado a esses serviços.
 
-## Licenças
-
-Código sob licença aberta indicada no arquivo de licença. Componentes de terceiros e suas licenças estão listados na página de documentação.
-
 ## Autoria
 
 Hacklab Glina 2026 · Desafio 07.
+
+## Licença e propriedade
+
+Código proprietário dos autores, todos os direitos reservados. Publicado para avaliação no Hacklab Glina 2026 (D-3). Dependências de terceiros e suas licenças em THIRD-PARTY-NOTICES.md. Regime de licença/cessão conforme itens 13.1 e 13.1-A do Edital.
