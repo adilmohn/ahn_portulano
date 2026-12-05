@@ -1,5 +1,6 @@
 /* PORTULANO — assistente do extrato: pergunta, resposta com fonte, versão e item, ou abstenção declarada. */
 import { useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -9,7 +10,8 @@ import { answerStatementQuestion, recordQuestion } from '@/lib/portulano/extrato
 import type { Answer } from '@/pages/AdvisorPage'
 
 export default function ExtratoAssistente() {
-  const [question, setQuestion] = useState('')
+  const [searchParams] = useSearchParams()
+  const [question, setQuestion] = useState(() => searchParams.get('pergunta') ?? '')
   const [history, setHistory] = useState<Answer[]>([])
 
   const submit = (event: FormEvent<HTMLFormElement>) => {

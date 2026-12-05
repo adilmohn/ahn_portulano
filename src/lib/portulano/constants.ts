@@ -22,8 +22,8 @@ export const advisorPath = (vehicleId?: string): string =>
 
 export const TEXTS = {
   productName: 'PORTULANO',
-  productTagline: 'Onde está o porto, quanto custa chegar e onde ainda não há carta.',
-  positioning: 'Onde está o porto, quanto custa chegar e onde ainda não há carta.',
+  productTagline: 'Seu extrato, explicado em 30 segundos.',
+  positioning: 'Quanto tenho, o que mudou e por quê — em 30 segundos.',
 
   /* Texto institucional oficial (D3). Usado integralmente na Home e na Documentação. */
   about: {
@@ -538,8 +538,13 @@ export const TEXTS = {
   },
 
   home: {
-    commercial:
+    /* Textos náuticos originais do hero, preservados verbatim na seção Sobre da home. */
+    aboutNautical: [
+      'Onde está o porto, quanto custa chegar e onde ainda não há carta.',
       'A carta náutica do seu investimento no exterior. Antes de atravessar, veja onde está o porto, quanto custa e onde o mapa ainda é branco.',
+    ],
+    commercial:
+      'Seu mês separado em efeito do ativo, efeito do câmbio, aportes, resgates e taxas. Cada número abre a linha do extrato que o originou. Quando o dado não basta, o sistema diz que não sabe — e não inventa.',
     blockMapTitle: 'CARTA',
     blockMapBody:
       'Cada praça com as cinco camadas de custo — custódia, administração, spread, retenção e complexidade — e o delta contra a jurisdição de referência.',
@@ -555,6 +560,10 @@ export const TEXTS = {
       'O extrato do investimento em português claro: reconciliação completa, efeitos do período e um resumo em que cada frase aponta as linhas que a sustentam.',
     demoButton: 'Abrir a demonstração — sem cadastro',
     demoHint: 'Sem download, sem instalação e sem criação de conta. Os dados são fictícios.',
+    heroPrimary: 'Ver extrato de demonstração',
+    heroSecondary: 'Perguntar ao extrato',
+    heroExampleQuestion: 'Quanto foi a retenção na fonte?',
+    heroProof: '3 perfis fictícios · 12 meses · totais conferidos linha a linha',
     compassPause: 'Pausar o giro da bússola',
     compassPlay: 'Girar a bússola',
     qaTitle: 'Perguntas frequentes',

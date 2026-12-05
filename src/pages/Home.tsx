@@ -34,26 +34,37 @@ export default function Home() {
               </div>
             </div>
 
-            {/* O claim */}
-            <p className="mt-8 border-l-2 border-brass pl-4 font-serif text-xl leading-relaxed text-ink md:text-3xl">
+            {/* O título principal — o extrato em 30 segundos */}
+            <h1 className="mt-8 border-l-2 border-brass pl-4 font-serif text-xl leading-relaxed text-ink md:text-3xl">
               {TEXTS.positioning}
-            </p>
+            </h1>
 
-            {/* Texto comercial oficial (D3), verbatim */}
+            {/* Texto de apoio do hero */}
             <p className="mt-6 text-base leading-relaxed text-ink md:text-lg">
               {TEXTS.home.commercial}
+            </p>
+
+            {/* Dois botões lado a lado; empilhados e largura total abaixo de 480px */}
+            <div className="mt-6 flex max-w-xl flex-col gap-2 max-[479px]:w-full max-[479px]:max-w-none sm:flex-row sm:items-center">
+              <Button asChild className="h-12 flex-1 sm:flex-none sm:px-6">
+                <Link to={ROUTES.extrato}>{TEXTS.home.heroPrimary}</Link>
+              </Button>
+              <Button asChild variant="outline" className="h-12 flex-1 sm:flex-none sm:px-6">
+                <Link
+                  to={`${ROUTES.extrato}?pergunta=${encodeURIComponent(TEXTS.home.heroExampleQuestion)}#extrato-assistente`}
+                >
+                  {TEXTS.home.heroSecondary}
+                </Link>
+              </Button>
+            </div>
+
+            {/* Faixa de prova — discreta, sem botão e sem caixa de destaque */}
+            <p className="mt-4 text-xs uppercase tracking-[0.1em] text-ink-soft">
+              {TEXTS.home.heroProof}
             </p>
           </header>
 
           <BussolaInterativa />
-        </div>
-
-        {/* Entrada pública da demonstração: sem download, sem instalação e sem conta (D3 9.2-A d) */}
-        <div className="mt-8 flex flex-col gap-2">
-          <Button asChild size="lg" className="w-fit">
-            <Link to={ROUTES.extrato}>{TEXTS.home.demoButton}</Link>
-          </Button>
-          <p className="text-xs leading-relaxed text-ink-soft">{TEXTS.home.demoHint}</p>
         </div>
 
         {/* Acesso aos três módulos, na ordem Carta, Rótulo, Sr. Investidor */}
@@ -99,6 +110,9 @@ export default function Home() {
             {TEXTS.about.title}
           </h2>
           <div className="mt-4 space-y-4 text-base leading-relaxed text-ink-soft">
+            {TEXTS.home.aboutNautical.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+            ))}
             {TEXTS.about.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 32)}>{paragraph}</p>
             ))}
