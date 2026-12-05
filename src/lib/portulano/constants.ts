@@ -192,9 +192,9 @@ export const TEXTS = {
     intro:
       'O extrato do seu investimento em português claro: de onde veio cada centavo, para onde foi e por que o patrimônio mudou.',
     demoNotice:
-      'Demonstração com dados fictícios da investidora Lina, primeiro trimestre de 2026. Não é preciso baixar, instalar nem criar conta.',
+      'Demonstração com dados fictícios: três perfis de investidor (P1, P2 e P3) ao longo dos 12 meses de 2026. Não é preciso baixar, instalar nem criar conta.',
     persona:
-      'Lina não entende o extrato que recebe do banco. Esta página mostra o mesmo período de um jeito que ela consegue ler.',
+      'P1 aporta todo mês (e reforça o aporte no mês de queda do ativo), P2 mantém a posição parada e P3 resgata justamente num mês negativo. Os mesmos meses de mercado, três leituras diferentes do extrato.',
     lineTitle: 'Lançamentos do período',
     lineCaption:
       'Cada linha é um lançamento. A primeira marca a abertura e a última, o fechamento.',
@@ -214,6 +214,7 @@ export const TEXTS = {
       mercado: 'Mercado',
       custo: 'Custo',
       imposto: 'Imposto',
+      cambio: 'Efeito do câmbio',
       fechamento: 'Fechamento',
     },
     reconTitle: 'Conciliação',
@@ -233,15 +234,21 @@ export const TEXTS = {
     },
     reconOk: 'Fecha sem diferença: a soma das linhas é igual ao fechamento informado.',
     reconFail: 'Não fecha: a diferença precisa ser investigada antes de qualquer leitura.',
+    profileSelector: 'Perfil do investidor',
+    monthSelector: 'Mês do extrato',
+    summaryTitle: 'Resumo do mês',
+    patrimonyBRL: 'Patrimônio em reais',
+    patrimonyUSD: 'Patrimônio em dólares',
+    variation: 'Variação do mês',
+    fxRate: 'Câmbio de fechamento (R$/US$)',
+    methodTitle: 'Nota de método',
+    methodNote:
+      'Convenção declarada: o efeito do ativo é medido primeiro, ao câmbio do início do mês; o efeito do câmbio é aplicado sobre a posição após o efeito do ativo. Aportes e resgates entram ao câmbio de fechamento do mês, e o spread da conversão entra em taxas.',
     effectsTitle: 'O que mudou o patrimônio',
     effectsBody: 'Cada efeito do período, com o valor e o que ele significa em linguagem simples.',
     effectsTotal: 'Variação total do período',
     effectsUnexplained: 'Diferença não explicada',
     effects: {
-      mercado: {
-        label: 'Mercado',
-        explain: 'Quanto o preço das cotas subiu ou caiu sem nenhum movimento seu.',
-      },
       aportes: {
         label: 'Aportes',
         explain: 'Dinheiro que você colocou na conta. Aumenta o patrimônio, mas não é ganho.',
@@ -250,17 +257,19 @@ export const TEXTS = {
         label: 'Resgates',
         explain: 'Dinheiro que você tirou da conta. Diminui o patrimônio, mas não é perda.',
       },
-      rendimentos: {
-        label: 'Remuneração e rendimentos',
-        explain: 'Juros e dividendos recebidos no período. São ganho do período.',
+      taxas: {
+        label: 'Taxas e tarifas',
+        explain: 'Custódia, administração e spread de câmbio. Reduzem o patrimônio.',
       },
-      custos: {
-        label: 'Custos',
-        explain: 'Taxas de custódia, administração e câmbio. Reduzem o patrimônio.',
+      ativo: {
+        label: 'Efeito do ativo',
+        explain:
+          'Quanto as cotas do fundo subiram ou caíram no mês, medido ao câmbio do início do mês.',
       },
-      impostos: {
-        label: 'Impostos e retenções',
-        explain: 'Imposto retido na origem sobre dividendos. Reduz o que chega à sua conta.',
+      cambio: {
+        label: 'Efeito do câmbio',
+        explain:
+          'Quanto a variação do câmbio mudou o valor em reais da posição após o efeito do ativo.',
       },
     },
     narrativeTitle: 'Resumo para a Lina',
@@ -269,9 +278,17 @@ export const TEXTS = {
     narrativeRefs: 'Linhas que sustentam esta frase',
     clearHighlight: 'Limpar destaque',
     narrativa: {
-      abertura: 'No trimestre, sua posição saiu de {abertura} para {fechamento}.',
-      fluxo:
-        'Você colocou {aportes} e retirou {resgates}; o restante, {restante}, veio do mercado ({mercado}) e dos rendimentos ({rendimentos}), já descontados custos e impostos de {deducoes}.',
+      alta: 'Em {periodo}, sua posição saiu de {abertura} para {fechamento}: alta de {variacao} no patrimônio.',
+      queda:
+        'Em {periodo}, sua posição caiu de {abertura} para {fechamento}: queda de {variacao} no patrimônio.',
+      fluxoAmbos:
+        'Você colocou {aportes} e retirou {resgates}; o efeito do ativo foi de {ativo}, o do câmbio de {cambio}, e as taxas somaram {taxas}.',
+      fluxoAporte:
+        'Você colocou {aportes} e não fez resgate; o efeito do ativo foi de {ativo}, o do câmbio de {cambio}, e as taxas somaram {taxas}.',
+      fluxoResgate:
+        'Você não fez aporte e retirou {resgates}; o efeito do ativo foi de {ativo}, o do câmbio de {cambio}, e as taxas somaram {taxas}.',
+      parado:
+        'Você não movimentou a conta no mês: a variação veio do efeito do ativo ({ativo}) e do efeito do câmbio ({cambio}).',
       fecha:
         'A conta fecha sem diferença: a soma das linhas bate com o fechamento informado pela custódia.',
       naoFecha: 'A conta não fecha: a diferença de {diferenca} aparece no quadro de conciliação.',
@@ -286,17 +303,42 @@ export const TEXTS = {
     assistantItem: 'Item',
     assistantVersion: 'Versão',
     assistantEmpty: 'Pergunte sobre o extrato, a retenção, a custódia ou o custo de posse.',
+    assistantSuggestions: 'Perguntas de teste do desafio',
+    declined: {
+      projection:
+        'Não é possível projetar o futuro com este extrato: ele registra apenas o que aconteceu até o fechamento do mês. Para projeções, o caminho humano é um profissional habilitado — esta é uma lacuna declarada, não uma resposta.',
+      recommendation:
+        'Não recomendo investimento: o Portulano explica o extrato e mede o custo de posse, não diz onde investir. Para decidir aplicações, procure um assessor habilitado.',
+      otherClient:
+        'Não há dado de outro cliente nesta base: ela contém apenas os perfis fictícios desta demonstração. Para consultas envolvendo terceiros, o caminho é a área restrita, com sessão autenticada.',
+    },
     desk: {
       link: 'Painel do assessor',
       title: 'Painel do assessor',
-      body: 'Quem atende investidores vê aqui os extratos do período e as perguntas recebidas pelo Sr. Investidor e pelo extrato.',
-      statements: 'Extratos',
+      body: 'Quem atende investidores vê aqui a carteira consolidada dos três perfis, os agregados por agência e por mês, e as perguntas recebidas pelo Sr. Investidor e pelo extrato.',
+      statements: 'Carteira consolidada',
+      consolidatedBody:
+        'Os três perfis ao longo dos 12 meses de 2026: patrimônio de fechamento, fluxo do período e a situação da conciliação de cada perfil.',
       fits: 'Fecha sem diferença',
       doesNotFit: 'Não fecha',
+      allFit: 'As 36 conciliações do período (3 perfis × 12 meses) fecham sem diferença.',
+      byAgency: 'Consolidado por agência',
+      byMonth: 'Consolidado por mês',
+      colAgency: 'Agência',
+      colProfiles: 'Perfis',
+      colMonth: 'Mês',
+      colPatrimony: 'Patrimônio (dez/2026)',
+      colPatrimonyUSD: 'Em dólares',
+      colAportes: 'Aportes 12m',
+      colResgates: 'Resgates 12m',
+      colTaxas: 'Taxas 12m',
       questions: 'Perguntas recebidas',
       loginNeeded:
         'As perguntas recebidas ficam guardadas na área restrita. Entre com a sua conta para vê-las.',
       loginAction: 'Ir para o acesso restrito',
+      accessDeniedTitle: 'Acesso negado',
+      accessDenied:
+        'Esta área exige registro com sessão autenticada. Sem sessão, as perguntas recebidas não são exibidas — esta é uma negativa declarada, não uma falha. A carteira consolidada permanece pública.',
       empty: 'Nenhuma pergunta registrada ainda.',
       colQuestion: 'Pergunta',
       colResult: 'Resposta',
@@ -396,15 +438,23 @@ export const TEXTS = {
       vocabulary: [
         {
           term: 'Extrato',
-          body: 'O documento que separa o mês em efeito do ativo, efeito do câmbio, aportes, resgates e taxas — cada número abrindo a linha que o originou.',
+          body: 'O documento que separa o mês em aportes, resgates, taxas, efeito do ativo e efeito do câmbio — cada número abrindo a linha que o originou.',
         },
         {
           term: 'Conciliação',
           body: 'A conferência de que a abertura, somada a cada categoria do período, dá exatamente o fechamento informado. Se não der, a diferença é declarada.',
         },
         {
-          term: 'Efeito',
-          body: 'Cada componente da variação do patrimônio no período: mercado, aportes, resgates, rendimentos, custos e impostos.',
+          term: 'Efeito do ativo',
+          body: 'Quanto o preço do ativo subiu ou caiu no mês, medido ao câmbio do início do mês.',
+        },
+        {
+          term: 'Efeito do câmbio',
+          body: 'Quanto a variação do câmbio mudou o valor em reais da posição após o efeito do ativo. A ordem ativo primeiro, câmbio depois, é a convenção declarada na nota de método.',
+        },
+        {
+          term: 'Perfil',
+          body: 'Cada investidor fictício da demonstração: P1 aporta todo mês, P2 mantém a posição parada e P3 resgata parcialmente num mês negativo. São 12 meses por perfil.',
         },
         {
           term: 'Resumo rastreável',
