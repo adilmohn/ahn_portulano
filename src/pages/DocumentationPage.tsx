@@ -4,11 +4,11 @@ import { TEXTS } from '@/lib/portulano/constants'
 const TECHNICAL_SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: string }> = [
   {
     key: 'what',
-    body: 'O PORTULANO apresenta o custo de posse de investimentos internacionais em quatro módulos: a CARTA (cada praça com as cinco camadas de custo, comparadas contra a jurisdição de referência), a FICHA DO ATIVO (a ficha de rastreio do custo de posse: a única visualização campo a campo, com fonte e data em cada campo, que lastreia o custo de posse de cada ativo), o Sr. Investidor (respostas com citação de documento, versão e item, ou abstenção declarada) e o EXTRATO (o período de posse reconciliado, com decomposição de efeitos e resumo rastreável). O método mede o custo de posse de investimento global — custódia, administração, spread, retenção e complexidade — e expressa o resultado como índice de 0 a 100 com uma casa decimal. Nada é estimado para preencher lacuna: cada campo sem evidência é declarado como lacuna, com motivo e data.',
+    body: 'O PORTULANO apresenta o extrato do investimento em português claro. A reconciliação confere que a abertura, somada a cada categoria do período (aportes, resgates, rendimentos, mercado, custos e impostos), dá exatamente o fechamento informado pela custódia — se não der, a diferença é declarada. A decomposição de efeitos separa o que mudou o patrimônio: mercado, aportes, resgates, rendimentos, custos e impostos, cada um com o valor e o que significa em linguagem simples. O resumo para a Lina narra o período em três frases, e cada frase aponta as linhas do extrato que a sustentam. O assistente do extrato responde perguntas citando a linha ou o documento (com versão e item), e a recusa é declarada, nunca inventada. O Sr. Investidor responde na mesma régua, a partir de uma base documental — quando a base não alcança, o sistema declara a lacuna e encaminha ao time de curadoria.',
   },
   {
     key: 'howToTest',
-    body: 'A demonstração abre pelo botão "Abrir a demonstração — sem cadastro", na página inicial: sem download, sem instalação e sem criação de conta. No EXTRATO, confira a reconciliação (abertura + entradas − saídas = fechamento), toque em cada frase do resumo da Lina para ver as linhas que a sustentam e pergunte ao assistente algo fora da base — a recusa é declarada, nunca inventada. Na CARTA, busque um país, desça até um ativo e abra a FICHA DO ATIVO, alternando entre os dois níveis de leitura. No Sr. Investidor, faça a pergunta de controle de abstenção — a base responde com abstenção declarada, nunca com estimativa.',
+    body: 'A demonstração abre pelo botão "Abrir a demonstração — sem cadastro", na página inicial — sem download, sem instalação e sem criação de conta —, ou diretamente pelo endereço /extrato. Confira a reconciliação (a soma das linhas tem de dar o fechamento informado), toque em cada frase do resumo da Lina para ver as linhas que a sustentam e pergunte ao assistente "Quanto foi a retenção na fonte?" — a resposta cita a linha. Depois pergunte algo fora da base (por exemplo, sobre feriados de Tóquio em 2027) — a recusa é declarada, nunca inventada. No /sr-investidor, faça a pergunta de controle de abstenção e confira a citação de documento, versão e item.',
   },
   {
     key: 'tech',
@@ -16,15 +16,15 @@ const TECHNICAL_SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: s
   },
   {
     key: 'tests',
-    body: 'Casos de conferência manual do índice documentados no README. Verificação de abstenção declarada para perguntas sem evidência. Validação de escrita bloqueada no cliente e no servidor para registro sem fonte datada.',
+    body: 'Conferência manual da reconciliação (a soma das categorias fecha com o fechamento informado). Verificação de abstenção declarada para perguntas sem evidência, tanto no assistente do extrato quanto no Sr. Investidor. Validação de escrita bloqueada no cliente e no servidor para registro sem fonte datada.',
   },
   {
     key: 'limits',
-    body: 'O dataset é pequeno e fictício. O índice é uma heurística declarada, não um cálculo contábil. Não há integração com corretoras, execução de ordens ou orientação fiscal individualizada.',
+    body: 'O extrato desta demonstração é único e fictício (Lina, primeiro trimestre de 2026). O método explica o extrato e mede custo de posse; não recomenda aplicação. Não há integração com corretoras, execução de ordens ou orientação fiscal individualizada.',
   },
   {
     key: 'fictional',
-    body: 'Todas as instituições, cidades e valores são fictícios e existem apenas para demonstrar o método.',
+    body: 'Todos os lançamentos, valores, instituições e datas são fictícios e existem apenas para demonstrar o método.',
   },
   {
     key: 'licenses',
@@ -35,7 +35,6 @@ const TECHNICAL_SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: s
     body: 'Ferramentas de geração de código e de texto foram usadas para escrever a aplicação, revisar textos e montar esta documentação. Nenhum dado real de pessoa foi enviado a esses serviços.',
   },
 ]
-
 const { branding } = TEXTS.docs
 
 function SectionHeading({ id, children }: { id: string; children: string }) {
@@ -87,10 +86,10 @@ export default function DocumentationPage() {
           </div>
         </section>
 
-        {/* Os quatro módulos, na ordem oficial: CARTA, FICHA DO ATIVO, SR. INVESTIDOR, EXTRATO */}
+        {/* Os módulos atuais do produto: EXTRATO e SR. INVESTIDOR */}
         <section aria-labelledby="doc-brand-modules">
           <SectionHeading id="doc-brand-modules">{branding.sections.modules}</SectionHeading>
-          <dd className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <dd className="mt-3 grid gap-3 sm:grid-cols-2">
             {branding.modules.map((module) => (
               <div key={module.name} className="border-t border-line pt-3">
                 <p className="font-serif text-sm uppercase tracking-[0.14em] text-ink">

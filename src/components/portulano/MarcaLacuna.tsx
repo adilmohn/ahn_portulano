@@ -2,11 +2,10 @@
    vazia com contorno tracejado e a etiqueta "sem dado". Nunca oculta, nunca
    preenchida por interpolação, nunca renderizada como zero ou travessão solto. */
 import type { JSX } from 'react'
-import { TEXTS } from '@/lib/portulano/constants'
 import { cn } from '@/lib/utils'
 
 interface MarcaLacunaProps {
-  /** Rótulo da etiqueta. Default: "sem dado". */
+  /** Rótulo da etiqueta. */
   label?: string
   /** Tamanho da marca. */
   size?: 'sm' | 'md'
@@ -18,7 +17,7 @@ interface MarcaLacunaProps {
 }
 
 export default function MarcaLacuna({
-  label = TEXTS.status.missing,
+  label = 'sem dado',
   size = 'md',
   withLabel = true,
   reason,

@@ -1,24 +1,16 @@
 /* PORTULANO — route paths and every interface text. No Portuguese string lives inside a component.
-   Verbal architecture per the Documento de Identidade de Marca v1.0 (§5.4): modules are
-   CARTA (antigo "Mapa"), FICHA DO ATIVO (antigo "Rótulo") and SR. INVESTIDOR, in this order. */
-import { formatIndex, formatPercent } from './format'
+   Verbal architecture per the Documento de Identidade de Marca v1.0 (§5.4), Desafio 3:
+   modules are EXTRATO and SR. INVESTIDOR. The nautical-chart metaphor stays in the brand
+   narrative; the CARTA and FICHA DO ATIVO modules were removed from the product. */
 
 export const ROUTES = {
   home: '/',
-  map: '/carta',
-  labelIndex: '/ficha',
-  label: '/ficha/:vehicleId',
   advisor: '/sr-investidor',
   documentation: '/documentacao',
   extrato: '/extrato',
   extratoDesk: '/extrato/assessor',
   access: '/acesso-restrito',
-  admin: '/acesso-restrito/painel',
 } as const
-
-export const labelPath = (vehicleId: string): string => `/ficha/${vehicleId}`
-export const advisorPath = (vehicleId?: string): string =>
-  vehicleId ? `/sr-investidor?veiculo=${vehicleId}` : '/sr-investidor'
 
 export const TEXTS = {
   productName: 'PORTULANO',
@@ -38,8 +30,6 @@ export const TEXTS = {
   },
 
   nav: {
-    map: 'Carta',
-    label: 'Ficha do ativo',
     advisor: 'Sr. Investidor',
     extrato: 'Extrato',
     documentation: 'Documentação',
@@ -80,215 +70,8 @@ export const TEXTS = {
 
   states: {
     loading: 'Carregando dados…',
-    emptyTitle: 'Nenhum ativo encontrado',
-    emptyBody: 'Ajuste a busca ou os filtros para ver outros registros.',
-    errorTitle: 'Não foi possível carregar os dados',
     errorBody: 'Tente novamente. Se o erro continuar, recarregue a página.',
     retry: 'Tentar novamente',
-    jumpTo: 'Ir para a ficha deste ativo',
-  },
-
-  /* Faixas do ILP — limites publicados na legenda, nunca opinião. */
-  status: {
-    favorable: 'baixo atrito',
-    attention: 'atrito moderado',
-    unfavorable: 'atrito alto',
-    missing: 'sem dado',
-  },
-
-  evidence: {
-    present: 'com dado',
-    absent: 'sem dado',
-  },
-
-  ilp: {
-    name: 'Índice de Liberdade de Posse',
-    short: 'ILP',
-    scale: '/100',
-    bands: 'baixo atrito ≥ 60 · atrito moderado 40–59 · atrito alto ≤ 39',
-    bandLow: 'baixo atrito ≥ 60',
-    bandMid: 'atrito moderado 40–59',
-    bandHigh: 'atrito alto ≤ 39',
-    measured: 'Apurado em',
-    memoTitle: 'Como o ILP é calculado',
-    memoIntro:
-      'O ILP começa em 100 e desconta a penalidade de custo e a penalidade de complexidade. Quanto menor o custo de posse, maior a liberdade.',
-  },
-
-  carta: {
-    title: 'Carta',
-    subtitle:
-      'Cada praça de posse é desenhada em camadas concêntricas. A espessura de cada camada é o seu custo em cinco anos, medido a partir da jurisdição de referência.',
-    searchLabel: 'Buscar país, cidade ou instituição',
-    searchPlaceholder: 'Digite um nome…',
-    filterClass: 'Classe do ativo',
-    filterClassAll: 'Todas as classes',
-    filterTreaty: 'Tratado com o Brasil',
-    filterTreatyAll: 'Todos',
-    filterTreatyYes: 'Com tratado',
-    filterTreatyNo: 'Sem tratado',
-    sortLabel: 'Ordenar por índice',
-    sortDesc: 'Maior índice primeiro',
-    sortAsc: 'Menor índice primeiro',
-    kindCountry: 'País',
-    kindCity: 'Cidade',
-    kindInstitution: 'Instituição',
-    kindVehicle: 'Ativo',
-    back: 'Voltar um nível',
-    closePanel: 'Fechar painel de detalhe',
-    selectPoint: 'Selecione uma praça na prancha para ver as instituições.',
-    averageIndex: 'Índice médio',
-    validVehicles: 'Com dado',
-    missingVehicles: 'Sem dado',
-    cities: 'Cidades',
-    institutions: 'Instituições',
-    vehicles: 'Ativos',
-    totalVehicles: 'Ativos no recorte',
-    totalGaps: 'Lacunas declaradas no recorte',
-    noIndex: 'sem dado',
-    treatyYes: 'Com tratado com o Brasil',
-    treatyNo: 'Sem tratado com o Brasil',
-    regulatoryNote: 'Observação regulatória',
-    confidence: 'Confiança da evidência',
-    evidence: 'Fonte, versão e data',
-    openLabel: 'Abrir a ficha',
-
-    /* Prancha 02 — carta de praças e camadas */
-    platesTitle: 'Prancha 02 — Carta de praças e camadas',
-    platesHint:
-      'Camadas concêntricas · custo de posse em 5 anos · delta contra a jurisdição de referência',
-    platesReference: 'Referência',
-    platesUndecomposed: 'não decomposto',
-    platesScale: (value: string) => `raio externo = ${value}`,
-    platesGapLabel: 'sem dado — lacuna declarada',
-    platesGapCount: (count: number) =>
-      `${count} ${count === 1 ? 'praça sem dado' : 'praças sem dado'} — declaradas, não estimadas`,
-    platesAria: (
-      name: string,
-      ilp: number | null,
-      ctp: number | null,
-      withData: number,
-      withoutData: number,
-    ) =>
-      `${name}, ${ilp === null ? TEXTS.status.missing : `ILP ${formatIndex(ilp)}`}, ${
-        ctp === null ? TEXTS.status.missing : `custo de posse ${formatPercent(ctp)} em cinco anos`
-      }, ${withData} ${withData === 1 ? 'ativo com dado' : 'ativos com dado'} e ${withoutData} sem dado`,
-
-    /* Prancha 03 — lacunas declaradas */
-    gapsTitle: 'Prancha 03 — Lacunas declaradas',
-    gapsHint: 'O vazio é um ativo do produto: declarado, contado e localizado',
-    gapsColumnPlace: 'Praça',
-    gapsColumnLayer: 'Camada',
-    gapsColumnReason: 'Motivo',
-    gapsColumnDate: 'Declarada em',
-    gapsCount: (count: number) => `Lacunas declaradas: ${count}`,
-    gapsEmpty: 'Nenhuma lacuna declarada no recorte atual.',
-    gapsNote:
-      'Nenhum campo nulo é preenchido por estimativa. Onde a evidência não existe, o produto diz que não sabe.',
-
-    /* Gramática dos quatro níveis */
-    drillsTitle: 'Quatro níveis da posse',
-    drillsHint:
-      'País (jurisdição) → ponto (praça) → marca (instituição) → ficha (ativo) — país e praça dizem onde; instituição diz com quem; o ativo diz o que — e é nele que o custo de posse é medido.',
-    drillLevel1: 'Jurisdição · país',
-    drillLevel2: 'Ponto · praça',
-    drillLevel3: 'Marca · instituição',
-    drillLevel4: 'Ficha · ativo',
-    drillBack: 'Voltar um nível',
-    drillEmpty: 'Selecione uma praça na prancha para descer um nível.',
-    drillNoData: 'Nenhuma instituição com dado nesta praça.',
-    drillOpenFicha: 'Abrir a ficha',
-    drillLayerCost: 'Custo da camada',
-
-    /* Globo ortográfico — embutido na prancha da carta, sempre visível */
-    globo: {
-      title: 'A carta em globo',
-      description:
-        'Jurisdições e praças com dado sobre uma projeção ortográfica. Arraste para girar; o lado oposto do globo fica oculto.',
-      hint: 'Arraste para girar · clique num marcador para ver o custo',
-      loading: 'Carregando a geometria do globo…',
-      error: 'Não foi possível carregar a geometria do globo.',
-      retry: 'Tentar novamente',
-      globeLabel: 'Globo interativo: jurisdições e praças com custo de posse',
-      legend: 'Camadas das cinco dimensões do custo',
-      dimHint: 'Ativos em cor fosca — selecione uma camada na carta para acendê-los.',
-      litHint: 'Ativos acesos: praça e jurisdição selecionadas na carta.',
-      pickerLabel: 'Selecionar marcador pelo teclado',
-      pickerOption: 'Selecionar…',
-      groupCountries: 'Países',
-      groupPlaces: 'Praças',
-      markerCountry: 'País',
-      markerPlace: 'Praça',
-      ctp: 'Custo de posse (CTP 5 anos)',
-      ilp: 'ILP médio',
-      noValue: 'sem dado',
-      ringNames: ['Custódia', 'Administração', 'Spread', 'Retenção', 'Complexidade'],
-      // "Anel" aqui é termo interno da rosa dos ventos, não aparece ao usuário.
-    },
-  },
-
-  label: {
-    title: 'Ficha do ativo',
-    subtitle: 'Seis campos fixos, dois níveis de leitura e a memória de cálculo aberta.',
-    notFoundTitle: 'Ativo não encontrado',
-    notFoundBody: 'O identificador informado não existe na base desta demonstração.',
-    pickVehicle: 'Ficha do ativo',
-    pickVehicleBody: 'Escolha um ativo na Carta para abrir a ficha completa.',
-    indexTitle: 'Catálogo de fichas do ativo',
-    indexBody:
-      'Cada linha é uma ficha. O ILP mede a liberdade de posse sobre 100; o custo ao lado é o Custo Total de Posse em cinco anos.',
-    indexNote: (gaps: number) =>
-      gaps === 0
-        ? 'Todos os ativos do recorte têm dado suficiente para calcular o ILP.'
-        : `${gaps} ${gaps === 1 ? 'ativo sem dado' : 'ativos sem dado'} no recorte — lacuna declarada, não estimada.`,
-    levelOne: 'Nível 1',
-    levelTwo: 'Nível 2',
-    levelControlLabel: 'Nível de leitura',
-    fields: {
-      lastro: 'Lastro',
-      custodiante: 'Custodiante',
-      jurisdicao: 'Jurisdição',
-      resgate: 'Resgate',
-      sucessao: 'Sucessão',
-      custoEfetivo: 'ILP',
-    },
-    fieldStatusLabel: 'Situação do campo',
-    memoryTitle: 'Memória de cálculo',
-    memoryIntro: 'Custo Total de Posse (CTP 5 anos) em percentual do capital, parcela por parcela.',
-    lineIof: 'IOF de entrada',
-    lineEntry: 'Spread de entrada',
-    lineAnnual: 'Administração e custódia (5 × anual)',
-    lineExit: 'Penalidade de saída (peso 1,00)',
-    lineWithholding: 'Retenção acumulada em 5 anos',
-    lineWithholdingNote: 'base 4% a.a. · composição declarada',
-    lineTotal: 'Custo Total de Posse (CTP 5 anos)',
-    lineCostPenalty: 'Penalidade de custo (× 4, limite 60)',
-    lineComplexity: 'Penalidade de complexidade (× 3, limite 25)',
-    lineIndex: 'Índice de Liberdade de Posse (ILP)',
-    missingBlock: 'Sem dado suficiente para calcular o índice.',
-    missingFields: 'Campos ausentes',
-    evolutionTitle: 'Evolução do custo',
-    evolutionNote:
-      'Quanto do capital o ativo já consumiu em cada ano de posse, somando entrada, administração, custódia, saída e retenção — o mesmo custo da memória de cálculo, visto ao longo do tempo.',
-    evolutionLegend: 'Custo acumulado de posse · horizonte de 5 anos',
-    evolutionFinal: 'Ao fim do quinto ano',
-    evolutionYear: (year: number) => `${year}º ano`,
-    evolutionMissing: 'Sem dado suficiente para traçar a evolução do custo.',
-    evolutionAria: (first: string, last: string) =>
-      `Gráfico de linha do custo acumulado de posse em percentual do capital, do primeiro ao quinto ano. Parte em ${first} e chega a ${last} no quinto ano.`,
-    effectiveTitle: 'Efeito fiscal da retenção',
-    effectiveBody: 'Diferença de retenção contra a jurisdição de referência.',
-    effectiveReference: 'Jurisdição de referência',
-    effectiveDifference: 'Diferença em pontos percentuais',
-    effectiveCapital: 'Efeito estimado sobre o capital em cinco anos',
-    notice: 'Dados fictícios e ilustrativos. Não é recomendação de investimento.',
-    askAdvisor: 'Perguntar ao Sr. Investidor',
-    evidenceTitle: 'Evidência',
-    clause: 'Cláusula',
-    source: 'Fonte',
-    version: 'Versão',
-    date: 'Data',
-    noEvidence: 'Sem evidência registrada para este campo.',
   },
 
   advisor: {
@@ -303,6 +86,7 @@ export const TEXTS = {
     suggestions: 'Perguntas sugeridas',
     citationTitle: 'Citação',
     citationItem: 'Item',
+    citationVersion: 'Versão',
     abstentionTitle: 'Não há evidência suficiente',
     abstentionBody:
       'A base documental desta demonstração não sustenta uma resposta para essa pergunta. Para tratar o caso, encaminhe a dúvida ao time de curadoria pelo acesso restrito.',
@@ -349,13 +133,6 @@ export const TEXTS = {
       status: 'Situação',
       actions: 'Ações',
     },
-    validatorTitle: 'Teste um registro',
-    validatorBody: 'Escolha um ativo para ver o resultado do validador de integridade.',
-    validatorOk: 'Registro aprovado',
-    validatorBlocked: 'Salvamento bloqueado',
-    gapsTitle: 'Lacunas declaradas',
-    gapsEmpty: 'Nenhuma lacuna nos registros atuais.',
-    reason: 'Motivo',
     metricsQuestions: 'Perguntas registradas',
     metricsAbstentions: 'Abstenções',
     metricsRate: 'Taxa de abstenção',
@@ -374,13 +151,12 @@ export const TEXTS = {
     remove: 'Excluir',
     save: 'Salvar',
     cancel: 'Cancelar',
+    saved: 'Registro salvo com sucesso.',
+    removed: 'Registro excluído.',
+    writeError: 'Não foi possível concluir a operação.',
     confirmRemoveTitle: 'Excluir este registro?',
     confirmRemoveBody: 'A exclusão é definitiva nesta base de demonstração.',
     confirm: 'Confirmar exclusão',
-    saved: 'Registro salvo com sucesso.',
-    removed: 'Registro excluído.',
-    saveBlocked: 'Salvamento bloqueado pelo validador',
-    writeError: 'Não foi possível concluir a operação.',
     formTitleNew: 'Novo ponto do dataset',
     formTitleEdit: 'Editar ponto do dataset',
     loading: 'Carregando registros…',
@@ -538,6 +314,7 @@ export const TEXTS = {
   },
 
   home: {
+    open: 'Abrir',
     /* Textos náuticos originais do hero, preservados verbatim na seção Sobre da home. */
     aboutNautical: [
       'Onde está o porto, quanto custa chegar e onde ainda não há carta.',
@@ -545,21 +322,12 @@ export const TEXTS = {
     ],
     commercial:
       'Seu mês separado em efeito do ativo, efeito do câmbio, aportes, resgates e taxas. Cada número abre a linha do extrato que o originou. Quando o dado não basta, o sistema diz que não sabe — e não inventa.',
-    blockMapTitle: 'CARTA',
-    blockMapBody:
-      'Cada praça com as cinco camadas de custo — custódia, administração, spread, retenção e complexidade — e o delta contra a jurisdição de referência.',
-    blockLabelTitle: 'FICHA DO ATIVO',
-    blockLabelBody:
-      'A ficha de rastreio do custo de posse: a única visualização campo a campo, com fonte e data em cada campo, que lastreia o custo de posse de cada ativo.',
     blockAdvisorTitle: 'SR. INVESTIDOR',
     blockAdvisorBody:
       'Perguntas respondidas com citação de documento, versão e item, ou com abstenção declarada.',
-    open: 'Abrir',
     extratoTitle: 'EXTRATO',
     extratoBody:
       'O extrato do investimento em português claro: reconciliação completa, efeitos do período e um resumo em que cada frase aponta as linhas que a sustentam.',
-    demoButton: 'Abrir a demonstração — sem cadastro',
-    demoHint: 'Sem download, sem instalação e sem criação de conta. Os dados são fictícios.',
     heroPrimary: 'Ver extrato de demonstração',
     heroSecondary: 'Perguntar ao extrato',
     heroExampleQuestion: 'Quanto foi a retenção na fonte?',
@@ -614,53 +382,41 @@ export const TEXTS = {
       claim: 'Onde está o porto, quanto custa chegar e onde ainda não há carta.',
       descriptor: 'Custo de posse de investimento global',
       hierarchy:
-        'País e praça dizem onde; instituição diz com quem; o ativo diz o que — e é nele que o custo de posse é medido.',
+        'O extrato diz quanto tem e o que mudou; o Sr. Investidor diz por quê, com o documento, a versão e o item que sustentam cada resposta.',
       modules: [
         {
-          name: 'CARTA',
-          body: 'O mapa. Cada praça mostra as cinco camadas de custo, comparadas contra a jurisdição de referência. Um globo interativo posiciona os ativos pelo mundo e conduz a descida até a ficha do ativo.',
-        },
-        {
-          name: 'FICHA DO ATIVO',
-          body: 'A ficha de rastreio do custo de posse. A única visualização campo a campo, com fonte e data em cada campo, que lastreia o custo de posse de cada ativo — e a memória de cálculo à vista.',
+          name: 'EXTRATO',
+          body: 'O coração do produto. O extrato do investimento em português claro: reconciliação que fecha, decomposição dos efeitos do período e um resumo em que cada frase aponta as linhas do extrato que a sustentam — mais um assistente que responde com fonte e declara a recusa.',
         },
         {
           name: 'SR. INVESTIDOR',
-          body: 'O personagem que responde. Perguntas respondidas somente com citação de documento, versão e item — ou com abstenção declarada. Nunca estimativa.',
-        },
-        {
-          name: 'EXTRATO',
-          body: 'O extrato que qualquer um entende. Reconciliação que fecha, decomposição de efeitos e um resumo em que cada frase aponta as linhas do extrato que a sustentam.',
+          body: 'O personagem que responde. Também responde perguntas sobre o extrato, na mesma régua: somente com citação de documento, versão e item — ou com abstenção declarada. Nunca estimativa.',
         },
       ],
       vocabulary: [
         {
-          term: 'Jurisdição',
-          body: 'O país onde o investimento é mantido. É o primeiro nível da leitura na CARTA e a referência contra a qual o custo é comparado.',
+          term: 'Extrato',
+          body: 'O documento que separa o mês em efeito do ativo, efeito do câmbio, aportes, resgates e taxas — cada número abrindo a linha que o originou.',
         },
         {
-          term: 'Praça',
-          body: 'A cidade onde a instituição opera. É a unidade desenhada na CARTA.',
+          term: 'Reconciliação',
+          body: 'A conferência de que a abertura, somada a cada categoria do período, dá exatamente o fechamento informado. Se não der, a diferença é declarada.',
         },
         {
-          term: 'Instituição',
-          body: 'A marca com quem se investe.',
+          term: 'Efeito',
+          body: 'Cada componente da variação do patrimônio no período: mercado, aportes, resgates, rendimentos, custos e impostos.',
         },
         {
-          term: 'Ativo',
-          body: 'O instrumento concreto — o último nível da leitura, e é nele que o custo de posse é medido.',
+          term: 'Resumo rastreável',
+          body: 'A narrativa em frases simples em que cada frase aponta as linhas do extrato que a sustentam.',
         },
         {
-          term: 'Camada',
-          body: 'Cada nível da leitura na CARTA, desenhado concêntrico na praça: ativo, instituição, jurisdição e saída. A espessura de cada camada é o seu custo em cinco anos.',
+          term: 'Citação',
+          body: 'Todo resposta traz o documento, a versão e o item exato que a sustenta — ou declara que não há evidência.',
         },
         {
-          term: 'Índice',
-          body: 'Escala de 0 a 100, com uma casa decimal. Quanto maior o índice, menor o atrito — ou seja, menor o custo de posse.',
-        },
-        {
-          term: 'Componentes de custo',
-          body: 'O custo de posse se decompõe em cinco componentes: custódia, administração, spread, retenção e complexidade.',
+          term: 'Abstenção',
+          body: 'Quando a base não alcança, o sistema declara a lacuna e indica o caminho humano, em vez de inventar uma resposta.',
         },
       ],
       brand: [
@@ -691,7 +447,5 @@ export const TEXTS = {
       role: 'Papel',
       requirement: 'Requisito atendido',
     },
-    main: 'Principal',
-    covered: 'Cobertura demonstrada',
   },
 } as const

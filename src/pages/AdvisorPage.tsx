@@ -503,8 +503,8 @@ export default function AdvisorPage() {
                   </p>
                   <p className="mt-1 text-ink">{entry.citation.title}</p>
                   <p className="mt-1">
-                    {TEXTS.label.version} {entry.citation.version} · {TEXTS.advisor.citationItem}{' '}
-                    {entry.citation.item}
+                    {TEXTS.advisor.citationVersion} {entry.citation.version} ·{' '}
+                    {TEXTS.advisor.citationItem} {entry.citation.item}
                   </p>
                   <blockquote className="mt-2 border-l-2 border-brass pl-3 italic">
                     “{entry.citation.excerpt}”
