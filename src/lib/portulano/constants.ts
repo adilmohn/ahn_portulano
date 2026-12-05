@@ -267,6 +267,15 @@ export const TEXTS = {
     lineIndex: 'Índice de Liberdade de Posse (ILP)',
     missingBlock: 'Sem dado suficiente para calcular o índice.',
     missingFields: 'Campos ausentes',
+    evolutionTitle: 'Evolução do custo',
+    evolutionNote:
+      'Quanto do capital o ativo já consumiu em cada ano de posse, somando entrada, administração, custódia, saída e retenção — o mesmo custo da memória de cálculo, visto ao longo do tempo.',
+    evolutionLegend: 'Custo acumulado de posse · horizonte de 5 anos',
+    evolutionFinal: 'Ao fim do quinto ano',
+    evolutionYear: (year: number) => `${year}º ano`,
+    evolutionMissing: 'Sem dado suficiente para traçar a evolução do custo.',
+    evolutionAria: (first: string, last: string) =>
+      `Gráfico de linha do custo acumulado de posse em percentual do capital, do primeiro ao quinto ano. Parte em ${first} e chega a ${last} no quinto ano.`,
     effectiveTitle: 'Efeito fiscal da retenção',
     effectiveBody: 'Diferença de retenção contra a jurisdição de referência.',
     effectiveReference: 'Jurisdição de referência',

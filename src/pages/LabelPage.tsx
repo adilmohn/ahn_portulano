@@ -7,8 +7,10 @@ import { Button } from '@/components/ui/button'
 import BlocoEfeitoFiscal from '@/components/portulano/BlocoEfeitoFiscal'
 import CorteCusto from '@/components/portulano/CorteCusto'
 import EscalaAtrito from '@/components/portulano/EscalaAtrito'
+import EvolucaoCusto from '@/components/portulano/EvolucaoCusto'
 import { ROUTES, TEXTS, advisorPath } from '@/lib/portulano/constants'
 import { breakdownOf, frictionIndex, missingCostFields } from '@/lib/portulano/friction'
+import { costEvolution } from '@/lib/portulano/evolution'
 import {
   INSTITUTION_TYPE_LABEL,
   VEHICLE_CLASS_LABEL,
@@ -280,6 +282,11 @@ export default function LabelPage() {
           complexityCap={25}
           measuredAt={vehicle.date}
         />
+      </div>
+
+      {/* Evolução do custo: o mesmo CTP da memória de cálculo, visto ano a ano */}
+      <div className="mt-6">
+        <EvolucaoCusto evolution={costEvolution(vehicle.costs)} vehicleName={vehicle.vehicleName} />
       </div>
 
       {result.index === null ? (
