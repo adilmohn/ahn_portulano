@@ -276,7 +276,7 @@ export const TEXTS = {
         'A conta fecha sem diferença: a soma das linhas bate com o fechamento informado pela custódia.',
       naoFecha: 'A conta não fecha: a diferença de {diferenca} aparece no quadro de conciliação.',
     },
-    assistantTitle: 'Perguntas sobre este extrato',
+    assistantTitle: 'Dúvidas sobre este extrato? Pergunte que o Sr. Investidor responde.',
     assistantBody:
       'Respostas citam o documento, a versão e o item, ou declaram abstenção quando a base não tem evidência. As linhas deste extrato também são fonte — e a recusa é sempre declarada, nunca inventada.',
     assistantInput: 'Sua pergunta sobre o extrato',
