@@ -8,7 +8,7 @@ const TECHNICAL_SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: s
   },
   {
     key: 'howToTest',
-    body: 'A demonstração abre pelo botão "Abrir a demonstração — sem cadastro", na página inicial — sem download, sem instalação e sem criação de conta —, ou diretamente pelo endereço /extrato. Confira a conciliação (a soma das linhas tem de dar o fechamento informado), toque em cada frase do resumo da Lina para ver as linhas que a sustentam e pergunte ao assistente "Quanto foi a retenção na fonte?" — a resposta cita a linha. Depois pergunte algo fora da base (por exemplo, sobre feriados de Tóquio em 2027) — a recusa é declarada, nunca inventada. No /sr-investidor, faça a pergunta de controle de abstenção e confira a citação de documento, versão e item.',
+    body: 'A demonstração abre pelo botão "Ver extrato de demonstração", na página inicial — sem download, sem instalação e sem criação de conta —, ou diretamente pelo endereço /extrato. Confira a conciliação (a soma das linhas tem de dar o fechamento informado), toque em cada frase do resumo da Lina para ver as linhas que a sustentam e pergunte ao assistente "Quanto foi a retenção na fonte?" — a resposta cita a linha. Depois pergunte algo fora da base (por exemplo, sobre feriados de Tóquio em 2027) — a recusa é declarada, nunca inventada. No /sr-investidor, faça a pergunta de controle de abstenção e confira a citação de documento, versão e item.',
   },
   {
     key: 'tech',
@@ -28,7 +28,7 @@ const TECHNICAL_SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: s
   },
   {
     key: 'licenses',
-    body: 'Código sob licença MIT. Componentes de terceiros e suas licenças estão listados no arquivo LICENSES-THIRD-PARTY.md.',
+    body: 'Código proprietário dos autores, todos os direitos reservados (ver LICENCA.md). Componentes de terceiros, todos sob licenças permissivas, estão listados no arquivo THIRD-PARTY-NOTICES.md.',
   },
   {
     key: 'ai',

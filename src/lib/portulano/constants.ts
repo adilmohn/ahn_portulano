@@ -82,7 +82,7 @@ export const TEXTS = {
   },
 
   legal: {
-    license: 'MIT',
+    license: 'Proprietário — todos os direitos reservados (ver LICENCA.md)',
     demoAlias: 'https://portulano.goskip.app',
   },
 
