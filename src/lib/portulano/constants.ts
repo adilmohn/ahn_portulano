@@ -15,7 +15,7 @@ export const ROUTES = {
 export const TEXTS = {
   productName: 'PORTULANO',
   productTagline: 'Seu extrato, explicado em 30 segundos.',
-  positioning: 'Quanto tenho, o que mudou e por quê — em 30 segundos.',
+  positioning: 'Quanto tenho, o que mudou e por quê, em 30 segundos.',
 
   /* Texto institucional oficial (D3). Usado integralmente na Home e na Documentação. */
   about: {
@@ -82,7 +82,7 @@ export const TEXTS = {
   },
 
   legal: {
-    license: 'Proprietário — todos os direitos reservados (ver LICENCA.md)',
+    license: 'Proprietário: todos os direitos reservados (ver LICENCA.md)',
     demoAlias: 'https://portulano.goskip.app',
   },
 
@@ -176,9 +176,9 @@ export const TEXTS = {
     persona:
       'P1 aporta todo mês (e reforça o aporte no mês de queda do ativo), P2 mantém a posição parada e P3 resgata justamente num mês negativo. Os mesmos meses de mercado, três leituras diferentes do extrato.',
     profiles: {
-      p1: 'P1 — aporta todo mês (e reforça na queda)',
-      p2: 'P2 — mantém a posição',
-      p3: 'P3 — resgatou na queda',
+      p1: 'P1: aporta todo mês (e reforça na queda)',
+      p2: 'P2: mantém a posição',
+      p3: 'P3: resgatou na queda',
     },
     activeStatement: 'Extrato em foco',
     focusBody:
@@ -293,7 +293,7 @@ export const TEXTS = {
       'Não foi possível calcular o resumo do intervalo: o câmbio de {meses} não foi informado. Os demais meses seguem na série abaixo, e o mês com lacuna não recebe número.',
     intervalDiff:
       'A diferença acumula as diferenças declaradas pela custódia mês a mês. Cada mês também é conciliado em separado no modo Mês.',
-    intervalGapMark: 'lacuna declarada',
+    intervalGapMark: 'Lacuna declarada',
     seriesTitle: 'Série mensal',
     seriesCaption: 'Uma linha por mês do intervalo. Valores em reais, salvo a coluna em dólares.',
     seriesCols: {
@@ -326,7 +326,7 @@ export const TEXTS = {
     },
     assistantTitle: 'Dúvidas sobre este extrato? Pergunte que o Sr. Investidor responde.',
     assistantBody:
-      'Respostas citam o documento, a versão e o item, ou declaram abstenção quando a base não tem evidência. As linhas deste extrato também são fonte — e a recusa é sempre declarada, nunca inventada.',
+      'Respostas citam o documento, a versão e o item, ou declaram abstenção quando a base não tem evidência. As linhas deste extrato também são fonte, e a recusa é sempre declarada, nunca inventada.',
     assistantInput: 'Sua pergunta sobre o extrato',
     assistantPlaceholder: 'Ex.: Quanto foi a retenção na fonte?',
     assistantSend: 'Perguntar',
@@ -337,7 +337,7 @@ export const TEXTS = {
     assistantSuggestions: 'Perguntas de teste do desafio',
     declined: {
       projection:
-        'Não é possível projetar o futuro com este extrato: ele registra apenas o que aconteceu até o fechamento do mês. Para projeções, o caminho humano é um profissional habilitado — esta é uma lacuna declarada, não uma resposta.',
+        'Não é possível projetar o futuro com este extrato: ele registra apenas o que aconteceu até o fechamento do mês. Para projeções, o caminho humano é um profissional habilitado; esta é uma lacuna declarada, não uma resposta.',
       recommendation:
         'Não recomendo investimento: o Portulano explica o extrato e mede o custo de posse, não diz onde investir. Para decidir aplicações, procure um assessor habilitado.',
       otherClient:
@@ -369,7 +369,7 @@ export const TEXTS = {
       loginAction: 'Ir para o acesso restrito',
       accessDeniedTitle: 'Acesso negado',
       accessDenied:
-        'Esta área exige registro com sessão autenticada. Sem sessão, as perguntas recebidas não são exibidas — esta é uma negativa declarada, não uma falha. A carteira consolidada permanece pública.',
+        'Esta área exige registro com sessão autenticada. Sem sessão, as perguntas recebidas não são exibidas; esta é uma negativa declarada, não uma falha. A carteira consolidada permanece pública.',
       empty: 'Nenhuma pergunta registrada ainda.',
       colQuestion: 'Pergunta',
       colResult: 'Resposta',
@@ -394,7 +394,7 @@ export const TEXTS = {
       'A carta náutica do seu investimento no exterior. Antes de atravessar, veja onde está o porto, quanto custa e onde o mapa ainda é branco.',
     ],
     commercial:
-      'Seu mês separado em efeito do ativo, efeito do câmbio, aportes, resgates e taxas. Cada número abre a linha do extrato que o originou. Quando o dado não basta, o sistema diz que não sabe — e não inventa.',
+      'Seu mês separado em efeito do ativo, efeito do câmbio, aportes, resgates e taxas. Cada número abre a linha do extrato que o originou. Quando o dado não basta, o sistema diz que não sabe e não inventa.',
     blockAdvisorTitle: 'SR. INVESTIDOR',
     blockAdvisorBody:
       'Perguntas respondidas com citação de documento, versão e item, ou com abstenção declarada.',
@@ -437,7 +437,7 @@ export const TEXTS = {
       },
       {
         q: 'O Portulano diz onde investir?',
-        a: 'Não. O Portulano mede quanto custa possuir — o porto, o custo da travessia e o trecho que ainda não tem carta.',
+        a: 'Não. O Portulano mede quanto custa possuir: o porto, o custo da travessia e o trecho que ainda não tem carta.',
       },
     ],
   },
@@ -459,17 +459,17 @@ export const TEXTS = {
       modules: [
         {
           name: 'EXTRATO',
-          body: 'O coração do produto. O extrato do investimento em português claro: conciliação que fecha, decomposição dos efeitos do período e um resumo em que cada frase aponta as linhas do extrato que a sustentam — mais um assistente que responde com fonte e declara a recusa.',
+          body: 'O coração do produto. O extrato do investimento em português claro: conciliação que fecha, decomposição dos efeitos do período e um resumo em que cada frase aponta as linhas do extrato que a sustentam, mais um assistente que responde com fonte e declara a recusa.',
         },
         {
           name: 'SR. INVESTIDOR',
-          body: 'O personagem que responde. Também responde perguntas sobre o extrato, na mesma régua: somente com citação de documento, versão e item — ou com abstenção declarada. Nunca estimativa.',
+          body: 'O personagem que responde. Também responde perguntas sobre o extrato, na mesma régua: somente com citação de documento, versão e item, ou com abstenção declarada. Nunca estimativa.',
         },
       ],
       vocabulary: [
         {
           term: 'Extrato',
-          body: 'O documento que separa o mês em aportes, resgates, taxas, efeito do ativo e efeito do câmbio — cada número abrindo a linha que o originou.',
+          body: 'O documento que separa o mês em aportes, resgates, taxas, efeito do ativo e efeito do câmbio, cada número abrindo a linha que o originou.',
         },
         {
           term: 'Conciliação',
@@ -493,7 +493,7 @@ export const TEXTS = {
         },
         {
           term: 'Citação',
-          body: 'Todo resposta traz o documento, a versão e o item exato que a sustenta — ou declara que não há evidência.',
+          body: 'Todo resposta traz o documento, a versão e o item exato que a sustenta, ou declara que não há evidência.',
         },
         {
           term: 'Abstenção',

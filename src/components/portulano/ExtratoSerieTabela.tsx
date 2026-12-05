@@ -60,7 +60,7 @@ export default function ExtratoSerieTabela({ rows }: Props) {
                   </th>
                   <td colSpan={7} className="py-2 text-rust">
                     <span className="font-medium">{TEXTS.extrato.semCalculo}</span>
-                    {' — '}
+                    {'. '}
                     {TEXTS.extrato.intervalGapMark}
                     {row.gaps.length > 0 ? `: ${row.gaps.join(' ')}` : ''}
                   </td>

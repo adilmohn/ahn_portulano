@@ -711,13 +711,13 @@ export default function RestrictedAccess() {
                 <p className="text-[11px] uppercase tracking-[0.12em] text-ink-soft">
                   {TEXTS.access.metricsQuestions}
                 </p>
-                <p className="font-numeric text-3xl text-ink">{questions ?? '—'}</p>
+                <p className="font-numeric text-3xl text-ink">{questions ?? 'N/D'}</p>
               </div>
               <div className="border border-line bg-paper-deep p-4">
                 <p className="text-[11px] uppercase tracking-[0.12em] text-ink-soft">
                   {TEXTS.access.metricsAbstentions}
                 </p>
-                <p className="font-numeric text-3xl text-ink">{abstentions ?? '—'}</p>
+                <p className="font-numeric text-3xl text-ink">{abstentions ?? 'N/D'}</p>
               </div>
               <div className="border border-line bg-paper-deep p-4">
                 <p className="text-[11px] uppercase tracking-[0.12em] text-ink-soft">
@@ -726,7 +726,7 @@ export default function RestrictedAccess() {
                 <p className="font-numeric text-3xl text-ink">
                   {questions && abstentions !== null
                     ? `${((abstentions / questions) * 100).toFixed(1)}%`
-                    : '—'}
+                    : 'N/D'}
                 </p>
                 <p className="mt-1 text-[10px] text-ink-soft">
                   {abstentions ?? 0} ÷ {questions ?? 0} · {TEXTS.access.metricsRateDetail}
@@ -739,7 +739,7 @@ export default function RestrictedAccess() {
             ) : (
               <ul className="mt-2 space-y-1 text-sm text-ink-soft">
                 {recent.map((item) => (
-                  <li key={item}>— {item}</li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             )}

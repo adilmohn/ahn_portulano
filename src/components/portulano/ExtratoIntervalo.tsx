@@ -39,7 +39,7 @@ function ResumoIntervalo({ reading }: { reading: RangeReading }) {
     )
   }
   const variation = reading.informed - reading.opening
-  const percent = reading.opening === 0 ? '—' : formatPercent1(variation / reading.opening)
+  const percent = reading.opening === 0 ? 'N/D' : formatPercent1(variation / reading.opening)
   return (
     <p className="mt-3 text-sm text-ink">
       {fill(TEXTS.extrato.intervalSummaryOk, {

@@ -34,19 +34,19 @@ export interface MonthMeta {
 export const PROFILES: ProfileMeta[] = [
   {
     id: 'P1',
-    label: 'P1 — aporta todo mês',
+    label: 'P1: aporta todo mês',
     description: 'Aporta todo mês e reforça o aporte no mês de queda do ativo.',
     agency: 'Agência Centro',
   },
   {
     id: 'P2',
-    label: 'P2 — mantém a posição',
+    label: 'P2: mantém a posição',
     description: 'Não movimenta a conta: mês sem aporte nem resgate.',
     agency: 'Agência Praia',
   },
   {
     id: 'P3',
-    label: 'P3 — resgatou na queda',
+    label: 'P3: resgatou na queda',
     description: 'Faz resgate parcial exatamente no mês de queda do ativo.',
     agency: 'Agência Centro',
   },

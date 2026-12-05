@@ -42,7 +42,7 @@ const formatSigned = (value: number): string => {
 }
 
 const formatVariation = (value: number, base: number): string => {
-  if (base === 0) return '—'
+  if (base === 0) return 'N/D'
   const pct = (value / base) * 100
   const body = Math.abs(pct).toFixed(1).replace('.', ',')
   if (pct > 0) return `+${body}%`

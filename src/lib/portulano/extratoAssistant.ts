@@ -134,7 +134,7 @@ const RULES: Rule[] = [
       const rec = reconcile(statement)
       const taxaLines = statement.lines.filter((line) => line.category === 'taxas')
       return {
-        text: `As taxas e tarifas de ${statement.month} somaram ${formatMoney(Math.abs(rec.taxas))} — custódia, administração e spread de câmbio.`,
+        text: `As taxas e tarifas de ${statement.month} somaram ${formatMoney(Math.abs(rec.taxas))}: custódia, administração e spread de câmbio.`,
         lineIds: taxaLines.map((line) => line.id),
       }
     },
@@ -262,7 +262,7 @@ export const answerStatementQuestion = (
 
   return {
     question,
-    text: 'Não há evidência para esta pergunta na base do extrato ativo. Pergunte sobre patrimônio, fluxos, efeitos, taxas, câmbio ou conciliação — ou consulte a documentação. Esta é uma abstenção declarada, não uma resposta.',
+    text: 'Não há evidência para esta pergunta na base do extrato ativo. Pergunte sobre patrimônio, fluxos, efeitos, taxas, câmbio ou conciliação, ou consulte a documentação. Esta é uma abstenção declarada, não uma resposta.',
     citation: null,
     abstained: true,
     notice: null,

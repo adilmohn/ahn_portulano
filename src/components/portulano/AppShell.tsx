@@ -47,7 +47,7 @@ export default function AppShell() {
           <Link
             to={ROUTES.home}
             className="flex min-h-[44px] items-center gap-2.5"
-            aria-label={`${TEXTS.productName} — ${TEXTS.productTagline}`}
+            aria-label={`${TEXTS.productName}. ${TEXTS.productTagline}`}
           >
             <PortulanoMark size={30} variant={theme === 'dark' ? 'dark' : 'light'} />
             <span className="flex flex-col">
