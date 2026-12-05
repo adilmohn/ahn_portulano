@@ -4,8 +4,14 @@
    de satélite: o centro é mais claro (a luz vem da frente) e a borda escurece
    num leve terminador. Fica SEMITRANSPARENTE (GLOBE_OPACITY, abaixo) e MAIOR
    que a bússola (o tamanho, GLOBE_SIZE_PX, vem de BussolaInterativa) — a
-   moldura da marca continua intocada, por cima — e gira devagar no mesmo laço
-   da bússola. Sob prefers-reduced-motion, o giro para.
+   moldura da marca continua intocada, por cima.
+
+   GIRO: a projeção ortográfica gira de verdade — a longitude central (lon0)
+   avança devagar (GIRAR_GRAUS_POR_SEGUNDO, vindo de BussolaInterativa) e os
+   continentes são reprojetados a cada quadro, direto no atributo d dos
+   <path> (refs, sem re-render do React). O oceano, a luz e o terminador são
+   estáticos: girar é da geografia, não da iluminação. A pausa (hover/clique)
+   e o prefers-reduced-motion chegam pela prop "girando".
    Componente puramente decorativo: aria-hidden e sem interação.
 
    CORES: as paletas do oceano e dos continentes são tokens de tema em
@@ -14,12 +20,18 @@
 
    CALIBRAGEM: o único valor de opacidade do globo é GLOBE_OPACITY, aqui. */
 import type { CSSProperties } from 'react'
+import { useEffect, useRef } from 'react'
 import { CONTINENTS } from '@/components/portulano/WorldBackdrop'
+import { useFrameLoop } from '@/lib/portulano/useFrameLoop'
 
 interface GlobeBackdropProps {
   className?: string
   /** Tamanho do globo (width/height, via BussolaInterativa). */
   style?: CSSProperties
+  /** false enquanto o globo gira; true pausa (hover/clique/reduced-motion). */
+  girando?: boolean
+  /** Velocidade do giro, em graus de longitude por segundo. */
+  grausPorSegundo?: number
 }
 
 /** Opacidade do globo de fundo — presente nos dois temas sem competir com a
@@ -93,14 +105,40 @@ const toOrthoPath = (contour: [number, number][], lon0: number, lat0: number): s
   return d.trim()
 }
 
-/* Um globo por vez: 1 → Atlântico (Américas + Europa/África), 2 → Pacífico/
-   Índico (Ásia, Austrália e oceano). Girando, o hemisfério alterna sozinho. */
-const GLOBE_VIEWS: [lon0: number, lat0: number][] = [
-  [-30, 10],
-  [100, 10],
-]
+/* O giro é só de longitude (a Terra girando sobre o eixo); a inclinação
+   (lat0) fica fixa, mostrando o hemisfério norte levemente de cima. */
+const LAT0 = 10
+const LONGITUDE_INICIAL = -30 // começa no Atlântico (Américas + Europa/África)
 
-export default function GlobeBackdrop({ className, style }: GlobeBackdropProps) {
+export default function GlobeBackdrop({
+  className,
+  style,
+  girando = true,
+  grausPorSegundo = 1.2,
+}: GlobeBackdropProps) {
+  const longitude = useRef(LONGITUDE_INICIAL)
+  const paths = useRef<(SVGPathElement | null)[]>([])
+
+  /* useFrameLoop pausa quando o primeiro argumento é true: girando=false ⇒ pausa */
+  useFrameLoop(!girando, (seconds) => {
+    longitude.current = (longitude.current + grausPorSegundo * seconds) % 360
+    const lon0 = longitude.current
+    CONTINENTS.forEach((contour, index) => {
+      const element = paths.current[index]
+      if (element) element.setAttribute('d', toOrthoPath(contour, lon0, LAT0))
+    })
+  })
+
+  /* O laço não roda quando pausado: se o globo nasce pausado (reduced-motion),
+     garante os caminhos da longitude inicial — sem efeito, é idempotente. */
+  useEffect(() => {
+    if (girando) return
+    CONTINENTS.forEach((contour, index) => {
+      const element = paths.current[index]
+      if (element) element.setAttribute('d', toOrthoPath(contour, longitude.current, LAT0))
+    })
+  }, [girando])
+
   return (
     <svg
       viewBox="0 0 100 100"
@@ -139,18 +177,18 @@ export default function GlobeBackdrop({ className, style }: GlobeBackdropProps) 
       {/* Oceano: a esfera inteira */}
       <circle cx="50" cy="50" r={GLOBE_RADIUS - 0.2} fill="url(#globe-ocean)" />
 
-      {/* Continentes: preenchidos com verdes e creme variados, agrupados por
-          vista ortográfica — só o hemisfério visível de cada uma é desenhado */}
+      {/* Continentes: preenchidos com verdes e creme variados; um <path> fixo
+          por contorno, cujo "d" é reprojetado a cada quadro pelo laço */}
       <g clipPath="url(#globe-clip)">
-        {GLOBE_VIEWS.map(([lon0, lat0], viewIndex) => (
-          <g key={viewIndex}>
-            {CONTINENTS.map((contour, contourIndex) => {
-              const d = toOrthoPath(contour, lon0, lat0)
-              if (!d) return null
-              const palette = LAND_TONES[contourIndex % LAND_TONES.length]
-              return <path key={contourIndex} d={d} fill={palette} />
-            })}
-          </g>
+        {CONTINENTS.map((contour, contourIndex) => (
+          <path
+            key={contourIndex}
+            ref={(element) => {
+              paths.current[contourIndex] = element
+            }}
+            d={toOrthoPath(contour, LONGITUDE_INICIAL, LAT0)}
+            fill={LAND_TONES[contourIndex % LAND_TONES.length]}
+          />
         ))}
       </g>
 

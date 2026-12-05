@@ -16,7 +16,9 @@ import WorldBackdrop from '@/components/portulano/WorldBackdrop'
 import GlobeBackdrop from '@/components/portulano/GlobeBackdrop'
 
 const DEGREES_PER_SECOND = 14
-/** O fundo gira muito mais devagar que a bússola. */
+/** O fundo de linhas gira muito mais devagar que a bússola. O GLOBO COLORIDO
+    gira por conta própria (projeção ortográfica em GlobeBackdrop), na mesma
+    velocidade de 1,2°/s. */
 const BACKDROP_DEGREES_PER_SECOND = 1.2
 
 /** Fundo mostrado por padrão: 'globo' (colorido) ou 'linhas' (traço fino).
@@ -27,7 +29,7 @@ const DEFAULT_BACKDROP: 'globo' | 'linhas' = 'globo'
     referência visual do usuário: o globo se estende além do instrumento.
     Calibragem em um só lugar; a opacidade fica no GlobeBackdrop. Em telas
     menores que o globo, ele encolhe para caber (a bússola não muda). */
-const GLOBE_SIZE_PX = 352
+const GLOBE_SIZE_PX = 384
 const GLOBE_SIZE: CSSProperties = {
   width: `min(${GLOBE_SIZE_PX}px, 100vmin - 48px)`,
   height: `min(${GLOBE_SIZE_PX}px, 100vmin - 48px)`,
@@ -69,7 +71,13 @@ export default function BussolaInterativa() {
         {backdropPreference === 'linhas' ? (
           <WorldBackdrop className="h-[184px] w-[184px]" />
         ) : (
-          <GlobeBackdrop style={GLOBE_SIZE} />
+          /* O globo gira sozinho, por projeção (não por transform CSS, que
+             giraria também a luz e o terminador). Pausa junto com a bússola. */
+          <GlobeBackdrop
+            style={GLOBE_SIZE}
+            girando={!paused}
+            grausPorSegundo={BACKDROP_DEGREES_PER_SECOND}
+          />
         )}
       </span>
 
