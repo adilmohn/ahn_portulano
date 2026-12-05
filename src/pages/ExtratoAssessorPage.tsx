@@ -37,6 +37,22 @@ const formatSigned = (value: number): string => {
   return 'R$ 0,00'
 }
 
+/** Log de negação: quem chega ao painel sem sessão deixa um registro em portulano_telemetry.
+ *  Só registra quando não há sessão válida; falha do registro não quebra a tela. */
+const logDenial = async (): Promise<void> => {
+  if (pb.authStore.isValid) return
+  try {
+    await pb.collection('portulano_telemetry').create({
+      question: 'Acesso negado ao painel do assessor (sem sessão)',
+      result: 'negado por padrão',
+      had_citation: false,
+      abstained: true,
+    })
+  } catch {
+    // Best-effort: o aviso de acesso restrito continua na tela.
+  }
+}
+
 /** Carteira consolidada: um extrato de fechamento por perfil × mês. */
 const portfolio = allStatements()
 
@@ -122,6 +138,7 @@ export default function ExtratoAssessorPage() {
         if (active) setState({ status: 'ready', rows: list.items })
       } catch {
         if (active) setState({ status: 'error' })
+        void logDenial()
       }
     })()
     return () => {

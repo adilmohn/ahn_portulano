@@ -12,11 +12,11 @@ const TECHNICAL_SECTIONS: Array<{ key: keyof typeof TEXTS.docs.sections; body: s
   },
   {
     key: 'tech',
-    body: 'Frontend em React, Vite e Tailwind CSS. Backend no Skip Cloud (PocketBase), com coleções, migrações em JavaScript e hooks de validação no servidor. A camada de modelo de linguagem é opcional e está desligada por padrão.',
+    body: 'Frontend em React, Vite e Tailwind CSS. Backend no Skip Cloud (PocketBase), com coleções, migrações em JavaScript e hooks de validação no servidor. A camada de modelo de linguagem é opcional e está desligada por padrão. Fontes dos dados do extrato: src/lib/portulano/extratoData.ts é a fonte única (perfis, meses, câmbio, fluxos e lacunas declaradas); extratoBuilder.ts monta os 36 extratos a partir dele; extratoValidation.ts aponta as violações (câmbio ausente, linha duplicada, quantidade com sinal inválido, lançamento fora do mês, taxa dupla) como lacunas; extratoCsv.ts gera movimentos.csv e cotacoes.csv a partir dos mesmos extratos — os botões de download da página Extrato entregam esses arquivos, sem digitação manual.',
   },
   {
     key: 'tests',
-    body: 'Conferência manual da conciliação (a soma das categorias fecha com o fechamento informado). Verificação de abstenção declarada para perguntas sem evidência, tanto no assistente do extrato quanto no Sr. Investidor. Validação de escrita bloqueada no cliente e no servidor para registro sem fonte datada.',
+    body: 'Conferência da conciliação em todo mês (a soma das categorias fecha com o fechamento informado). A taxa mensal entra uma única vez na identidade: o builder declara como lacuna qualquer mês com taxa lançada mais de uma vez. Verificação de abstenção declarada para perguntas sem evidência, tanto no assistente do extrato quanto no Sr. Investidor. Validação de escrita bloqueada no cliente e no servidor para registro sem fonte datada.',
   },
   {
     key: 'limits',

@@ -45,4 +45,6 @@ export interface Statement {
   /** Patrimônio em dólares de abertura (derivado das linhas). */
   openingUSD: number
   lines: StatementLine[]
+  /** Lacunas declaradas pelo builder (vazio quando o extrato é válido). */
+  gaps: string[]
 }

@@ -185,3 +185,7 @@ export const MONTHLY_FEE = 150
 export const INFORMED_DIFFERENCE: Record<string, number> = {
   'P3-2026-03': 0.02,
 }
+
+/** Lacunas declaradas: meses em que o câmbio não foi informado (chave "perfil-ISO").
+ *  O extrato não calcula o efeito do câmbio nesses meses e a tela declara a lacuna. */
+export const MISSING_FX: string[] = ['P2-2026-05']

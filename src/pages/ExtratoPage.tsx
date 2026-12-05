@@ -19,8 +19,11 @@ import type { ProfileId } from '@/lib/portulano/extrato'
 import { MONTHS, PROFILES } from '@/lib/portulano/extratoData'
 import { statementOf } from '@/lib/portulano/extratoBuilder'
 import ExtratoAssistente from '@/components/portulano/ExtratoAssistente'
+import { downloadCotacoesCsv, downloadMovimentosCsv } from '@/lib/portulano/extratoCsv'
 
 const formatFx = (value: number): string => value.toFixed(2).replace('.', ',')
+
+const SEM_CALCULO = 'Não foi possível calcular'
 
 const formatUsd = (value: number): string =>
   `US$ ${value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -58,6 +61,9 @@ export default function ExtratoPage() {
   const openingUSD = statement.lines[0].value / statement.fxOpen
   const closingUSD = rec.informed / statement.fxClose
   const variationUSD = closingUSD - openingUSD
+  // Lacuna declarada (ex.: câmbio do mês ausente): a tela mostra o aviso, nunca um número.
+  const gapped = statement.gaps.length > 0
+  const money = (value: number): string => (gapped ? SEM_CALCULO : formatMoney(value))
 
   // Destaca as linhas citadas e leva o foco visual até a primeira delas.
   const focusLines = (ids: string[]) => {
@@ -175,16 +181,25 @@ export default function ExtratoPage() {
           {TEXTS.extrato.summaryTitle}
         </h2>
         <p className="mt-2 text-sm text-ink-soft">
-          {statement.title} · {statement.period} · Câmbio de fechamento: R${' '}
-          {formatFx(statement.fxClose)}
+          {statement.title} · {statement.period} · Câmbio de fechamento:{' '}
+          {gapped ? SEM_CALCULO : `R$ ${formatFx(statement.fxClose)}`}
         </p>
+        {gapped && (
+          <div role="alert" className="mt-4 max-w-3xl border-l-2 border-brass pl-4">
+            {statement.gaps.map((gap) => (
+              <p key={gap} className="text-sm leading-relaxed text-ink">
+                {gap}
+              </p>
+            ))}
+          </div>
+        )}
         <dl className="mt-4 grid gap-4 sm:grid-cols-3">
           <div className="border border-line bg-paper-deep p-4">
             <dt className="text-xs uppercase tracking-[0.12em] text-ink-soft">
               {TEXTS.extrato.patrimonyBRL}
             </dt>
             <dd className="mt-1 font-serif text-2xl tabular-nums text-ink">
-              {formatMoney(rec.informed)}
+              {money(rec.informed)}
             </dd>
           </div>
           <div className="border border-line bg-paper-deep p-4">
@@ -192,7 +207,7 @@ export default function ExtratoPage() {
               {TEXTS.extrato.patrimonyUSD}
             </dt>
             <dd className="mt-1 font-serif text-2xl tabular-nums text-ink">
-              {formatUsd(closingUSD)}
+              {gapped ? SEM_CALCULO : formatUsd(closingUSD)}
             </dd>
           </div>{' '}
           <div className="border border-line bg-paper-deep p-4">
@@ -204,7 +219,9 @@ export default function ExtratoPage() {
                 variation > 0 ? 'text-ink' : variation < 0 ? 'text-rust' : 'text-ink-soft'
               }`}
             >
-              {formatSigned(variation)} ({formatVariation(variation, rec.opening)})
+              {gapped
+                ? SEM_CALCULO
+                : `${formatSigned(variation)} (${formatVariation(variation, rec.opening)})`}
             </dd>
           </div>
           <div className="border border-line bg-paper-deep p-4">
@@ -212,7 +229,7 @@ export default function ExtratoPage() {
               {TEXTS.extrato.fxRate}
             </dt>
             <dd className="mt-1 font-serif text-2xl tabular-nums text-ink">
-              R$ {formatFx(statement.fxClose)}
+              {gapped ? SEM_CALCULO : `R$ ${formatFx(statement.fxClose)}`}
             </dd>
           </div>
         </dl>
@@ -220,6 +237,13 @@ export default function ExtratoPage() {
       <p className="mt-3 max-w-3xl text-xs leading-relaxed text-ink-soft">
         {TEXTS.extrato.methodNote}
       </p>
+      {(rec.aportes !== 0 || rec.resgates !== 0) && (
+        <p className="mt-2 max-w-3xl border-l-2 border-brass pl-3 text-xs leading-relaxed text-ink">
+          Nota de método: neste mês houve aporte ou resgate. A variação percentual isola o efeito
+          dos fluxos, conforme o cadastro: aportes e resgates não contam como ganho ou perda do
+          ativo.
+        </p>
+      )}
 
       {/* Conciliação */}
       <section aria-labelledby="extrato-recon-titulo" className="mt-12">
@@ -238,40 +262,36 @@ export default function ExtratoPage() {
                   <th scope="row" className="py-2 pr-4 text-left font-normal text-ink">
                     {row.label}
                   </th>
-                  <td className="py-2 text-right tabular-nums text-ink">
-                    {formatMoney(row.value)}
-                  </td>
+                  <td className="py-2 text-right tabular-nums text-ink">{money(row.value)}</td>
                 </tr>
               ))}
               <tr className="border-b border-line font-semibold">
                 <th scope="row" className="py-2 pr-4 text-left text-ink">
                   {TEXTS.extrato.reconRows.calculado}
                 </th>
-                <td className="py-2 text-right tabular-nums text-ink">
-                  {formatMoney(rec.calculated)}
-                </td>
+                <td className="py-2 text-right tabular-nums text-ink">{money(rec.calculated)}</td>
               </tr>
               <tr className="border-b border-line">
                 <th scope="row" className="py-2 pr-4 text-left font-normal text-ink">
                   {TEXTS.extrato.reconRows.informado}
                 </th>
-                <td className="py-2 text-right tabular-nums text-ink">
-                  {formatMoney(rec.informed)}
-                </td>
+                <td className="py-2 text-right tabular-nums text-ink">{money(rec.informed)}</td>
               </tr>
               <tr>
                 <th scope="row" className="py-2 pr-4 text-left font-normal text-ink">
                   {TEXTS.extrato.reconRows.diferenca}
                 </th>
-                <td className="py-2 text-right tabular-nums text-ink">
-                  {formatMoney(rec.difference)}
-                </td>
+                <td className="py-2 text-right tabular-nums text-ink">{money(rec.difference)}</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p className="mt-3 text-sm font-semibold text-ink" role="status">
-          {rec.difference === 0 ? TEXTS.extrato.reconOk : TEXTS.extrato.reconFail}
+          {gapped
+            ? SEM_CALCULO
+            : rec.difference === 0
+              ? TEXTS.extrato.reconOk
+              : TEXTS.extrato.reconFail}
         </p>
       </section>
 
@@ -290,7 +310,7 @@ export default function ExtratoPage() {
                 <h3 className="font-serif text-lg text-ink">
                   {TEXTS.extrato.effects[effect.key].label}
                 </h3>
-                <span className="tabular-nums text-ink">{formatMoney(effect.value)}</span>
+                <span className="tabular-nums text-ink">{money(effect.value)}</span>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                 {TEXTS.extrato.effects[effect.key].explain}
@@ -313,10 +333,15 @@ export default function ExtratoPage() {
         </ul>
         <dl className="mt-4 grid max-w-2xl grid-cols-[1fr_auto] gap-x-4 text-sm">
           <dt className="text-ink">{TEXTS.extrato.effectsTotal}</dt>
-          <dd className="tabular-nums text-ink">{formatMoney(breakdown.total)}</dd>
+          <dd className="tabular-nums text-ink">{money(breakdown.total)}</dd>
           <dt className="text-ink-soft">{TEXTS.extrato.effectsUnexplained}</dt>
-          <dd className="tabular-nums text-ink-soft">{formatMoney(breakdown.unexplained)}</dd>
+          <dd className="tabular-nums text-ink-soft">{money(breakdown.unexplained)}</dd>
         </dl>
+        <p className="mt-4 max-w-3xl border-l-2 border-brass pl-4 text-xs leading-relaxed text-ink">
+          Convenção de decomposição: o efeito do ativo é medido primeiro, ao câmbio inicial do
+          período, e o efeito do câmbio é o residual. Exemplo do cadastro, com 100 cotas: efeito do
+          ativo +R$ 250; efeito do câmbio −R$ 210; total +R$ 40.
+        </p>
       </section>
 
       {/* Resumo para a Lina: rastreável frase → linha */}
@@ -369,6 +394,14 @@ export default function ExtratoPage() {
           {TEXTS.extrato.lineTitle}
         </h2>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{TEXTS.extrato.lineCaption}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button type="button" variant="outline" size="sm" onClick={downloadMovimentosCsv}>
+            Baixar movimentos (CSV)
+          </Button>
+          <Button type="button" variant="outline" size="sm" onClick={downloadCotacoesCsv}>
+            Baixar cotações (CSV)
+          </Button>
+        </div>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <caption className="sr-only">{TEXTS.extrato.linesLabel}</caption>

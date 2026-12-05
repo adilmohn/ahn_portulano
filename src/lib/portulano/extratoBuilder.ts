@@ -4,8 +4,10 @@
    Os fechamentos "informados pela custódia" carregam a diferença declarada em
    INFORMED_DIFFERENCE — a conciliação a mostra, não a esconde. */
 import type { ProfileId, Statement, StatementLine } from './extratoTypes'
+import { validateStatement } from './extratoValidation'
 import {
   INFORMED_DIFFERENCE,
+  MISSING_FX,
   MONTHLY_FEE,
   MONTHS,
   OPENING_BALANCE,
@@ -39,6 +41,7 @@ const buildStatement = (profile: ProfileId, monthIndex: number, openingBase: num
   const profileMeta = PROFILES.find((candidate) => candidate.id === profile)
   const amounts = PROFILE_AMOUNTS[profile]
   const flows = PROFILE_FLOWS[profile]
+  const fxMissing = MISSING_FX.includes(`${profile}-${meta.iso}`)
 
   // Convenção declarada: efeito do ativo primeiro, ao câmbio de abertura do mês;
   // efeito do câmbio sobre a posição após o efeito do ativo.
@@ -54,12 +57,13 @@ const buildStatement = (profile: ProfileId, monthIndex: number, openingBase: num
     period: meta.long,
     month: meta.label,
     monthIndex,
-    fxOpen: meta.fxOpen,
-    fxClose: meta.fxClose,
+    fxOpen: fxMissing ? 0 : meta.fxOpen,
+    fxClose: fxMissing ? 0 : meta.fxClose,
     agency: profileMeta?.agency ?? '—',
     closingUSD: 0,
     openingUSD: 0,
     lines: [],
+    gaps: [],
   }
 
   const lines: StatementLine[] = [
@@ -157,6 +161,7 @@ const buildStatement = (profile: ProfileId, monthIndex: number, openingBase: num
   })
 
   statement.lines = lines
+  statement.gaps = validateStatement(statement)
   statement.openingUSD = round2(openingBase / meta.fxOpen)
   statement.closingUSD = round2(informed / meta.fxClose)
   return statement
