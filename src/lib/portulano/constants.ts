@@ -274,6 +274,40 @@ export const TEXTS = {
       'Três frases. Cada uma aponta as linhas do extrato que a sustentam: toque numa frase para destacá-las.',
     narrativeRefs: 'Linhas que sustentam esta frase',
     clearHighlight: 'Limpar destaque',
+    timeFilter: 'Filtro de tempo',
+    timeModes: { mes: 'Mês', doze: '12 meses', periodo: 'Período' },
+    periodStart: 'Mês inicial',
+    periodEnd: 'Mês final',
+    periodHint: 'Escolha o intervalo dentro dos 12 meses do extrato.',
+    periodInvalid:
+      'O mês inicial precisa ser igual ou anterior ao mês final. Ajuste o período para ver a evolução.',
+    dozeHint: 'Ano completo do perfil selecionado:',
+    semCalculo: 'Não foi possível calcular',
+    intervalYearTitle: 'Evolução dos 12 meses',
+    intervalPeriodTitle: 'Evolução do período',
+    intervalBody:
+      'Cada mês do intervalo, com fluxos e efeitos. A conciliação soma o intervalo: a abertura do primeiro mês, mais aportes, menos resgates e taxas, mais os efeitos, dá o fechamento do último mês.',
+    intervalSummaryOk:
+      'De {inicio} a {fim}, a posição saiu de {abertura} para {fechamento}, uma variação de {variacao}. Aportes de {aportes}, resgates de {resgates} e taxas de {taxas}.',
+    intervalSummaryGap:
+      'Não foi possível calcular o resumo do intervalo: o câmbio de {meses} não foi informado. Os demais meses seguem na série abaixo, e o mês com lacuna não recebe número.',
+    intervalDiff:
+      'A diferença acumula as diferenças declaradas pela custódia mês a mês. Cada mês também é conciliado em separado no modo Mês.',
+    intervalGapMark: 'lacuna declarada',
+    seriesTitle: 'Série mensal',
+    seriesCaption: 'Uma linha por mês do intervalo. Valores em reais, salvo a coluna em dólares.',
+    seriesCols: {
+      mes: 'Mês',
+      patrimonioBRL: 'Patrimônio (R$)',
+      patrimonioUSD: 'Patrimônio (US$)',
+      aportes: 'Aportes',
+      resgates: 'Resgates',
+      taxas: 'Taxas',
+      ativo: 'Efeito do ativo',
+      cambio: 'Efeito do câmbio',
+    },
+    chartTitle: 'Patrimônio em reais no fim de cada mês',
+    chartGap: 'sem câmbio',
     narrativa: {
       alta: 'Em {periodo}, sua posição saiu de {abertura} para {fechamento}: alta de {variacao} no patrimônio.',
       queda:
