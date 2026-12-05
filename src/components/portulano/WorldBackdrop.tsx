@@ -27,7 +27,8 @@ const MAP_H = 40
    poucos graus — poucos pontos, forma reconhecível. Sem faixa além do
    antimeridiano: a Chukotka é um contorno curto próprio, então não há traçado
    longo cruzando o topo do mapa. */
-const CONTINENTS: [number, number][][] = [
+/* Exportado também para o GlobeBackdrop (fundo alternativo da home). */
+export const CONTINENTS: [number, number][][] = [
   // América do Norte (com Alasca, Canadá, Groenlândia, EUA, México e América Central)
   [
     [-168, 66],

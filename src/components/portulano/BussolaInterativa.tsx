@@ -1,20 +1,43 @@
 /* PORTULANO — bússola da home: a logomarca girando sobre fundo transparente.
    Gira e pausa ao interagir: o passe do ponteiro pausa, o clique alterna a pausa.
-   Atrás da bússola, um mapa-múndi em traço fino (SVG inline) gira bem devagar,
-   como uma carta náutica ao fundo — e congela sob prefers-reduced-motion. */
+   Atrás da bússola, um fundo gira bem devagar — e congela sob prefers-reduced-motion.
+
+   FUNDO ALTERNÁVEL (para reversão fácil): o padrão é o GLOBO COLORIDO
+   (GlobeBackdrop, 264px, semitransparente). A versão anterior, o mapa-múndi
+   em traço fino (WorldBackdrop, 184px), continua disponível pela URL:
+   /?fundo=linhas. Para REVERTER o padrão ao mapa de linhas, troque
+   DEFAULT_BACKDROP para 'linhas' — uma linha, abaixo. */
 import { useRef, useState } from 'react'
 import PortulanoMark from '@/components/portulano/PortulanoMark'
 import { TEXTS } from '@/lib/portulano/constants'
 import { prefersReducedMotion, useFrameLoop } from '@/lib/portulano/useFrameLoop'
 import WorldBackdrop from '@/components/portulano/WorldBackdrop'
+import GlobeBackdrop from '@/components/portulano/GlobeBackdrop'
 
 const DEGREES_PER_SECOND = 14
-/** O mapa de fundo gira muito mais devagar que a bússola. */
+/** O fundo gira muito mais devagar que a bússola. */
 const BACKDROP_DEGREES_PER_SECOND = 1.2
+
+/** Fundo mostrado por padrão: 'globo' (colorido) ou 'linhas' (traço fino).
+    REVERSÃO: mudar este valor para 'linhas' restaura a versão anterior. */
+const DEFAULT_BACKDROP: 'globo' | 'linhas' = 'globo'
+
+/** Tamanho do globo de fundo (px). Maior que a bússola (168 + pausa), a
+    "distância maior" pedida: estende um pouco além do instrumento. */
+const GLOBE_SIZE_PX = 264
+const GLOBE_CLASS = `h-[${GLOBE_SIZE_PX}px] w-[${GLOBE_SIZE_PX}px]`
+
+const readBackdropPreference = (): 'globo' | 'linhas' => {
+  if (typeof window === 'undefined') return DEFAULT_BACKDROP
+  return new URLSearchParams(window.location.search).get('fundo') === 'linhas'
+    ? 'linhas'
+    : DEFAULT_BACKDROP
+}
 
 export default function BussolaInterativa() {
   const [pressed, setPressed] = useState<boolean>(prefersReducedMotion)
   const [hovered, setHovered] = useState(false)
+  const [backdropPreference] = useState(readBackdropPreference)
   const angle = useRef(0)
   const backdropAngle = useRef(0)
   const spinner = useRef<HTMLSpanElement>(null)
@@ -30,13 +53,18 @@ export default function BussolaInterativa() {
 
   return (
     <div className="relative flex shrink-0 items-center justify-center">
-      {/* Fundo: mapa-múndi em traço fino, bem suave, sem nunca sobrepor a bússola */}
+      {/* Fundo: globo colorido semitransparente (padrão) ou mapa de linhas
+          (?fundo=linhas) — sempre ATRÁS da bússola, que não é tapada */}
       <span
         ref={backdrop}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center motion-reduce:transform-none"
       >
-        <WorldBackdrop className="h-[184px] w-[184px]" />
+        {backdropPreference === 'linhas' ? (
+          <WorldBackdrop className="h-[184px] w-[184px]" />
+        ) : (
+          <GlobeBackdrop className={GLOBE_CLASS} />
+        )}
       </span>
 
       <button
