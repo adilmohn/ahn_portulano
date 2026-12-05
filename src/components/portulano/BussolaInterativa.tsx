@@ -81,7 +81,11 @@ export default function BussolaInterativa() {
       >
         <span
           ref={backdrop}
-          className="flex items-center justify-center motion-reduce:transform-none"
+          className={
+            backdropPreference === 'globo'
+              ? 'flex h-full w-full items-center justify-center motion-reduce:transform-none'
+              : 'flex items-center justify-center motion-reduce:transform-none'
+          }
         >
           {backdropPreference === 'linhas' ? (
             <WorldBackdrop className="h-[184px] w-[184px]" />
