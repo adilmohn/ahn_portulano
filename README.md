@@ -2,7 +2,7 @@
 
 ## O que é
 
-O PORTULANO é uma camada de dados sobre o custo total de possuir um investimento internacional. A mesma base hierárquica, com país, cidade, instituição e veículo, alimenta três módulos: a CARTA, o RÓTULO e o Sr. Investidor.
+O PORTULANO é uma camada de dados sobre o custo total de possuir um investimento internacional. A mesma base hierárquica, com país, cidade, instituição e veículo, alimenta três módulos: a CARTA, a FICHA DO ATIVO e o Sr. Investidor.
 
 Frase-assinatura: "Onde está o porto, quanto custa chegar e onde ainda não há carta."
 
@@ -15,7 +15,7 @@ Frase-assinatura: "Onde está o porto, quanto custa chegar e onde ainda não há
 
 ## Como testar
 
-Abra a demo pública sem criar conta. Na CARTA, busque um país, abra uma instituição e depois um veículo. No RÓTULO, alterne entre o nível 1 e o nível 2 e confira a memória de cálculo. No Sr. Investidor, faça a pergunta de controle de abstenção (feriados em Tóquio) e observe a mensagem de insuficiência de evidência. No Acesso restrito, use o botão de entrada de demonstração.
+Abra a demo pública sem criar conta. Na CARTA, busque um país, abra uma instituição e depois um veículo. Na FICHA DO ATIVO, alterne entre o nível 1 e o nível 2 e confira a memória de cálculo. No Sr. Investidor, faça a pergunta de controle de abstenção (feriados em Tóquio) e observe a mensagem de insuficiência de evidência. No Acesso restrito, use o botão de entrada de demonstração.
 
 ## Modelo de dados
 

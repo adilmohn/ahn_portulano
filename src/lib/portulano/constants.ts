@@ -1,13 +1,13 @@
 /* PORTULANO — route paths and every interface text. No Portuguese string lives inside a component.
    Verbal architecture per the Documento de Identidade de Marca v1.0 (§5.4): modules are
-   CARTA (antigo "Mapa"), RÓTULO and SR. INVESTIDOR, always presented in this order. */
+   CARTA (antigo "Mapa"), FICHA DO ATIVO (antigo "Rótulo") and SR. INVESTIDOR, in this order. */
 import { formatIndex, formatPercent } from './format'
 
 export const ROUTES = {
   home: '/',
   map: '/carta',
-  labelIndex: '/rotulo',
-  label: '/rotulo/:vehicleId',
+  labelIndex: '/ficha',
+  label: '/ficha/:vehicleId',
   advisor: '/sr-investidor',
   documentation: '/documentacao',
   extrato: '/extrato',
@@ -16,7 +16,7 @@ export const ROUTES = {
   admin: '/acesso-restrito/painel',
 } as const
 
-export const labelPath = (vehicleId: string): string => `/rotulo/${vehicleId}`
+export const labelPath = (vehicleId: string): string => `/ficha/${vehicleId}`
 export const advisorPath = (vehicleId?: string): string =>
   vehicleId ? `/sr-investidor?veiculo=${vehicleId}` : '/sr-investidor'
 
@@ -39,7 +39,7 @@ export const TEXTS = {
 
   nav: {
     map: 'Carta',
-    label: 'Rótulo',
+    label: 'Ficha do ativo',
     advisor: 'Sr. Investidor',
     extrato: 'Extrato',
     documentation: 'Documentação',
@@ -151,7 +151,7 @@ export const TEXTS = {
     regulatoryNote: 'Observação regulatória',
     confidence: 'Confiança da evidência',
     evidence: 'Fonte, versão e data',
-    openLabel: 'Abrir rótulo',
+    openLabel: 'Abrir a ficha',
 
     /* Prancha 02 — carta de praças e camadas */
     platesTitle: 'Prancha 02 — Carta de praças e camadas',
@@ -228,13 +228,13 @@ export const TEXTS = {
   },
 
   label: {
-    title: 'Rótulo do ativo',
+    title: 'Ficha do ativo',
     subtitle: 'Seis campos fixos, dois níveis de leitura e a memória de cálculo aberta.',
     notFoundTitle: 'Ativo não encontrado',
     notFoundBody: 'O identificador informado não existe na base desta demonstração.',
-    pickVehicle: 'Rótulo',
+    pickVehicle: 'Ficha do ativo',
     pickVehicleBody: 'Escolha um ativo na Carta para abrir a ficha completa.',
-    indexTitle: 'Catálogo de rótulos',
+    indexTitle: 'Catálogo de fichas do ativo',
     indexBody:
       'Cada linha é uma ficha. O ILP mede a liberdade de posse sobre 100; o custo ao lado é o Custo Total de Posse em cinco anos.',
     indexNote: (gaps: number) =>
@@ -534,9 +534,9 @@ export const TEXTS = {
     blockMapTitle: 'CARTA',
     blockMapBody:
       'Cada praça com as cinco camadas de custo — custódia, administração, spread, retenção e complexidade — e o delta contra a jurisdição de referência.',
-    blockLabelTitle: 'RÓTULO',
+    blockLabelTitle: 'FICHA DO ATIVO',
     blockLabelBody:
-      'A ficha de um ativo em seis campos, com dois níveis de leitura e o corte longitudinal do custo.',
+      'A ficha de rastreio do custo de posse: a única visualização campo a campo, com fonte e data em cada campo, que lastreia o custo de posse de cada ativo.',
     blockAdvisorTitle: 'SR. INVESTIDOR',
     blockAdvisorBody:
       'Perguntas respondidas com citação de documento, versão e item, ou com abstenção declarada.',
@@ -603,8 +603,8 @@ export const TEXTS = {
           body: 'O mapa. Cada praça mostra as cinco camadas de custo, comparadas contra a jurisdição de referência. Um globo interativo posiciona os ativos pelo mundo e conduz a descida até a ficha do ativo.',
         },
         {
-          name: 'RÓTULO',
-          body: 'A ficha. O custo de posse de um ativo específico, campo a campo, com fonte e data em cada leitura e a memória de cálculo à vista.',
+          name: 'FICHA DO ATIVO',
+          body: 'A ficha de rastreio do custo de posse. A única visualização campo a campo, com fonte e data em cada campo, que lastreia o custo de posse de cada ativo — e a memória de cálculo à vista.',
         },
         {
           name: 'SR. INVESTIDOR',
