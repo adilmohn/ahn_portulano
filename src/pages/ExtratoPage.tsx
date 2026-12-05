@@ -4,10 +4,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { TEXTS, ROUTES } from '@/lib/portulano/constants'
 import {
+  categoryLabel,
   effectsOf,
   formatLineDate,
   formatMoney,
@@ -15,23 +15,21 @@ import {
   narrativeOf,
   reconcile,
 } from '@/lib/portulano/extrato'
-import type { ProfileId, Statement } from '@/lib/portulano/extrato'
-import {
-  MONTHLY_FEE,
-  MONTHS,
-  OPENING_BALANCE,
-  PROFILES,
-  PROFILE_AMOUNTS,
-} from '@/lib/portulano/extratoData'
+import type { ProfileId } from '@/lib/portulano/extrato'
+import { MONTHS, PROFILES } from '@/lib/portulano/extratoData'
 import { statementOf } from '@/lib/portulano/extratoBuilder'
 import ExtratoAssistente from '@/components/portulano/ExtratoAssistente'
 
 const formatFx = (value: number): string => value.toFixed(2).replace('.', ',')
+
 const formatUsd = (value: number): string =>
   `US$ ${value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
 const formatSigned = (value: number): string => {
-  const body = Math.abs(value).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  const body = Math.abs(value).toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
   if (value > 0) return `+R$ ${body}`
   if (value < 0) return `−R$ ${body}`
   return 'R$ 0,00'
@@ -50,7 +48,6 @@ export default function ExtratoPage() {
   const [profile, setProfile] = useState<ProfileId>('P1')
   const [monthIndex, setMonthIndex] = useState(0)
   const [highlight, setHighlight] = useState<string[]>([])
-  const [question, setQuestion] = useState('')
 
   const statement = statementOf(profile, monthIndex)
   const rec = reconcile(statement)
@@ -64,8 +61,9 @@ export default function ExtratoPage() {
 
   // Destaca as linhas citadas e leva o foco visual até a primeira delas.
   const focusLines = (ids: string[]) => {
-    setHighlight(ids)
-    const first = ids[0]
+    const clean = ids.filter((id) => id !== '')
+    setHighlight(clean)
+    const first = clean[0]
     if (first) {
       window.setTimeout(() => {
         document
@@ -82,27 +80,9 @@ export default function ExtratoPage() {
     { label: TEXTS.extrato.reconRows.aportes, value: rec.aportes },
     { label: TEXTS.extrato.reconRows.resgates, value: rec.resgates },
     { label: TEXTS.extrato.reconRows.mercado, value: rec.assetEffect },
-    { label: TEXTS.extrato.reconRows.cambio, value: rec.changeEffect },
+    { label: TEXTS.extrato.effects.cambio.label, value: rec.changeEffect },
     { label: TEXTS.extrato.reconRows.custos, value: rec.taxas },
   ]
-
-  const submitQuestion = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const clean = question.trim()
-    if (!clean) return
-    const target = document.getElementById('extrato-assistente-titulo')
-    target?.scrollIntoView({ block: 'start', behavior: 'auto' })
-    const input = document.getElementById('extrato-pergunta') as HTMLInputElement | null
-    if (input) {
-      input.value = clean
-      input.form?.requestSubmit()
-    }
-  }
-  void MONTHLY_FEE
-  void OPENING_BALANCE
-  void PROFILE_AMOUNTS
-  void PROFILES
-  void MONTHS
 
   return (
     <div className="mx-auto w-full max-w-[1200px] px-4 py-12 md:py-16">
@@ -142,21 +122,49 @@ export default function ExtratoPage() {
           </div>
           <div>
             <Label htmlFor="seletor-mes">{TEXTS.extrato.monthSelector}</Label>
-            <select
-              id="seletor-mes"
-              value={monthIndex}
-              onChange={(event) => {
-                setMonthIndex(Number(event.target.value))
-                setHighlight([])
-}
-              className="mt-1 w-full max-w-md border border-line bg-paper-deep px-3 py-2 native:py-2 text-sm text-ink focus-visible:outline classes here focus-visible:outline-2 focus-visible:outline-brass"
-            >
-              {MONTHS.map((month, index) => (
-                <option key={month.iso} value={index}>
-                  {month.label}
-                </option>
-              ))}
-            </select>
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label={TEXTS.extrato.prevMonth}
+                disabled={monthIndex === 0}
+                onClick={() => {
+                  setMonthIndex(monthIndex - 1)
+                  setHighlight([])
+                }}
+              >
+                ‹
+              </Button>
+              <select
+                id="seletor-mes"
+                value={monthIndex}
+                onChange={(event) => {
+                  setMonthIndex(Number(event.target.value))
+                  setHighlight([])
+                }}
+                className="mt-0 w-full border border-line bg-paper-deep px-3 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brass"
+              >
+                {MONTHS.map((month, index) => (
+                  <option key={month.iso} value={index}>
+                    {month.label}
+                  </option>
+                ))}
+              </select>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label={TEXTS.extrato.nextMonth}
+                disabled={monthIndex === MONTHS.length - 1}
+                onClick={() => {
+                  setMonthIndex(monthIndex + 1)
+                  setHighlight([])
+                }}
+              >
+                ›
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -167,7 +175,8 @@ export default function ExtratoPage() {
           {TEXTS.extrato.summaryTitle}
         </h2>
         <p className="mt-2 text-sm text-ink-soft">
-          {statement.title} · {statement.period} · Câmbio de fechamento: R$ {formatFx(statement.fxClose)}
+          {statement.title} · {statement.period} · Câmbio de fechamento: R${' '}
+          {formatFx(statement.fxClose)}
         </p>
         <dl className="mt-4 grid gap-4 sm:grid-cols-3">
           <div className="border border-line bg-paper-deep p-4">
@@ -185,7 +194,7 @@ export default function ExtratoPage() {
             <dd className="mt-1 font-serif text-2xl tabular-nums text-ink">
               {formatUsd(closingUSD)}
             </dd>
-          </div>
+          </div>{' '}
           <div className="border border-line bg-paper-deep p-4">
             <dt className="text-xs uppercase tracking-[0.12em] text-ink-soft">
               {TEXTS.extrato.variation}
@@ -197,7 +206,7 @@ export default function ExtratoPage() {
             >
               {formatSigned(variation)} ({formatVariation(variation, rec.opening)})
             </dd>
-          </ cell>
+          </div>
           <div className="border border-line bg-paper-deep p-4">
             <dt className="text-xs uppercase tracking-[0.12em] text-ink-soft">
               {TEXTS.extrato.fxRate}
@@ -208,7 +217,9 @@ export default function ExtratoPage() {
           </div>
         </dl>
       </section>
-      <p className="mt-3 max-w-3xl text-xs leading-relaxed text-ink-soft">{TEXTS.extrato.methodNote}</p>
+      <p className="mt-3 max-w-3xl text-xs leading-relaxed text-ink-soft">
+        {TEXTS.extrato.methodNote}
+      </p>
 
       {/* Conciliação */}
       <section aria-labelledby="extrato-recon-titulo" className="mt-12">
@@ -229,7 +240,7 @@ export default function ExtratoPage() {
                   </th>
                   <td className="py-2 text-right tabular-nums text-ink">
                     {formatMoney(row.value)}
- </td>
+                  </td>
                 </tr>
               ))}
               <tr className="border-b border-line font-semibold">
@@ -244,7 +255,7 @@ export default function ExtratoPage() {
                 <th scope="row" className="py-2 pr-4 text-left font-normal text-ink">
                   {TEXTS.extrato.reconRows.informado}
                 </th>
-                <td informed={rec.informed} className="py-2 text-right tabular-nums text-ink">
+                <td className="py-2 text-right tabular-nums text-ink">
                   {formatMoney(rec.informed)}
                 </td>
               </tr>
@@ -255,17 +266,16 @@ export default function ExtratoPage() {
                 <td className="py-2 text-right tabular-nums text-ink">
                   {formatMoney(rec.difference)}
                 </td>
-                </td>
               </tr>
             </tbody>
           </table>
         </div>
         <p className="mt-3 text-sm font-semibold text-ink" role="status">
-          {rec.fits ? TEXTS.extrato.reconOk : TEXTS.extrato.reconFail}
+          {rec.difference === 0 ? TEXTS.extrato.reconOk : TEXTS.extrato.reconFail}
         </p>
       </section>
 
-      {/* Decomposição de efeitos */}
+      {/* Decomposição de efeitos cards */}
       <section aria-labelledby="extrato-efeitos-titulo" className="mt-12">
         <h2 id="extrato-efeitos-titulo" className="font-serif text-2xl text-ink">
           {TEXTS.extrato.effectsTitle}
@@ -292,7 +302,7 @@ export default function ExtratoPage() {
                   size="sm"
                   className="mt-2 px-0"
                   aria-pressed={effect.lineIds.every(isHighlighted)}
-                  onClick={() => focusLines(effect.lineIds}
+                  onClick={() => focusLines(effect.lineIds)}
                 >
                   {TEXTS.extrato.narrativeRefs}:{' '}
                   {effect.lineIds.map((id) => lineNumber(statement, id)).join(', ')}
@@ -303,17 +313,15 @@ export default function ExtratoPage() {
         </ul>
         <dl className="mt-4 grid max-w-2xl grid-cols-[1fr_auto] gap-x-4 text-sm">
           <dt className="text-ink">{TEXTS.extrato.effectsTotal}</dt>
-          <dd className="tabular-nums text-ink">{formatMoney(breakdown.variation)}</dd>
-          <dt className="text-ink-soft">
-            {TEXTS.extrato.effectsUnexplained}
-          </dt>
+          <dd className="tabular-nums text-ink">{formatMoney(breakdown.total)}</dd>
+          <dt className="text-ink-soft">{TEXTS.extrato.effectsUnexplained}</dt>
           <dd className="tabular-nums text-ink-soft">{formatMoney(breakdown.unexplained)}</dd>
         </dl>
       </section>
 
       {/* Resumo para a Lina: rastreável frase → linha */}
       <section aria-labelledby="extrato-narrativa-titulo" className="mt-12">
-        <h2 "extrato-narrativa-titulo" className="font-serif text-2xl text-ink">
+        <h2 id="extrato-narrativa-titulo" className="font-serif text-2xl text-ink">
           {TEXTS.extrato.narrativeTitle}
         </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">
@@ -357,12 +365,10 @@ export default function ExtratoPage() {
 
       {/* Lançamentos do período */}
       <section aria-labelledby="extrato-linhas-titulo" className="mt-12">
-        <h2 id="extrato-linhas-titulo" className="form-serif text-2xl text-ink">
+        <h2 id="extrato-linhas-titulo" className="font-serif text-2xl text-ink">
           {TEXTS.extrato.lineTitle}
         </h2>
-        <p className="mt-2 max-w-3xl text-3xl text-ink-soft">
-          {TEXTS.extrato.lineCaption}
-        </p>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{TEXTS.extrato.lineCaption}</p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <caption className="sr-only">{TEXTS.extrato.linesLabel}</caption>
@@ -381,7 +387,7 @@ export default function ExtratoPage() {
                   {TEXTS.extrato.colType}
                 </th>
                 <th scope="col" className="py-2 pr-3 font-normal">
-                  {TEXTS.extrato.colSource}
+                  <span className="sr-only">{TEXTS.extrato.colSource}</span>
                 </th>
                 <th scope="col" className="py-2 text-right font-normal">
                   {TEXTS.extrato.colValue}
@@ -400,13 +406,13 @@ export default function ExtratoPage() {
                 >
                   <td className="py-2 pr-3">
                     {lineNumber(statement, line.id)}
-                    {isHighlighted(row.id) && (
+                    {isHighlighted(line.id) && (
                       <span className="sr-only"> ({TEXTS.extrato.highlighted})</span>
                     )}
-                  </line>
+                  </td>
                   <td className="py-2 pr-3 whitespace-nowrap">{formatLineDate(line.date)}</td>
                   <td className="py-2 pr-3">{line.description}</td>
-                  <td className="py-2 pr-3">{TEXTS.extrato.categories[line.category]}</td>
+                  <td className="py-2 pr-3">{categoryLabel(line.category)}</td>
                   <td className="py-2 pr-3 text-ink-soft">{line.source}</td>
                   <td className="py-2 text-right tabular-nums">{formatMoney(line.value)}</td>
                 </tr>

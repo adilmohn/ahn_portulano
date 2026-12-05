@@ -1,87 +1,143 @@
-/* PORTULANO — assistente do extrato: pergunta, resposta com fonte, versão e item, ou abstenção declarada. */
-import { useState, type FormEvent } from 'react'
-import { useSearchParams } from 'react-router-dom'
+/* PORTULANO — assistente do extrato: biblioteca de perguntas de teste e respostas
+   com citação (documento, versão, item) ou abstenção/recusa declarada.
+   Toda pergunta também é registrada na telemetria quando há sessão válida. */
+import { useEffect, useRef, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
 import { Button } from '@/components/ui/button'
+import { Form, FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { Badge } from '@/components/ui/badge'
 import { TEXTS } from '@/lib/portulano/constants'
-import { LINA_STATEMENT } from '@/lib/portulano/extrato'
-import { answerStatementQuestion, recordQuestion } from '@/lib/portulano/extratoAssistant'
-import type { Answer } from '@/pages/AdvisorPage'
+import {
+  QUESTION_LIBRARY,
+  answerStatementQuestion,
+  type StatementAnswer,
+} from '@/lib/portulano/extratoAssistant'
+import { statementOf } from '@/lib/portulano/extratoBuilder'
+import type { ProfileId } from '@/lib/portulano/extratoTypes'
 
-export default function ExtratoAssistente() {
-  const [searchParams] = useSearchParams()
-  const [question, setQuestion] = useState(() => searchParams.get('pergunta') ?? '')
-  const [history, setHistory] = useState<Answer[]>([])
+const askSchema = z.object({
+  question: z.string().trim().min(1),
+})
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const text = question.trim()
-    if (!text) return
-    const answer = answerStatementQuestion(text, LINA_STATEMENT)
-    setHistory((previous) => [answer, ...previous])
-    setQuestion('')
-    // Registro para o painel do assessor; a resposta não depende dele.
-    void recordQuestion(answer)
+type AskForm = z.infer<typeof askSchema>
+
+const emptyAsk: AskForm = { question: '' }
+
+interface AssistantProps {
+  profile: ProfileId
+  monthIndex: number
+}
+
+export default function ExtratoAssistente({ profile, monthIndex }: AssistantProps) {
+  const [answer, setAnswer] = useState<StatementAnswer | null>(null)
+  const answerRef = useRef<HTMLDivElement>(null)
+  const form = useForm<AskForm>({
+    resolver: zodResolver(askSchema),
+    defaultValues: emptyAsk,
+  })
+
+  const ask = (question: string) => {
+    const clean = question.trim()
+    if (!clean) return
+    const result = answerStatementQuestion(clean, profile, monthIndex)
+    setAnswer(result)
+    requestAnimationFrame(() => {
+      answerRef.current?.focus()
+    })
   }
 
+  // Trocar perfil ou mês invalida a resposta, que pertence ao extrato ativo.
+  useEffect(() => {
+    setAnswer(null)
+    form.reset({ question: '' })
+  }, [profile, monthIndex])
+
+  const statement = statementOf(profile, monthIndex)
+
   return (
-    <section
-      aria-labelledby="extrato-assistente-titulo"
-      className="mt-12 border-t border-line pt-8"
-    >
-      <h2 id="extrato-assistente-titulo" className="font-serif text-2xl text-ink">
+    <section aria-labelledby="extrato-assistente-titulo" className="mt-12">
+      <h2 id="extrato-assistente-titulo" className="font-serif text-2xl text-ink" tabIndex={-1}>
         {TEXTS.extrato.assistantTitle}
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">
         {TEXTS.extrato.assistantBody}
       </p>
 
-      <form
-        onSubmit={submit}
-        className="mt-4 flex max-w-2xl flex-col gap-2 sm:flex-row sm:items-end"
-      >
-        <div className="flex-1">
-          <Label htmlFor="extrato-pergunta">{TEXTS.extrato.assistantInput}</Label>
-          <Input
-            id="extrato-pergunta"
-            type="text"
-            autoComplete="off"
-            value={question}
-            placeholder={TEXTS.extrato.assistantPlaceholder}
-            onChange={(event) => setQuestion(event.target.value)}
-            className="mt-1"
+      <Form {...form}>
+        <form
+          className="mt-4 max-w-3xl"
+          onSubmit={form.handleSubmit((values) => ask(values.question))}
+          noValidate
+        >
+          <FormField
+            control={form.control}
+            name="question"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel htmlFor="extrato-pergunta">{TEXTS.extrato.assistantInput}</FormLabel>
+                <FormControl>
+                  <Input
+                    id="extrato-pergunta"
+                    placeholder={TEXTS.extrato.assistantPlaceholder}
+                    autoComplete="off"
+                    {...field}
+                  />
+                </FormControl>
+              </FormItem>
+            )}
           />
-        </div>
-        <Button type="submit">{TEXTS.extrato.assistantSend}</Button>
-      </form>
+          <Button type="submit" className="mt-3">
+            {TEXTS.extrato.assistantSend}
+          </Button>
+        </form>
+      </Form>
 
-      <div role="log" aria-live="polite" className="mt-6 flex max-w-3xl flex-col gap-4">
-        {history.length === 0 && (
-          <p className="text-sm text-ink-soft">{TEXTS.extrato.assistantEmpty}</p>
+      <h3 className="mt-6 text-sm font-semibold text-ink">{TEXTS.extrato.assistantSuggestions}</h3>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {QUESTION_LIBRARY.map((item) => (
+          <li key={item}>
+            <Button type="button" variant="outline" size="sm" onClick={() => ask(item)}>
+              {item}
+            </Button>
+          </li>
+        ))}
+      </ul>
+
+      <div ref={answerRef} tabIndex={-1} aria-live="polite">
+        {answer === null && (
+          <p className="mt-6 text-sm text-ink-soft">{TEXTS.extrato.assistantEmpty}</p>
         )}
-        {history.map((answer, index) => (
-          <article
-            key={`${answer.question}-${index}`}
-            className="border border-line bg-paper-deep p-4"
-          >
+        {answer !== null && (
+          <div className="mt-6 border border-line bg-paper-deep p-4">
             <p className="text-sm font-semibold text-ink">{answer.question}</p>
             <p className="mt-2 text-sm leading-relaxed text-ink">{answer.text}</p>
+            {answer.notice !== null && (
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{answer.notice}</p>
+            )}
+            {answer.citation !== null && (
+              <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-ink-soft">
+                <Badge variant="outline">{TEXTS.extrato.assistantSource}</Badge>
+                <span>
+                  {answer.citation.title} ({TEXTS.extrato.assistantVersion}{' '}
+                  {answer.citation.version})
+                </span>
+                {answer.citation.item !== null && (
+                  <span>
+                    · {TEXTS.extrato.assistantItem} {answer.citation.item}
+                  </span>
+                )}
+              </p>
+            )}
             {answer.abstained && (
-              <p className="mt-2 text-xs uppercase tracking-[0.14em] text-brass">
-                {TEXTS.extrato.desk.abstained}
+              <p className="mt-3 text-xs text-ink-soft">
+                {statement.owner} · {statement.month}
               </p>
             )}
-            {answer.citation && (
-              <p className="mt-2 text-xs leading-relaxed text-ink-soft">
-                {TEXTS.extrato.assistantSource}: {answer.citation.title} ·{' '}
-                {TEXTS.extrato.assistantVersion} {answer.citation.version} ·{' '}
-                {TEXTS.extrato.assistantItem} {answer.citation.item}
-              </p>
-            )}
-            {answer.notice && <p className="mt-2 text-xs text-ink-soft">{answer.notice}</p>}
-          </article>
-        ))}
+          </div>
+        )}
       </div>
     </section>
   )

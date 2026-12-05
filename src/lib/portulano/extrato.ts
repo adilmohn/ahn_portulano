@@ -3,6 +3,7 @@
    + efeito do ativo + efeito do câmbio = fechamento calculado; o motor compara
    com o fechamento informado pela custódia e declara a diferença. */
 import { TEXTS } from './constants'
+import { statementOf } from './extratoBuilder'
 import type { LineCategory, ProfileId, Statement, StatementLine } from './extratoTypes'
 
 export type { LineCategory, ProfileId, Statement, StatementLine } from './extratoTypes'
@@ -126,7 +127,7 @@ export const effectsOf = (statement: Statement, rec: Reconciliation): EffectsBre
   }
 }
 
-const formatMoney = (value: number): string =>
+export const formatMoney = (value: number): string =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
 
 const formatPercent1 = (value: number): string =>
@@ -214,3 +215,29 @@ export const lineNumber = (statement: Statement, id: string): number =>
 /** Extrato ativo a partir da seleção perfil × mês. */
 export const activeStatementOf = (profile: ProfileId, monthIndex: number): Statement =>
   statementOf(profile, monthIndex)
+
+/** Rótulo visível da categoria de uma linha (a tela nunca diz "efeito-ativo"). */
+export const categoryLabel = (category: LineCategory): string => {
+  switch (category) {
+    case 'abertura':
+      return TEXTS.extrato.categories.abertura
+    case 'aporte':
+      return TEXTS.extrato.categories.aporte
+    case 'resgate':
+      return TEXTS.extrato.categories.resgate
+    case 'efeito-ativo':
+      return TEXTS.extrato.effects.ativo.label
+    case 'efeito-cambio':
+      return TEXTS.extrato.effects.cambio.label
+    case 'taxas':
+      return TEXTS.extrato.effects.taxas.label
+    case 'fechamento':
+      return TEXTS.extrato.categories.fechamento
+  }
+}
+
+/** Data ISO curta ("2026-01-10") em dia/mês/ano. */
+export const formatLineDate = (iso: string): string => {
+  const [year, month, day] = iso.split('-')
+  return `${day}/${month}/${year}`
+}
