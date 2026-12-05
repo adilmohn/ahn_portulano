@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T13:30:41.858Z",
+  "generatedAt": "2026-12-05T13:38:34.942Z",
   "collections": [
     {
       "name": "users",
@@ -29,14 +29,19 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         }
       ],
       "indexes": [
@@ -84,14 +89,19 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         }
       ],
       "indexes": [
@@ -132,17 +142,24 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         }
       ],
-      "indexes": ["CREATE UNIQUE INDEX `idx_portulano_settings_key` ON `portulano_settings` (key)"]
+      "indexes": [
+        "CREATE UNIQUE INDEX `idx_portulano_settings_key` ON `portulano_settings` (key)"
+      ]
     },
     {
       "name": "portulano_points",
@@ -190,14 +207,23 @@
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": ["custodian", "distributor", "administrator"]
+          "selectValues": [
+            "custodian",
+            "distributor",
+            "administrator"
+          ]
         },
         {
           "name": "vehicle_class",
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": ["direct share", "ETF", "fund unit", "REIT"]
+          "selectValues": [
+            "direct share",
+            "ETF",
+            "fund unit",
+            "REIT"
+          ]
         },
         {
           "name": "iof",
@@ -264,14 +290,19 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         },
         {
           "name": "withholding_absent",
