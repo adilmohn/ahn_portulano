@@ -1,6 +1,6 @@
 # Licença e propriedade do código
 
-Copyright © 2026 [nomes dos integrantes da equipe]. Todos os direitos reservados.
+Copyright © 2026 Adilmo Henrique do Nascimento. Todos os direitos reservados.
 
 Este repositório é público, de forma temporária, exclusivamente para fins de
 avaliação no Hacklab Glina — Edital nº 01/2026, Desafio D-3.
