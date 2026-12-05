@@ -123,7 +123,7 @@ const RULES: Rule[] = [
       const rec = reconcile(statement)
       const cambioLines = statement.lines.filter((line) => line.category === 'efeito-cambio')
       return {
-        text: `O efeito do câmbio em ${statement.month} foi de ${formatMoney(rec.changeEffect)}, com o dólar saindo de R$ ${statement.fxOpen.toFixed(2).replace('.', ',')} para R$ ${statement.fxClose.toFixed(2).replace('.', ',')}. A convenção declarada: o efeito do ativo é medido primeiro, ao câmbio de abertura do mês.`,
+        text: `O rendimento do câmbio em ${statement.month} foi de ${formatMoney(rec.changeEffect)}, com o dólar saindo de R$ ${statement.fxOpen.toFixed(2).replace('.', ',')} para R$ ${statement.fxClose.toFixed(2).replace('.', ',')}. A convenção declarada: o rendimento do ativo é medido primeiro, ao câmbio de abertura do mês.`,
         lineIds: cambioLines.map((line) => line.id),
       }
     },
@@ -141,12 +141,12 @@ const RULES: Rule[] = [
   },
   {
     pattern:
-      /efeito do ativo|cotas (subiram|caíram)|mercado (subiu|caiu)|varia[çc][ãa]o do ativo|fundo (subiu|caiu)/i,
+      /rendimento do ativo|efeito do ativo|cotas (subiram|caíram)|mercado (subiu|caiu)|varia[çc][ãa]o do ativo|fundo (subiu|caiu)/i,
     build: (statement) => {
       const rec = reconcile(statement)
       const assetLines = statement.lines.filter((line) => line.category === 'efeito-ativo')
       return {
-        text: `O efeito do ativo em ${statement.month} foi de ${formatMoney(rec.assetEffect)}, medido ao câmbio de abertura do mês (convenção declarada na nota de método).`,
+        text: `O rendimento do ativo em ${statement.month} foi de ${formatMoney(rec.assetEffect)}, medido ao câmbio de abertura do mês (convenção declarada na nota de método).`,
         lineIds: assetLines.map((line) => line.id),
       }
     },
@@ -187,7 +187,7 @@ const RULES: Rule[] = [
     build: (statement) => {
       const rec = reconcile(statement)
       return {
-        text: `${statement.month} tem ${statement.lines.length} lançamentos: abertura de ${formatMoney(rec.opening)}, fluxos, efeito do ativo (${formatMoney(rec.assetEffect)}), efeito do câmbio (${formatMoney(rec.changeEffect)}) e taxas (${formatMoney(Math.abs(rec.taxas))}), fechando em ${formatMoney(rec.informed)}.`,
+        text: `${statement.month} tem ${statement.lines.length} lançamentos: abertura de ${formatMoney(rec.opening)}, fluxos, rendimento do ativo (${formatMoney(rec.assetEffect)}), rendimento do câmbio (${formatMoney(rec.changeEffect)}) e taxas (${formatMoney(Math.abs(rec.taxas))}), fechando em ${formatMoney(rec.informed)}.`,
         lineIds: statement.lines.map((line) => line.id),
       }
     },
@@ -220,9 +220,9 @@ export const QUESTION_LIBRARY: string[] = [
   'O patrimônio subiu ou caiu no mês, e quanto?',
   'Quanto eu aportei neste mês?',
   'Houve resgate neste mês? De quanto?',
-  'Qual foi o efeito do câmbio no mês?',
+  'Qual foi o rendimento do câmbio no mês?',
   'Quanto paguei de taxas e tarifas?',
-  'Qual foi o efeito do ativo no mês?',
+  'Qual foi o rendimento do ativo no mês?',
   'A conciliação deste mês fecha?',
   'Qual era a posição de abertura do mês?',
   'Quanto vale a posição em dólares?',

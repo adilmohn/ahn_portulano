@@ -121,8 +121,8 @@ const buildStatement = (profile: ProfileId, monthIndex: number, openingBase: num
     category: 'efeito-ativo',
     description:
       assetEffect >= 0
-        ? 'Efeito do ativo no mês (alta de cotas)'
-        : 'Efeito do ativo no mês (queda de cotas)',
+        ? 'Rendimento do ativo no mês (alta de cotas)'
+        : 'Rendimento do ativo no mês (queda de cotas)',
     value: assetEffect,
     source: sourceOf.asset,
   })
@@ -132,7 +132,7 @@ const buildStatement = (profile: ProfileId, monthIndex: number, openingBase: num
     id: nextId(),
     date: dayOf(meta.iso, 28),
     category: 'efeito-cambio',
-    description: 'Efeito do câmbio do mês',
+    description: 'Rendimento do câmbio do mês',
     value: changeEffect,
     source: sourceOf.change,
   })

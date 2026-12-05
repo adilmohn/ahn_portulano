@@ -17,14 +17,14 @@ Frase-assinatura: "Onde está o porto, quanto custa chegar e onde ainda não há
 
 - **Escopo:** mede o custo de POSSUIR, não o retorno esperado. O Portulano não diz onde investir; diz quanto custa possuir.
 - **Rastreabilidade:** toda afirmação vem com documento, versão e item (ou com a linha do extrato que a sustenta) — ou com abstenção declarada. Quando a base não alcança, o sistema declara a lacuna e indica o caminho humano; nunca inventa resposta.
-- **Conciliação:** a conferência de que o saldo inicial, somado aos aportes, menos os resgates, menos as taxas, mais o efeito do ativo e o efeito do câmbio, dá exatamente o fechamento informado pela custódia. Se não der, a diferença é exibida — nunca escondida.
-- **Convenção de decomposição:** o efeito do ativo é medido primeiro, ao câmbio do início do período, e o efeito do câmbio é o residual. Exemplo publicado na tela, com 100 cotas: efeito do ativo +R$ 250; efeito do câmbio −R$ 210; total +R$ 40. Cada mês decomposto em cinco efeitos: efeito do ativo, efeito do câmbio, aportes, resgates e taxas; quando o mês tem aporte ou resgate, uma nota de método junto ao resumo declara que os fluxos não contam como ganho ou perda do ativo.
+- **Conciliação:** a conferência de que o saldo inicial, somado aos aportes, menos os resgates, menos as taxas, mais o rendimento do ativo e o rendimento do câmbio, dá exatamente o fechamento informado pela custódia. Se não der, a diferença é exibida — nunca escondida.
+- **Convenção de decomposição:** o rendimento do ativo é medido primeiro, ao câmbio do início do período, e o rendimento do câmbio é o residual. Exemplo publicado na tela, com 100 cotas: rendimento do ativo +R$ 250; rendimento do câmbio −R$ 210; total +R$ 40. Cada mês decomposto em cinco componentes: rendimento do ativo, rendimento do câmbio, aportes, resgates e taxas; quando o mês tem aporte ou resgate, uma nota de método junto ao resumo declara que os fluxos não contam como ganho ou perda do ativo.
 
 ## Como testar
 
 A demonstração é pública, sem download e sem instalação: abre pelo botão "Ver extrato de demonstração" na página inicial, sem criar conta (atende ao item 9.2-A d do Edital). Roteiro sugerido:
 
-1. **/extrato** — use os seletores de perfil (P1 aporta todo mês, P2 mantém a posição, P3 resgata parcialmente no mês de queda) e de mês (12 meses, dez/2025 a nov/2026). Confira o resumo em BRL e USD, o quadro de conciliação (saldo inicial + aportes − resgates − taxas + efeito do ativo + efeito do câmbio = saldo final) e a decomposição dos cinco efeitos, com a convenção declarada na tela.
+1. **/extrato** — use os seletores de perfil (P1 aporta todo mês, P2 mantém a posição, P3 resgata parcialmente no mês de queda) e de mês (12 meses, dez/2025 a nov/2026). Confira o resumo em BRL e USD, o quadro de conciliação (saldo inicial + aportes − resgates − taxas + rendimento do ativo + rendimento do câmbio = saldo final) e a decomposição dos cinco componentes, com a convenção declarada na tela.
 2. **Narrativa da Lina** — o resumo do período em três frases; clique numa frase e a tela destaca e rola até as linhas do extrato que a originaram.
 3. **Lacuna declarada** — selecione P2 em maio/2026: não há cotação de câmbio informada, e a tela mostra "Não foi possível calcular" em vez de inventar número.
 4. **CSVs de verdade** — os botões "Baixar movimentos (CSV)" e "Baixar cotações (CSV)" geram `movimentos.csv` e `cotacoes.csv` a partir da mesma fonte dos números exibidos; não há divergência possível entre tela e arquivo.

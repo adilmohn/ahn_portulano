@@ -40,6 +40,8 @@ function ResumoIntervalo({ reading }: { reading: RangeReading }) {
   }
   const variation = reading.informed - reading.opening
   const percent = reading.opening === 0 ? 'N/D' : formatPercent1(variation / reading.opening)
+  // Rendimento total do intervalo: rendimento do ativo + rendimento do câmbio, somados mês a mês.
+  const rendimento = (reading.assetEffect ?? 0) + (reading.changeEffect ?? 0)
   return (
     <p className="mt-3 text-sm text-ink">
       {fill(TEXTS.extrato.intervalSummaryOk, {
@@ -51,6 +53,7 @@ function ResumoIntervalo({ reading }: { reading: RangeReading }) {
         aportes: formatMoney(reading.aportes ?? 0),
         resgates: formatMoney(Math.abs(reading.resgates ?? 0)),
         taxas: formatMoney(Math.abs(reading.taxas ?? 0)),
+        rendimento: formatMoney(rendimento),
       })}
     </p>
   )

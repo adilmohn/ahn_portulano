@@ -204,12 +204,12 @@ export const TEXTS = {
       mercado: 'Mercado',
       custo: 'Custo',
       imposto: 'Imposto',
-      cambio: 'Efeito do câmbio',
+      cambio: 'Rendimento do câmbio',
       fechamento: 'Fechamento',
     },
     reconTitle: 'Conciliação',
     reconBody:
-      'A abertura, somada a cada categoria, tem de dar o fechamento. Se a soma não bater, a diferença aparece na última linha.',
+      'A abertura, somada a cada categoria (aportes, resgates, taxas, rendimento do ativo e rendimento do câmbio), tem de dar o fechamento. Se a soma não bater, a diferença aparece na última linha.',
     reconRows: {
       abertura: 'Posição de abertura',
       aportes: '(+) Aportes',
@@ -240,9 +240,10 @@ export const TEXTS = {
     fxRate: 'Câmbio de fechamento (R$/US$)',
     methodTitle: 'Nota de método',
     methodNote:
-      'Convenção declarada: o efeito do ativo é medido primeiro, ao câmbio do início do mês; o efeito do câmbio é aplicado sobre a posição após o efeito do ativo. Aportes e resgates entram ao câmbio de fechamento do mês, e o spread da conversão entra em taxas.',
+      'Convenção declarada: o rendimento do ativo é medido primeiro, ao câmbio do início do mês; o rendimento do câmbio é aplicado sobre a posição após o rendimento do ativo. Aportes e resgates entram ao câmbio de fechamento do mês, e o spread da conversão entra em taxas.',
     effectsTitle: 'O que mudou o patrimônio',
-    effectsBody: 'Cada efeito do período, com o valor e o que ele significa em linguagem simples.',
+    effectsBody:
+      'Cada rendimento do período, com o valor e o que ele significa em linguagem simples.',
     effectsTotal: 'Variação total do período',
     effectsUnexplained: 'Diferença não explicada',
     effects: {
@@ -259,14 +260,14 @@ export const TEXTS = {
         explain: 'Custódia, administração e spread de câmbio. Reduzem o patrimônio.',
       },
       ativo: {
-        label: 'Efeito do ativo',
+        label: 'Rendimento do ativo',
         explain:
           'Quanto as cotas do fundo subiram ou caíram no mês, medido ao câmbio do início do mês.',
       },
       cambio: {
-        label: 'Efeito do câmbio',
+        label: 'Rendimento do câmbio',
         explain:
-          'Quanto a variação do câmbio mudou o valor em reais da posição após o efeito do ativo.',
+          'Quanto a variação do câmbio mudou o valor em reais da posição após o rendimento do ativo.',
       },
     },
     narrativeTitle: 'Resumo para a Lina',
@@ -286,9 +287,9 @@ export const TEXTS = {
     intervalYearTitle: 'Evolução dos 12 meses',
     intervalPeriodTitle: 'Evolução do período',
     intervalBody:
-      'Cada mês do intervalo, com fluxos e efeitos. A conciliação soma o intervalo: a abertura do primeiro mês, mais aportes, menos resgates e taxas, mais os efeitos, dá o fechamento do último mês.',
+      'Cada mês do intervalo, com fluxos e rendimentos. A conciliação soma o intervalo: a abertura do primeiro mês, mais aportes, menos resgates e taxas, mais os rendimentos, dá o fechamento do último mês.',
     intervalSummaryOk:
-      'De {inicio} a {fim}, a posição saiu de {abertura} para {fechamento}, uma variação de {variacao}. Aportes de {aportes}, resgates de {resgates} e taxas de {taxas}.',
+      'De {inicio} a {fim}, a posição saiu de {abertura} para {fechamento}, uma variação de {variacao}. Aportes de {aportes}, resgates de {resgates}, taxas de {taxas} e rendimento total de {rendimento}.',
     intervalSummaryGap:
       'Não foi possível calcular o resumo do intervalo: o câmbio de {meses} não foi informado. Os demais meses seguem na série abaixo, e o mês com lacuna não recebe número.',
     intervalDiff:
@@ -303,8 +304,8 @@ export const TEXTS = {
       aportes: 'Aportes',
       resgates: 'Resgates',
       taxas: 'Taxas',
-      ativo: 'Efeito do ativo',
-      cambio: 'Efeito do câmbio',
+      ativo: 'Rendimento do ativo',
+      cambio: 'Rendimento do câmbio',
     },
     chartTitle: 'Patrimônio em reais no fim de cada mês',
     chartGap: 'sem câmbio',
@@ -313,13 +314,13 @@ export const TEXTS = {
       queda:
         'Em {periodo}, sua posição caiu de {abertura} para {fechamento}: queda de {variacao} no patrimônio.',
       fluxoAmbos:
-        'Você colocou {aportes} e retirou {resgates}; o efeito do ativo foi de {ativo}, o do câmbio de {cambio}, e as taxas somaram {taxas}.',
+        'Você colocou {aportes} e retirou {resgates}; o rendimento do ativo foi de {ativo}, o do câmbio de {cambio}, e as taxas somaram {taxas}.',
       fluxoAporte:
-        'Você colocou {aportes} e não fez resgate; o efeito do ativo foi de {ativo}, o do câmbio de {cambio}, e as taxas somaram {taxas}.',
+        'Você colocou {aportes} e não fez resgate; o rendimento do ativo foi de {ativo}, o do câmbio de {cambio}, e as taxas somaram {taxas}.',
       fluxoResgate:
-        'Você não fez aporte e retirou {resgates}; o efeito do ativo foi de {ativo}, o do câmbio de {cambio}, e as taxas somaram {taxas}.',
+        'Você não fez aporte e retirou {resgates}; o rendimento do ativo foi de {ativo}, o do câmbio de {cambio}, e as taxas somaram {taxas}.',
       parado:
-        'Você não movimentou a conta no mês: a variação veio do efeito do ativo ({ativo}) e do efeito do câmbio ({cambio}).',
+        'Você não movimentou a conta no mês: a variação veio do rendimento do ativo ({ativo}) e do rendimento do câmbio ({cambio}).',
       fecha:
         'A conta fecha sem diferença: a soma das linhas bate com o fechamento informado pela custódia.',
       naoFecha: 'A conta não fecha: a diferença de {diferenca} aparece no quadro de conciliação.',
@@ -394,7 +395,7 @@ export const TEXTS = {
       'A carta náutica do seu investimento no exterior. Antes de atravessar, veja onde está o porto, quanto custa e onde o mapa ainda é branco.',
     ],
     commercial:
-      'Seu mês separado em efeito do ativo, efeito do câmbio, aportes, resgates e taxas. Cada número abre a linha do extrato que o originou. Quando o dado não basta, o sistema diz que não sabe e não inventa.',
+      'Seu mês separado em rendimento do ativo, rendimento do câmbio, aportes, resgates e taxas. Cada número abre a linha do extrato que o originou. Quando o dado não basta, o sistema diz que não sabe e não inventa.',
     blockAdvisorTitle: 'SR. INVESTIDOR',
     blockAdvisorBody:
       'Perguntas respondidas com citação de documento, versão e item, ou com abstenção declarada.',
@@ -459,7 +460,7 @@ export const TEXTS = {
       modules: [
         {
           name: 'EXTRATO',
-          body: 'O coração do produto. O extrato do investimento em português claro: conciliação que fecha, decomposição dos efeitos do período e um resumo em que cada frase aponta as linhas do extrato que a sustentam, mais um assistente que responde com fonte e declara a recusa.',
+          body: 'O coração do produto. O extrato do investimento em português claro: conciliação que fecha, decomposição dos rendimentos do período e um resumo em que cada frase aponta as linhas do extrato que a sustentam, mais um assistente que responde com fonte e declara a recusa.',
         },
         {
           name: 'SR. INVESTIDOR',
@@ -469,19 +470,19 @@ export const TEXTS = {
       vocabulary: [
         {
           term: 'Extrato',
-          body: 'O documento que separa o mês em aportes, resgates, taxas, efeito do ativo e efeito do câmbio, cada número abrindo a linha que o originou.',
+          body: 'O documento que separa o mês em aportes, resgates, taxas, rendimento do ativo e rendimento do câmbio, cada número abrindo a linha que o originou.',
         },
         {
           term: 'Conciliação',
           body: 'A conferência de que a abertura, somada a cada categoria do período, dá exatamente o fechamento informado. Se não der, a diferença é declarada.',
         },
         {
-          term: 'Efeito do ativo',
+          term: 'Rendimento do ativo',
           body: 'Quanto o preço do ativo subiu ou caiu no mês, medido ao câmbio do início do mês.',
         },
         {
-          term: 'Efeito do câmbio',
-          body: 'Quanto a variação do câmbio mudou o valor em reais da posição após o efeito do ativo. A ordem ativo primeiro, câmbio depois, é a convenção declarada na nota de método.',
+          term: 'Rendimento do câmbio',
+          body: 'Quanto a variação do câmbio mudou o valor em reais da posição após o rendimento do ativo. A ordem ativo primeiro, câmbio depois, é a convenção declarada na nota de método.',
         },
         {
           term: 'Perfil',

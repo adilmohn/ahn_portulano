@@ -270,8 +270,8 @@ export default function ExtratoPage() {
           {(rec.aportes !== 0 || rec.resgates !== 0) && (
             <p className="mt-2 max-w-3xl border-l-2 border-brass pl-3 text-xs leading-relaxed text-ink">
               Nota de método: neste mês houve aporte ou resgate. A variação percentual isola o
-              efeito dos fluxos, conforme o cadastro: aportes e resgates não contam como ganho ou
-              perda do ativo.
+              rendimento dos fluxos, conforme o cadastro: aportes e resgates não contam como ganho
+              ou perda do ativo.
             </p>
           )}
 
@@ -372,9 +372,9 @@ export default function ExtratoPage() {
               <dd className="tabular-nums text-ink-soft">{money(breakdown.unexplained)}</dd>
             </dl>
             <p className="mt-4 max-w-3xl border-l-2 border-brass pl-4 text-xs leading-relaxed text-ink">
-              Convenção de decomposição: o efeito do ativo é medido primeiro, ao câmbio inicial do
-              período, e o efeito do câmbio é o residual. Exemplo do cadastro, com 100 cotas: efeito
-              do ativo +R$ 250; efeito do câmbio −R$ 210; total +R$ 40.
+              Convenção de decomposição: o rendimento do ativo é medido primeiro, ao câmbio inicial
+              do período, e o rendimento do câmbio é o residual. Exemplo do cadastro, com 100 cotas:
+              rendimento do ativo +R$ 250; rendimento do câmbio −R$ 210; total +R$ 40.
             </p>
           </section>
 
