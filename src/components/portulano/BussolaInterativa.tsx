@@ -3,8 +3,9 @@
    Atrás da bússola, um fundo gira bem devagar — e congela sob prefers-reduced-motion.
 
    FUNDO ALTERNÁVEL (para reversão fácil): o padrão é o GLOBO COLORIDO
-   (GlobeBackdrop, 340px, semitransparente, deslocado à esquerda). A versão
-   anterior, o mapa-múndi em traço fino (WorldBackdrop, 184px), continua
+   (GlobeBackdrop, 340px, semitransparente, com o conjunto deslocado à
+   esquerda). A versão anterior, o mapa-múndi em traço fino (WorldBackdrop,
+   184px), continua
    disponível pela URL: /?fundo=linhas. Para REVERTER o padrão ao mapa de
    linhas, troque DEFAULT_BACKDROP para 'linhas' — uma linha, abaixo. */
 import type { CSSProperties } from 'react'
@@ -30,9 +31,10 @@ const DEFAULT_BACKDROP: 'globo' | 'linhas' = 'globo'
     em um só lugar; a opacidade fica no GlobeBackdrop. Em telas menores que o
     globo, ele encolhe para caber (a bússola não muda). */
 const GLOBE_SIZE_PX = 340
-/** Deslocamento do globo para a esquerda (px), para não cobrir o texto do hero.
-    Fica no span EXTERNO do fundo (que não gira); o span interno gira, e um
-    deslocamento dentro dele faria o globo orbitar. */
+/** Deslocamento do CONJUNTO (bússola + globo) para a esquerda (px), para não
+    cobrir o texto do hero. Fica no contêiner EXTERNO, que não gira: bússola e
+    globo se movem juntos e continuam centrados um no outro (v0.0.41 — antes o
+    deslocamento era só do globo e a bússola ficava fora de centro). */
 const GLOBE_SHIFT_LEFT_PX = 40
 const GLOBE_SIZE: CSSProperties = {
   width: `min(${GLOBE_SIZE_PX}px, 100vmin - 48px)`,
@@ -65,13 +67,17 @@ export default function BussolaInterativa() {
   })
 
   return (
-    <div className="relative flex shrink-0 items-center justify-center">
+    <div
+      className="relative flex shrink-0 items-center justify-center"
+      style={backdropPreference === 'globo' ? GLOBE_SHIFT : undefined}
+    >
       {/* Fundo: globo colorido semitransparente (padrão) ou mapa de linhas
-          (?fundo=linhas) — sempre ATRÁS da bússola, que não é tapada */}
+          (?fundo=linhas) — sempre ATRÁS da bússola, que não é tapada. O
+          deslocamento à esquerda fica neste contêiner: bússola e globo
+          saem juntos, e a rosa dos ventos continua no centro do globo. */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        style={backdropPreference === 'globo' ? GLOBE_SHIFT : undefined}
       >
         <span
           ref={backdrop}
