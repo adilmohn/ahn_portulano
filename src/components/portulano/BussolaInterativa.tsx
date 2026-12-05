@@ -8,7 +8,6 @@
    184px), continua
    disponível pela URL: /?fundo=linhas. Para REVERTER o padrão ao mapa de
    linhas, troque DEFAULT_BACKDROP para 'linhas' — uma linha, abaixo. */
-import type { CSSProperties } from 'react'
 import { useRef, useState } from 'react'
 import PortulanoMark from '@/components/portulano/PortulanoMark'
 import { TEXTS } from '@/lib/portulano/constants'
@@ -31,16 +30,17 @@ const DEFAULT_BACKDROP: 'globo' | 'linhas' = 'globo'
     em um só lugar; a opacidade fica no GlobeBackdrop. Em telas menores que o
     globo, ele encolhe para caber (a bússola não muda). */
 const GLOBE_SIZE_PX = 340
-/** Deslocamento do CONJUNTO (bússola + globo) para a esquerda (px), para não
-    cobrir o texto do hero. Fica no contêiner EXTERNO, que não gira: bússola e
-    globo se movem juntos e continuam centrados um no outro (v0.0.41 — antes o
-    deslocamento era só do globo e a bússola ficava fora de centro). */
-const GLOBE_SHIFT_LEFT_PX = 40
-const GLOBE_SIZE: CSSProperties = {
-  width: `min(${GLOBE_SIZE_PX}px, 100vmin - 48px)`,
-  height: `min(${GLOBE_SIZE_PX}px, 100vmin - 48px)`,
-}
-const GLOBE_SHIFT: CSSProperties = { translate: `-${GLOBE_SHIFT_LEFT_PX}px 0` }
+/* Contêiner do globo: um quadrado de GLOBE_SIZE_PX (largura e altura pelo
+   aspect-square), limitado à largura disponível (max-w-full). Assim, no celular
+   (ex.: 390px) o quadrado encolhe junto com a coluna e nunca estoura a tela; e a
+   bússola, centrada no mesmo contêiner, fica no centro do globo. O quadrado
+   ocupa seu próprio espaço no fluxo, então nenhum texto o sobrepõe.
+   Desktop (≥768px): o contêiner fica em 340px e deslocado 40px à esquerda
+   (md:-translate-x-[40px]) — os dois (bússola e globo) saem juntos. */
+const GLOBE_BOX_GLOBO =
+  'relative mx-auto flex shrink-0 aspect-square max-w-full items-center justify-center md:mx-0 md:-translate-x-[40px]'
+const GLOBE_SVG_CLASS = 'h-full w-full'
+const BOX_LINHAS = 'relative flex shrink-0 items-center justify-center'
 
 const readBackdropPreference = (): 'globo' | 'linhas' => {
   if (typeof window === 'undefined') return DEFAULT_BACKDROP
@@ -68,8 +68,8 @@ export default function BussolaInterativa() {
 
   return (
     <div
-      className="relative flex shrink-0 items-center justify-center"
-      style={backdropPreference === 'globo' ? GLOBE_SHIFT : undefined}
+      className={backdropPreference === 'globo' ? GLOBE_BOX_GLOBO : BOX_LINHAS}
+      style={backdropPreference === 'globo' ? { width: GLOBE_SIZE_PX } : undefined}
     >
       {/* Fundo: globo colorido semitransparente (padrão) ou mapa de linhas
           (?fundo=linhas) — sempre ATRÁS da bússola, que não é tapada. O
@@ -89,8 +89,7 @@ export default function BussolaInterativa() {
             /* O globo gira sozinho, por projeção (não por transform CSS, que
                giraria também a luz e o terminador). Pausa junto com a bússola. */
             <GlobeBackdrop
-              className="shrink-0"
-              style={GLOBE_SIZE}
+              className={GLOBE_SVG_CLASS}
               girando={!paused}
               grausPorSegundo={BACKDROP_DEGREES_PER_SECOND}
             />

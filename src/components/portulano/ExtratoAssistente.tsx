@@ -1,6 +1,6 @@
 /* PORTULANO — assistente do extrato: biblioteca de perguntas de teste e respostas
    com citação (documento, versão, item) ou abstenção/recusa declarada.
-   Toda pergunta também é registrada na telemetria quando há sessão válida. */
+   Toda pergunta (digitada ou sugerida) é registrada na telemetria. */
 import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -16,6 +16,7 @@ import {
 } from '@/lib/portulano/extratoAssistant'
 import { statementOf } from '@/lib/portulano/extratoBuilder'
 import type { ProfileId } from '@/lib/portulano/extratoTypes'
+import { registrarPergunta } from '@/lib/portulano/telemetria'
 import { StatementAnswerCard } from './ExtratoAnswerCard'
 
 const askSchema = z.object({
@@ -105,7 +106,10 @@ export const StatementAskForm = ({
 )
 
 export default function ExtratoAssistente({ profile, monthIndex }: AssistantProps) {
-  const { answer, answerRef, form, ask } = useStatementAsk(profile, monthIndex)
+  // Grava cada pergunta (digitada ou sugerida) na telemetria; falha não quebra a tela.
+  const { answer, answerRef, form, ask } = useStatementAsk(profile, monthIndex, (next) => {
+    void registrarPergunta(next).catch(() => undefined)
+  })
   const statement = statementOf(profile, monthIndex)
 
   return (

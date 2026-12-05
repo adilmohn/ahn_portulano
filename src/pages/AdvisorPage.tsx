@@ -9,7 +9,7 @@ import { TEXTS, ROUTES } from '@/lib/portulano/constants'
 import { QUESTION_LIBRARY, type StatementAnswer } from '@/lib/portulano/extratoAssistant'
 import { MONTHS, PROFILES } from '@/lib/portulano/extratoData'
 import type { ProfileId } from '@/lib/portulano/extratoTypes'
-import pb from '@/lib/pocketbase/client'
+import { registrarPergunta } from '@/lib/portulano/telemetria'
 import { StatementAskForm, useStatementAsk } from '@/components/portulano/ExtratoAssistente'
 import { StatementAnswerCard } from '@/components/portulano/ExtratoAnswerCard'
 
@@ -26,14 +26,7 @@ export default function AdvisorPage() {
 
   // Toda pergunta recebida é registrada na telemetria (coleção portulano_telemetry).
   const onAnswered = (answer: StatementAnswer) => {
-    void pb
-      .collection('portulano_telemetry')
-      .create({
-        question: answer.question,
-        result: answer.text,
-        had_citation: answer.citation !== null,
-        abstained: answer.abstained,
-      })
+    void registrarPergunta(answer)
       .then(() => setTelemetryError(false))
       .catch(() => setTelemetryError(true))
   }
