@@ -1,30 +1,24 @@
-/* PORTULANO — restrict panel: dataset points (create, edit, delete), validator, gaps,
-   metrics and settings. Every write asks for confirmation and revalidates. */
-import { useCallback, useEffect, useMemo, useState } from 'react'
+/* PORTULANO — acesso restrito (D-3): login, CRUD dos registros do dataset,
+   telemetria das perguntas e configurações da camada de resposta. Toda escrita
+   pede confirmação e é revalidada no servidor (hook portulano_points_validate). */
+import { useCallback, useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import pb from '@/lib/pocketbase/client'
 import { TEXTS } from '@/lib/portulano/constants'
-import { frictionIndex } from '@/lib/portulano/friction'
-import { VEHICLE_CLASS_LABEL, formatIndex } from '@/lib/portulano/format'
-import { vehicleClasses } from '@/lib/portulano/service'
-import { validateVehicle } from '@/lib/portulano/validator'
-import type { InstitutionType, VehicleClass, VehicleRecord } from '@/lib/portulano/types'
 import { cn } from '@/lib/utils'
 
-type Tab = 'dataset' | 'validator' | 'gaps' | 'metrics' | 'settings'
+type Tab = 'dataset' | 'metrics' | 'settings'
 
 const TABS: Array<{ id: Tab; label: string }> = [
   { id: 'dataset', label: TEXTS.access.tabs.dataset },
-  { id: 'validator', label: TEXTS.access.tabs.validator },
-  { id: 'gaps', label: TEXTS.access.tabs.gaps },
   { id: 'metrics', label: TEXTS.access.tabs.metrics },
   { id: 'settings', label: TEXTS.access.tabs.settings },
 ]
 
 const PAGE_SIZE = 8
-const INSTITUTION_TYPES: InstitutionType[] = ['custodian', 'distributor', 'administrator']
+const INSTITUTION_TYPES = ['custodian', 'distributor', 'administrator'] as const
 
 export interface PointRecord {
   id: string
@@ -72,34 +66,6 @@ const emptyForm = (): PointRecord => ({
   source: '',
   version: '1.0',
   date: new Date().toISOString().slice(0, 10),
-})
-
-/** A stored point mapped to the shape the validator and the engine read. */
-const asVehicle = (point: PointRecord): VehicleRecord => ({
-  id: point.point_id,
-  name: point.name,
-  countryId: point.country.toLowerCase(),
-  cityId: `${point.country.toLowerCase()}-${point.city.toLowerCase().replace(/\s+/g, '-')}`,
-  institutionId: point.institution.toLowerCase().replace(/\s+/g, '-'),
-  institutionType: (point.institution_type || 'custodian') as InstitutionType,
-  vehicleClass: (point.vehicle_class || 'direct share') as VehicleClass,
-  costs: {
-    iof: point.iof,
-    entrySpread: point.entry_spread,
-    annualAdministration: point.annual_administration,
-    annualCustody: point.annual_custody,
-    exitPenalty: point.exit_penalty,
-    withholding: point.withholding_absent ? null : point.withholding,
-    ancillaryObligations: point.obligations,
-  },
-  source: point.source,
-  version: point.version,
-  date: point.date,
-  dataStatus: point.source ? 'valid' : 'missing',
-  undecomposed: point.undecomposed === true,
-  countryName: point.country,
-  cityName: point.city,
-  institutionName: point.institution,
 })
 
 const FIELD_LABELS: Record<string, string> = {
@@ -161,12 +127,10 @@ export default function RestrictedAccess() {
   const [points, setPoints] = useState<PointRecord[] | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [page, setPage] = useState(0)
-  const [selected, setSelected] = useState('')
 
   const [form, setForm] = useState<PointRecord | null>(null)
   const [pendingDelete, setPendingDelete] = useState<PointRecord | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
-  const [blocked, setBlocked] = useState<string[]>([])
 
   const [questions, setQuestions] = useState<number | null>(null)
   const [abstentions, setAbstentions] = useState<number | null>(null)
@@ -212,18 +176,6 @@ export default function RestrictedAccess() {
   const rows = points ?? []
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE))
   const current = rows.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE)
-  const selectedPoint = rows.find((item) => item.point_id === (selected || rows[0]?.point_id))
-  const validation = useMemo(
-    () => (selectedPoint ? validateVehicle(asVehicle(selectedPoint)) : null),
-    [selectedPoint],
-  )
-  const gaps = useMemo(
-    () =>
-      rows
-        .map((point) => ({ point, result: validateVehicle(asVehicle(point)) }))
-        .filter((entry) => entry.result.gaps.length > 0),
-    [rows],
-  )
 
   const signIn = async (demo: boolean): Promise<void> => {
     setBusy(true)
@@ -245,16 +197,7 @@ export default function RestrictedAccess() {
 
   const submitForm = async (): Promise<void> => {
     if (!form) return
-    setBlocked([])
     setNotice(null)
-
-    const incoming = asVehicle({ ...form, point_id: form.point_id || form.name })
-    const result = validateVehicle(incoming)
-    if (!result.valid) {
-      setBlocked(result.errors)
-      return
-    }
-
     setBusy(true)
     try {
       const payload = toPayload(form)
@@ -428,10 +371,7 @@ export default function RestrictedAccess() {
               <Button
                 type="button"
                 className="min-h-[44px] rounded-none"
-                onClick={() => {
-                  setBlocked([])
-                  setForm(emptyForm())
-                }}
+                onClick={() => setForm(emptyForm())}
               >
                 {TEXTS.access.newRecord}
               </Button>
@@ -465,8 +405,6 @@ export default function RestrictedAccess() {
                             TEXTS.access.tableHeaders.country,
                             TEXTS.access.tableHeaders.institution,
                             TEXTS.access.tableHeaders.class,
-                            TEXTS.access.tableHeaders.index,
-                            TEXTS.access.tableHeaders.status,
                             TEXTS.access.tableHeaders.actions,
                           ] as string[]
                         ).map((label) => (
@@ -481,93 +419,64 @@ export default function RestrictedAccess() {
                       </tr>
                     </thead>
                     <tbody>
-                      {current.map((row) => {
-                        const result = frictionIndex(asVehicle(row))
-                        return (
-                          <tr
-                            key={row.id}
-                            className="border-b border-line align-top hover:bg-paper/60"
-                          >
-                            <td className="py-2 pr-4 text-ink">{row.name}</td>
-                            <td className="py-2 pr-4 text-ink-soft">{row.country}</td>
-                            <td className="py-2 pr-4 text-ink-soft">{row.institution}</td>
-                            <td className="py-2 pr-4 text-ink-soft">{row.vehicle_class}</td>
-                            <td className="py-2 pr-4 font-numeric text-ink">
-                              {formatIndex(result.index)}
-                            </td>
-                            <td
-                              className={cn(
-                                'py-2 pr-4 text-xs uppercase tracking-[0.1em]',
-                                result.reading === 'missing' ? 'text-slate' : 'text-ink-soft',
-                              )}
+                      {current.map((row) => (
+                        <tr
+                          key={row.id}
+                          className="border-b border-line align-top hover:bg-paper/60"
+                        >
+                          <td className="py-2 pr-4 text-ink">{row.name}</td>
+                          <td className="py-2 pr-4 text-ink-soft">{row.country}</td>
+                          <td className="py-2 pr-4 text-ink-soft">{row.institution}</td>
+                          <td className="py-2 pr-4 text-ink-soft">{row.vehicle_class}</td>
+                          <td className="py-2 text-xs">
+                            <button
+                              type="button"
+                              className="mr-3 min-h-[32px] text-brass underline-offset-4 hover:underline"
+                              onClick={() => setForm({ ...row })}
                             >
-                              {TEXTS.status[result.reading]}
-                            </td>
-                            <td className="py-2 text-xs">
-                              <button
-                                type="button"
-                                className="mr-3 min-h-[32px] text-brass underline-offset-4 hover:underline"
-                                onClick={() => {
-                                  setBlocked([])
-                                  setForm({ ...row })
-                                }}
-                              >
-                                {TEXTS.access.edit}
-                              </button>
-                              <button
-                                type="button"
-                                className="min-h-[32px] text-rust underline-offset-4 hover:underline"
-                                onClick={() => setPendingDelete(row)}
-                              >
-                                {TEXTS.access.remove}
-                              </button>
-                            </td>
-                          </tr>
-                        )
-                      })}
+                              {TEXTS.access.edit}
+                            </button>
+                            <button
+                              type="button"
+                              className="min-h-[32px] text-rust underline-offset-4 hover:underline"
+                              onClick={() => setPendingDelete(row)}
+                            >
+                              {TEXTS.access.remove}
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
 
                 {/* mobile: the same information as cards */}
                 <ul className="space-y-2 md:hidden">
-                  {current.map((row) => {
-                    const result = frictionIndex(asVehicle(row))
-                    return (
-                      <li key={row.id} className="border border-line bg-paper-deep p-3">
-                        <p className="text-sm text-ink">{row.name}</p>
-                        <p className="text-xs text-ink-soft">
-                          {row.country} · {row.city} · {row.institution}
-                        </p>
-                        <p className="mt-1 text-xs text-ink-soft">
-                          {VEHICLE_CLASS_LABEL[
-                            row.vehicle_class as keyof typeof VEHICLE_CLASS_LABEL
-                          ] ?? row.vehicle_class}{' '}
-                          · <span className="font-numeric">{formatIndex(result.index)}</span> ·{' '}
-                          {TEXTS.status[result.reading]}
-                        </p>
-                        <div className="mt-2 flex gap-4 text-xs">
-                          <button
-                            type="button"
-                            className="min-h-[44px] text-brass"
-                            onClick={() => {
-                              setBlocked([])
-                              setForm({ ...row })
-                            }}
-                          >
-                            {TEXTS.access.edit}
-                          </button>
-                          <button
-                            type="button"
-                            className="min-h-[44px] text-rust"
-                            onClick={() => setPendingDelete(row)}
-                          >
-                            {TEXTS.access.remove}
-                          </button>
-                        </div>
-                      </li>
-                    )
-                  })}
+                  {current.map((row) => (
+                    <li key={row.id} className="border border-line bg-paper-deep p-3">
+                      <p className="text-sm text-ink">{row.name}</p>
+                      <p className="text-xs text-ink-soft">
+                        {row.country} · {row.city} · {row.institution}
+                      </p>
+                      <p className="mt-1 text-xs text-ink-soft">{row.vehicle_class}</p>
+                      <div className="mt-2 flex gap-4 text-xs">
+                        <button
+                          type="button"
+                          className="min-h-[44px] text-brass"
+                          onClick={() => setForm({ ...row })}
+                        >
+                          {TEXTS.access.edit}
+                        </button>
+                        <button
+                          type="button"
+                          className="min-h-[44px] text-rust"
+                          onClick={() => setPendingDelete(row)}
+                        >
+                          {TEXTS.access.remove}
+                        </button>
+                      </div>
+                    </li>
+                  ))}
                 </ul>
 
                 <div className="mt-3 flex items-center gap-3 text-xs text-ink-soft">
@@ -732,31 +641,16 @@ export default function RestrictedAccess() {
                     >
                       {TEXTS.access.fields.vehicleClass}
                     </label>
-                    <select
+                    <Input
                       id="field-vehicle_class"
+                      type="text"
+                      autoComplete="off"
                       value={form.vehicle_class}
                       onChange={(event) => setForm({ ...form, vehicle_class: event.target.value })}
-                      className="h-11 w-full border border-line bg-paper px-2 text-sm text-ink"
-                    >
-                      {vehicleClasses.map((item) => (
-                        <option key={item} value={item}>
-                          {VEHICLE_CLASS_LABEL[item] ?? item}
-                        </option>
-                      ))}
-                    </select>
+                      className="h-11 border-line bg-paper"
+                    />
                   </div>
                 </div>
-
-                {blocked.length > 0 ? (
-                  <div className="mt-3 border border-rust/60 p-3">
-                    <p className="text-sm text-rust">{TEXTS.access.saveBlocked}</p>
-                    <ul className="mt-1 space-y-1 text-xs text-ink-soft">
-                      {blocked.map((message) => (
-                        <li key={message}>— {message}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
 
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Button type="submit" disabled={busy} className="min-h-[44px] rounded-none">
@@ -766,10 +660,7 @@ export default function RestrictedAccess() {
                     type="button"
                     variant="ghost"
                     className="min-h-[44px] rounded-none text-ink-soft"
-                    onClick={() => {
-                      setForm(null)
-                      setBlocked([])
-                    }}
+                    onClick={() => setForm(null)}
                   >
                     {TEXTS.access.cancel}
                   </Button>
@@ -810,76 +701,6 @@ export default function RestrictedAccess() {
                 </div>
               </div>
             ) : null}
-          </section>
-        ) : null}
-
-        {tab === 'validator' ? (
-          <section role="tabpanel" id="panel-validator" aria-labelledby="tab-validator">
-            <h2 className="font-serif text-lg text-ink">{TEXTS.access.validatorTitle}</h2>
-            <p className="mt-1 text-sm text-ink-soft">{TEXTS.access.validatorBody}</p>
-            <label
-              htmlFor="validator-vehicle"
-              className="mt-4 block text-[11px] uppercase tracking-[0.12em] text-ink-soft"
-            >
-              {TEXTS.access.tableHeaders.vehicle}
-            </label>
-            <select
-              id="validator-vehicle"
-              value={selectedPoint?.point_id ?? ''}
-              onChange={(event) => setSelected(event.target.value)}
-              className="mt-1 h-11 w-full max-w-md border border-line bg-paper-deep px-2 text-sm text-ink"
-            >
-              {rows.map((row) => (
-                <option key={row.id} value={row.point_id}>
-                  {row.name} — {row.institution}
-                </option>
-              ))}
-            </select>
-
-            {validation ? (
-              <div className="mt-4 border border-line bg-paper-deep p-4">
-                <p className={cn('text-sm', validation.valid ? 'text-teal' : 'text-rust')}>
-                  {validation.valid ? TEXTS.access.validatorOk : TEXTS.access.validatorBlocked}
-                </p>
-                {validation.errors.length > 0 ? (
-                  <ul className="mt-2 space-y-1 text-sm text-ink-soft">
-                    {validation.errors.map((message) => (
-                      <li key={message}>— {message}</li>
-                    ))}
-                  </ul>
-                ) : null}
-                {validation.gaps.length > 0 ? (
-                  <p className="mt-2 text-xs text-ink-soft">
-                    {TEXTS.label.missingFields}:{' '}
-                    {validation.gaps.map((gap) => gap.label).join(', ')}
-                  </p>
-                ) : null}
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-
-        {tab === 'gaps' ? (
-          <section role="tabpanel" id="panel-gaps" aria-labelledby="tab-gaps">
-            <h2 className="font-serif text-lg text-ink">{TEXTS.access.gapsTitle}</h2>
-            {gaps.length === 0 ? (
-              <p className="mt-2 text-sm text-ink-soft">{TEXTS.access.gapsEmpty}</p>
-            ) : (
-              <ul className="mt-3 divide-y divide-line border-y border-line">
-                {gaps.map((entry) => (
-                  <li key={entry.point.id} className="py-3">
-                    <p className="text-sm text-ink">{entry.point.name}</p>
-                    <p className="text-xs text-ink-soft">
-                      {entry.point.institution} · {entry.point.country}
-                    </p>
-                    <p className="mt-1 text-xs text-rust">
-                      {TEXTS.access.reason}:{' '}
-                      {entry.result.gaps.map((gap) => `${gap.label} (${gap.reason})`).join('; ')}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            )}
           </section>
         ) : null}
 
