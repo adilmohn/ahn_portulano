@@ -420,7 +420,7 @@ export default function ExtratoPage() {
                   {TEXTS.extrato.colType}
                 </th>
                 <th scope="col" className="py-2 pr-3 font-normal">
-                  <span className="sr-only">{TEXTS.extrato.colSource}</span>
+                  {TEXTS.extrato.colSource}
                 </th>
                 <th scope="col" className="py-2 text-right font-normal">
                   {TEXTS.extrato.colValue}

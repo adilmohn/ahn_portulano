@@ -21,7 +21,7 @@ const round2 = (value: number): number => Math.round(value * 100) / 100
 const sourceOf = {
   opening: 'Posição informada pela custódia',
   flow: 'Comprovante de liquidação, custódia',
-  asset: 'Fecho de cotas do fundo global, administradora',
+  asset: 'Fechamento de cotas do fundo global, administradora',
   change: 'Conversão ao câmbio do mês, banco operador',
   fee: 'Nota de cobrança mensal, custódia',
   closing: 'Posição informada pela custódia',
